@@ -1,0 +1,152 @@
+[
+  {
+    "id": "VISION-SRC-001",
+    "nome": "MediaPipe",
+    "url": "https://github.com/google-ai-edge/mediapipe",
+    "licenca": "Apache-2.0 (código)",
+    "capacidade": "malha, blendshapes, rastreio local",
+    "uso": "adaptador web implementado; pesos não incluídos",
+    "verificado": "2026-12-08",
+    "artefatos_baixados": false
+  },
+  {
+    "id": "VISION-SRC-002",
+    "nome": "MediaPipe docs",
+    "url": "https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker",
+    "licenca": "ver termos da documentação/modelo",
+    "capacidade": "478 pontos, 52 coeficientes, imagem e vídeo",
+    "uso": "contrato de entrada",
+    "verificado": "2026-12-08",
+    "artefatos_baixados": false
+  },
+  {
+    "id": "VISION-SRC-003",
+    "nome": "MediaPipe samples",
+    "url": "https://github.com/google-ai-edge/mediapipe-samples-web",
+    "licenca": "ver licença do repositório",
+    "capacidade": "exemplos web e parâmetros de confiança",
+    "uso": "referência",
+    "verificado": "2026-12-08",
+    "artefatos_baixados": false
+  },
+  {
+    "id": "VISION-SRC-004",
+    "nome": "OpenFace",
+    "url": "https://github.com/TadasBaltrusaitis/OpenFace",
+    "licenca": "restrições de modelos e dados; conferir",
+    "capacidade": "unidades de ação, pose, olhar",
+    "uso": "candidato desktop",
+    "verificado": "2026-12-08",
+    "artefatos_baixados": false
+  },
+  {
+    "id": "VISION-SRC-005",
+    "nome": "OpenSeeFace",
+    "url": "https://github.com/emilianavt/OpenSeeFace",
+    "licenca": "conferir código e pesos",
+    "capacidade": "rastreio CPU e avatares",
+    "uso": "candidato desktop",
+    "verificado": "2026-12-08",
+    "artefatos_baixados": false
+  },
+  {
+    "id": "VISION-SRC-006",
+    "nome": "Py-Feat",
+    "url": "https://github.com/cosanlab/py-feat",
+    "licenca": "conferir código e pesos",
+    "capacidade": "análise de movimentos, AUs, landmarks",
+    "uso": "candidato laboratório",
+    "verificado": "2026-12-08",
+    "artefatos_baixados": false
+  },
+  {
+    "id": "VISION-SRC-007",
+    "nome": "Human",
+    "url": "https://github.com/vladmandic/human",
+    "licenca": "MIT código; pesos próprios",
+    "capacidade": "malha e rastreio web",
+    "uso": "alternativa; não usar identidade",
+    "verificado": "2026-12-08",
+    "artefatos_baixados": false
+  },
+  {
+    "id": "VISION-SRC-008",
+    "nome": "face-api.js",
+    "url": "https://github.com/justadudewhohacks/face-api.js",
+    "licenca": "conferir código e pesos",
+    "capacidade": "landmarks em navegador",
+    "uso": "alternativa",
+    "verificado": "2026-12-08",
+    "artefatos_baixados": false
+  },
+  {
+    "id": "VISION-SRC-009",
+    "nome": "HSEmotion",
+    "url": "https://github.com/av-savchenko/hsemotion",
+    "licenca": "Apache-2.0 código; pesos a verificar",
+    "capacidade": "classificadores de expressões",
+    "uso": "referência comparativa, não inferir sentimento",
+    "verificado": "2026-12-08",
+    "artefatos_baixados": false
+  },
+  {
+    "id": "VISION-SRC-010",
+    "nome": "RoboEyes",
+    "url": "https://github.com/FluxGarage/RoboEyes",
+    "licenca": "conferir licença",
+    "capacidade": "olhos animados e transições",
+    "uso": "referência LCD",
+    "verificado": "2026-12-08",
+    "artefatos_baixados": false
+  },
+  {
+    "id": "VISION-SRC-011",
+    "nome": "Reachy Mini",
+    "url": "https://github.com/pollen-robotics/reachy_mini",
+    "licenca": "conferir licença e movimentos",
+    "capacidade": "sequências expressivas",
+    "uso": "referência de ritmo",
+    "verificado": "2026-12-08",
+    "artefatos_baixados": false
+  },
+  {
+    "id": "VISION-SRC-012",
+    "nome": "Barrett et al. 2019",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6640856/",
+    "licenca": "artigo; citar",
+    "capacidade": "movimento não determina estado emocional",
+    "uso": "separação obrigatória",
+    "verificado": "2026-12-08",
+    "artefatos_baixados": false
+  },
+  {
+    "id": "VISION-SRC-013",
+    "nome": "Contexto 2024",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10948792/",
+    "licenca": "artigo; citar",
+    "capacidade": "variação da interpretação por contexto",
+    "uso": "contexto manual",
+    "verificado": "2026-12-08",
+    "artefatos_baixados": false
+  },
+  {
+    "id": "VISION-SRC-014",
+    "nome": "FER cross dataset",
+    "url": "https://github.com/kenshining/fer-cross-dataset",
+    "licenca": "conferir licença e datasets",
+    "capacidade": "avaliação entre bases",
+    "uso": "plano de validação",
+    "verificado": "2026-12-08",
+    "artefatos_baixados": false
+  },
+  {
+    "id": "VISION-SRC-015",
+    "nome": "FER-Graph",
+    "url": "https://github.com/sabharishhh/FER-Graph",
+    "licenca": "conferir licença",
+    "capacidade": "sequências temporais e grafos",
+    "uso": "referência futura",
+    "verificado": "2026-12-08",
+    "artefatos_baixados": false
+  }
+]

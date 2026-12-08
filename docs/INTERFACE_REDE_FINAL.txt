@@ -1,0 +1,3 @@
+PASS interface de rede com API simulada 1440 900
+PASS interface de rede com API simulada 390 844
+PASS interface de rede com API simulada 844 390

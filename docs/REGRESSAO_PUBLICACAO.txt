@@ -1,0 +1,274 @@
+TAP version 13
+# {"seed":20261209,"valid":800000,"rejected":200000}
+# Subtest: 720 sequências sociais e 14400 amostras
+ok 1 - 720 sequências sociais e 14400 amostras
+  ---
+  duration_ms: 164.316268
+  type: 'test'
+  ...
+# Subtest: ataques temporais e composição: 1000000 casos
+ok 2 - ataques temporais e composição: 1000000 casos
+  ---
+  duration_ms: 3932.542284
+  type: 'test'
+  ...
+# Subtest: componentes sintéticos: contraste, posição, ruído isolado e ausência
+ok 3 - componentes sintéticos: contraste, posição, ruído isolado e ausência
+  ---
+  duration_ms: 3.594157
+  type: 'test'
+  ...
+# Subtest: rejeita linhas fora de ordem e valores não finitos
+ok 4 - rejeita linhas fora de ordem e valores não finitos
+  ---
+  duration_ms: 0.373437
+  type: 'test'
+  ...
+# Subtest: 40 receitas válidas e únicas
+ok 5 - 40 receitas válidas e únicas
+  ---
+  duration_ms: 2.490391
+  type: 'test'
+  ...
+# Subtest: eventos, decaimento, pausa, espelho
+ok 6 - eventos, decaimento, pausa, espelho
+  ---
+  duration_ms: 0.366596
+  type: 'test'
+  ...
+# Subtest: 100 mil ciclos determinísticos de propriedades
+ok 7 - 100 mil ciclos determinísticos de propriedades
+  ---
+  duration_ms: 237.239583
+  type: 'test'
+  ...
+# Subtest: janela, duplicação, perfil, nota e undo
+ok 8 - janela, duplicação, perfil, nota e undo
+  ---
+  duration_ms: 2.445005
+  type: 'test'
+  ...
+# Subtest: tipos negativos independentes e contexto
+ok 9 - tipos negativos independentes e contexto
+  ---
+  duration_ms: 0.425274
+  type: 'test'
+  ...
+# Subtest: consolidação e reversão preservam evidência
+ok 10 - consolidação e reversão preservam evidência
+  ---
+  duration_ms: 2.458695
+  type: 'test'
+  ...
+# Subtest: grafo sem arestas órfãs
+ok 11 - grafo sem arestas órfãs
+  ---
+  duration_ms: 0.572794
+  type: 'test'
+  ...
+# Subtest: CRC CCITT-FALSE e lista de comandos
+ok 12 - CRC CCITT-FALSE e lista de comandos
+  ---
+  duration_ms: 0.432674
+  type: 'test'
+  ...
+# Subtest: mistura e validação de limites e licença
+ok 13 - mistura e validação de limites e licença
+  ---
+  duration_ms: 0.696999
+  type: 'test'
+  ...
+# Subtest: seleção controle, exploração e motor
+ok 14 - seleção controle, exploração e motor
+  ---
+  duration_ms: 0.534457
+  type: 'test'
+  ...
+# { good: 800000, bad: 200000, seed: 20261208 }
+# Subtest: retificação identidade e giro de 180 graus
+ok 15 - retificação identidade e giro de 180 graus
+  ---
+  duration_ms: 1.91238
+  type: 'test'
+  ...
+# Subtest: cores adjacentes separadas e área
+ok 16 - cores adjacentes separadas e área
+  ---
+  duration_ms: 5.178759
+  type: 'test'
+  ...
+# Subtest: aprendizado limitado, isolamento e reversão
+ok 17 - aprendizado limitado, isolamento e reversão
+  ---
+  duration_ms: 4.028224
+  type: 'test'
+  ...
+# Subtest: 1440 sequências sociais válidas
+ok 18 - 1440 sequências sociais válidas
+  ---
+  duration_ms: 79.06609
+  type: 'test'
+  ...
+# Subtest: milhão de casos de aprendizado e ataques
+ok 19 - milhão de casos de aprendizado e ataques
+  ---
+  duration_ms: 4295.589582
+  type: 'test'
+  ...
+# 800000 convexos + 200000 degenerados; seed 20261208
+# Subtest: homografia preserva quatro cantos e identidade
+ok 20 - homografia preserva quatro cantos e identidade
+  ---
+  duration_ms: 1.430342
+  type: 'test'
+  ...
+# Subtest: detecção candidata e rejeição de fundo uniforme
+ok 21 - detecção candidata e rejeição de fundo uniforme
+  ---
+  duration_ms: 2.56272
+  type: 'test'
+  ...
+# Subtest: aprendizado por quadro isolado e reversível
+ok 22 - aprendizado por quadro isolado e reversível
+  ---
+  duration_ms: 2.762307
+  type: 'test'
+  ...
+# Subtest: milhão de homografias e ataques degenerados
+ok 23 - milhão de homografias e ataques degenerados
+  ---
+  duration_ms: 1161.43001
+  type: 'test'
+  ...
+# Subtest: camadas nulas e dimensões injetadas são rejeitadas
+ok 24 - camadas nulas e dimensões injetadas são rejeitadas
+  ---
+  duration_ms: 0.421518
+  type: 'test'
+  ...
+# Subtest: adaptação de eventos dos quatro programas e rejeição de desconhecidos
+ok 25 - adaptação de eventos dos quatro programas e rejeição de desconhecidos
+  ---
+  duration_ms: 2.08652
+  type: 'test'
+  ...
+# Subtest: contraste adaptativo e supressão de reflexos explícita
+ok 26 - contraste adaptativo e supressão de reflexos explícita
+  ---
+  duration_ms: 11.782576
+  type: 'test'
+  ...
+# { ok: 800000, bad: 200000, seed: 20261208 }
+# Subtest: contrato e renderização em todos os formatos
+ok 27 - contrato e renderização em todos os formatos
+  ---
+  duration_ms: 2.414329
+  type: 'test'
+  ...
+# Subtest: sequência repetida, sessão alheia e parada
+ok 28 - sequência repetida, sessão alheia e parada
+  ---
+  duration_ms: 0.470982
+  type: 'test'
+  ...
+# Subtest: limites e campos desconhecidos
+ok 29 - limites e campos desconhecidos
+  ---
+  duration_ms: 0.212166
+  type: 'test'
+  ...
+# Subtest: um milhão de validações de protocolo
+ok 30 - um milhão de validações de protocolo
+  ---
+  duration_ms: 718.678939
+  type: 'test'
+  ...
+# Subtest: objetos internos corrompidos rejeitados sem interromper validação
+ok 31 - objetos internos corrompidos rejeitados sem interromper validação
+  ---
+  duration_ms: 0.272005
+  type: 'test'
+  ...
+# Subtest: 192 receitas base válidas e identificáveis
+ok 32 - 192 receitas base válidas e identificáveis
+  ---
+  duration_ms: 68.483229
+  type: 'test'
+  ...
+# Subtest: 120 personalidades com parâmetros e identificadores distintos
+ok 33 - 120 personalidades com parâmetros e identificadores distintos
+  ---
+  duration_ms: 0.359056
+  type: 'test'
+  ...
+# Subtest: 1920 reações únicas em 16 situações e animação válida
+ok 34 - 1920 reações únicas em 16 situações e animação válida
+  ---
+  duration_ms: 40.704875
+  type: 'test'
+  ...
+# Subtest: 100000 eventos e recuperação com semente fixa
+ok 35 - 100000 eventos e recuperação com semente fixa
+  ---
+  duration_ms: 163.468258
+  type: 'test'
+  ...
+# Subtest: máscaras, dimensões e dados inválidos
+ok 36 - máscaras, dimensões e dados inválidos
+  ---
+  duration_ms: 1.22083
+  type: 'test'
+  ...
+# { good: 800000, bad: 200000, seed: 20261208 }
+# Subtest: vetor preserva buraco e área por fórmula do polígono
+ok 37 - vetor preserva buraco e área por fórmula do polígono
+  ---
+  duration_ms: 5.035046
+  type: 'test'
+  ...
+# Subtest: semântica geométrica e receita válida
+ok 38 - semântica geométrica e receita válida
+  ---
+  duration_ms: 1.123796
+  type: 'test'
+  ...
+# Subtest: um milhão de associações e ataques determinísticos
+ok 39 - um milhão de associações e ataques determinísticos
+  ---
+  duration_ms: 1170.251791
+  type: 'test'
+  ...
+# Subtest: entradas inválidas e SVG não confiável
+ok 40 - entradas inválidas e SVG não confiável
+  ---
+  duration_ms: 0.303693
+  type: 'test'
+  ...
+# {"seed":20261208,"total":1000000,"valid":800000,"invalid":200000,"temporal":266667}
+# Subtest: 1 milhão de cenários sintéticos: limites, dados inválidos, assimetria, perdas e suavização
+ok 41 - 1 milhão de cenários sintéticos: limites, dados inválidos, assimetria, perdas e suavização
+  ---
+  duration_ms: 3971.290829
+  type: 'test'
+  ...
+# Subtest: contraste LCD e rejeição de tela vazia
+ok 42 - contraste LCD e rejeição de tela vazia
+  ---
+  duration_ms: 1.108101
+  type: 'test'
+  ...
+# Subtest: blendshapes incompletos e perda de rastreio
+ok 43 - blendshapes incompletos e perda de rastreio
+  ---
+  duration_ms: 0.306837
+  type: 'test'
+  ...
+1..43
+# tests 43
+# suites 0
+# pass 43
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7948.330587

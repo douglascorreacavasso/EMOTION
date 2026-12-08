@@ -1,0 +1,10 @@
+(function(root,f){if(typeof module==='object')module.exports=f(require('./lcd'));else root.EmotionLink=f(root.LCD)})(globalThis,(L)=>{'use strict';
+const MAX=65536, version=1;
+function exact(o,keys){return o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k))}
+function validate(m){try{return !!(exact(m,['schema_version','producer_id','session','sequence','type','payload'])&&m.schema_version===version&&m.producer_id==='EMOTION'&&typeof m.session==='string'&&/^[a-f0-9]{32}$/.test(m.session)&&Number.isSafeInteger(m.sequence)&&m.sequence>=0&&['frame','stop'].includes(m.type)&&(m.type==='stop'?m.payload===null:exact(m.payload,['recipe','shape','width','height','points'])&&L.valid(m.payload.recipe)&&L.shapes.includes(m.payload.shape)&&[m.payload.width,m.payload.height].every(x=>Number.isInteger(x)&&x>=32&&x<=4096)&&Array.isArray(m.payload.points)&&m.payload.points.length<=64&&m.payload.points.every(p=>Array.isArray(p)&&p.length===2&&p.every(x=>Number.isFinite(x)&&x>=0&&x<=100))&&(m.payload.shape!=='personalizada'||m.payload.points.length>=3)))}catch{return false}}
+function encode(m){if(!validate(m))throw Error('Mensagem inválida');let s=JSON.stringify(m);if(s.length>MAX)throw Error('Mensagem grande demais');return s}
+function decode(s){if(typeof s!=='string'||s.length>MAX)throw Error('Mensagem grande demais ou inválida');let m=JSON.parse(s);if(!validate(m))throw Error('Contrato incompatível');return m}
+function receiver(session){if(!/^[a-f0-9]{32}$/.test(session))throw Error('Sessão inválida');let last=-1;return s=>{let m=decode(s);if(m.session!==session||m.sequence<=last)throw Error('Sessão ou sequência rejeitada');last=m.sequence;return m}}
+function frame(session,sequence,recipe,shape='retangular',width=320,height=240,points=[]){return encode({schema_version:1,producer_id:'EMOTION',session,sequence,type:'frame',payload:{recipe,shape,width,height,points}})}
+function stop(session,sequence){return encode({schema_version:1,producer_id:'EMOTION',session,sequence,type:'stop',payload:null})}
+return {validate,encode,decode,receiver,frame,stop,MAX};});

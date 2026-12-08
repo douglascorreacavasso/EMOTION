@@ -1,0 +1,64 @@
+name: Instalador Windows e homologação desktop
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/*.test.js
+      - name: Gerar pacote a partir dos mesmos arquivos da Web
+        run: python installer/prepare_payload.py
+      - name: Obter runtime Windows oficial e conferir SHA-256
+        shell: pwsh
+        run: |
+          $version = (Get-Content desktop/runtime.json | ConvertFrom-Json).electron
+          $archive = "electron-v$version-win32-x64.zip"
+          $base = "https://github.com/electron/electron/releases/download/v$version"
+          Invoke-WebRequest "$base/SHASUMS256.txt" -OutFile "$env:RUNNER_TEMP/EMOTION-SHASUMS.txt"
+          $row = Get-Content "$env:RUNNER_TEMP/EMOTION-SHASUMS.txt" | Where-Object { $_ -match "^[a-fA-F0-9]{64}\s+\*?$([regex]::Escape($archive))$" } | Select-Object -First 1
+          if (!$row) { throw 'Checksum oficial não encontrado' }
+          $expected = ($row -split '\s+')[0].ToLowerInvariant()
+          Invoke-WebRequest "$base/$archive" -OutFile installer/runtime.zip
+          $actual = (Get-FileHash installer/runtime.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actual -ne $expected) { throw 'SHA-256 divergente' }
+          [IO.File]::WriteAllText((Join-Path $PWD 'installer/runtime.sha256'),$expected)
+      - name: Compilar instalador offline único
+        working-directory: installer
+        shell: pwsh
+        run: |
+          $env:CGO_ENABLED='0'; $env:GOOS='windows'; $env:GOARCH='amd64'
+          go build -trimpath -ldflags='-H windowsgui -s -w' -o ../EMOTION_SETUP_OFFLINE.exe .
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Instalar sem interface no Windows de teste
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath (Join-Path $PWD 'EMOTION_SETUP_OFFLINE.exe') -ArgumentList '--install-only','--silent' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Falha de instalação: $($p.ExitCode)" }
+          $exe = Join-Path $env:LOCALAPPDATA 'EMOTION/app-1.0.1/EMOTION.exe'
+          if (!(Test-Path $exe)) { throw 'EMOTION.exe não foi instalado' }
+          $env:EMOTION_SMOKE_REPORT = Join-Path $PWD 'WINDOWS_SMOKE.txt'
+          $p = Start-Process -FilePath $exe -ArgumentList '--smoke-test' -Wait -PassThru
+          if ($p.ExitCode -ne 0 -or !(Test-Path $env:EMOTION_SMOKE_REPORT)) { throw 'O aplicativo não passou no smoke test' }
+          Get-Content $env:EMOTION_SMOKE_REPORT
+          $h = (Get-FileHash EMOTION_SETUP_OFFLINE.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$h  EMOTION_SETUP_OFFLINE.exe" | Set-Content EMOTION_SETUP_OFFLINE.sha256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EMOTION-Windows-x64-instalador-offline
+          path: |
+            EMOTION_SETUP_OFFLINE.exe
+            EMOTION_SETUP_OFFLINE.sha256.txt
+            WINDOWS_SMOKE.txt

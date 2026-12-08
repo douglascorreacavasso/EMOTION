@@ -1,0 +1,8 @@
+test_oversize (__main__.TestRelay.test_oversize) ... ok
+test_relay (__main__.TestRelay.test_relay) ... ok
+test_static_and_private (__main__.TestRelay.test_static_and_private) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.551s
+
+OK

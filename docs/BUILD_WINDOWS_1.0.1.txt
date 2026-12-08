@@ -1,0 +1,46 @@
+Build cruzado em Linux; nenhum teste de execução Windows realizado.
+go version go1.23.2 linux/amd64
+GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags='-H windowsgui -s -w'
+downloads/INSTALAR_EMOTION.exe: PE32+ executable for MS Windows 6.01 (GUI), x86-64, 9 sections
+The .rsrc Resource Directory section:
+000  Type Table: Char: 0, Time: 00000000, Ver: 0/0, Num Names: 0, IDs: 2
+010   Entry: ID: 0x000003, Value: 0x80000020
+020    Name Table: Char: 0, Time: 00000000, Ver: 0/0, Num Names: 0, IDs: 7
+030     Entry: ID: 0x000001, Value: 0x80000080
+080      Language Table: Char: 0, Time: 00000000, Ver: 0/0, Num Names: 0, IDs: 1
+090       Entry: ID: 0x000409, Value: 0x000098
+098        Leaf: Addr: 0x8d20a8, Size: 0x000275, Codepage: 0
+038     Entry: ID: 0x000002, Value: 0x80000320
+320      Language Table: Char: 0, Time: 00000000, Ver: 0/0, Num Names: 0, IDs: 1
+330       Entry: ID: 0x000409, Value: 0x000338
+338        Leaf: Addr: 0x8d2348, Size: 0x0003ae, Codepage: 0
+040     Entry: ID: 0x000003, Value: 0x800006f8
+6f8      Language Table: Char: 0, Time: 00000000, Ver: 0/0, Num Names: 0, IDs: 1
+708       Entry: ID: 0x000409, Value: 0x000710
+710        Leaf: Addr: 0x8d2720, Size: 0x0004f4, Codepage: 0
+048     Entry: ID: 0x000004, Value: 0x80000c14
+c14      Language Table: Char: 0, Time: 00000000, Ver: 0/0, Num Names: 0, IDs: 1
+c24       Entry: ID: 0x000409, Value: 0x000c2c
+c2c        Leaf: Addr: 0x8d2c3c, Size: 0x000615, Codepage: 0
+050     Entry: ID: 0x000005, Value: 0x80001254
+1254      Language Table: Char: 0, Time: 00000000, Ver: 0/0, Num Names: 0, IDs: 1
+1264       Entry: ID: 0x000409, Value: 0x00126c
+126c        Leaf: Addr: 0x8d327c, Size: 0x000973, Codepage: 0
+058     Entry: ID: 0x000006, Value: 0x80001bf0
+1bf0      Language Table: Char: 0, Time: 00000000, Ver: 0/0, Num Names: 0, IDs: 1
+1c00       Entry: ID: 0x000409, Value: 0x001c08
+1c08        Leaf: Addr: 0x8d3c18, Size: 0x001397, Codepage: 0
+060     Entry: ID: 0x000007, Value: 0x80002fb0
+2fb0      Language Table: Char: 0, Time: 00000000, Ver: 0/0, Num Names: 0, IDs: 1
+2fc0       Entry: ID: 0x000409, Value: 0x002fc8
+2fc8        Leaf: Addr: 0x8d4fd8, Size: 0x00283d, Codepage: 0
+018   Entry: ID: 0x00000e, Value: 0x80000068
+068    Name Table: Char: 0, Time: 00000000, Ver: 0/0, Num Names: 0, IDs: 1
+078     Entry: ID: 0x000001, Value: 0x80005818
+5818      Language Table: Char: 0, Time: 00000000, Ver: 0/0, Num Names: 0, IDs: 1
+5828       Entry: ID: 0x000409, Value: 0x005830
+5830        Leaf: Addr: 0x8d7840, Size: 0x000068, Codepage: 0
+ Resources start at offset: 0xa8
+
+Sections:
+2690c6609b39461643f37c2f50241598738c4d89509968920c328eff02fc703d  INSTALAR_EMOTION.exe

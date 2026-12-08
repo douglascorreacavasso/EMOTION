@@ -1,0 +1,4 @@
+11 páginas: referências locais estáticas existentes. Catálogos/contratos anteriores mantidos byte a byte.
+JS preexistente preservado: vision.js, personas.js, bridge.js, ui.js, integration-ui.js, diagnostic.js, evolution.js, integration.js, evolution-ui.js, lcd-ui.js, lcd.js, engine.js, advanced.js, final.js, advanced-ui.js, vector-ui.js, offline.js, display-ui.js, vision-ui.js, vector.js
+JS ajustado: network-ui.js
+Payload compartilhado: 77 arquivos, comparação byte a byte aprovada. PE x64, subsistema GUI verificado.

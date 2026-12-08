@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "program_id": "EMOTION",
+  "version": "4.0",
+  "modules": [
+    {
+      "id": "ADV-001",
+      "function": "blend",
+      "test": "advanced.test.js"
+    },
+    {
+      "id": "ADV-002",
+      "function": "sample",
+      "test": "advanced.test.js"
+    },
+    {
+      "id": "ADV-003",
+      "function": "components",
+      "test": "advanced.test.js"
+    },
+    {
+      "id": "ADV-004",
+      "function": "sequence",
+      "test": "advanced.test.js"
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "ADV-001",
+        "type": "micro_operation"
+      },
+      {
+        "id": "ADV-002",
+        "type": "micro_operation"
+      },
+      {
+        "id": "ADV-003",
+        "type": "micro_operation"
+      },
+      {
+        "id": "ADV-004",
+        "type": "micro_operation"
+      }
+    ],
+    "edges": [
+      {
+        "source": "ADV-002",
+        "target": "ADV-001",
+        "type": "depends_on"
+      }
+    ]
+  },
+  "canonical_write": false
+}

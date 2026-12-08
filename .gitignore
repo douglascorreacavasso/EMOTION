@@ -1,0 +1,20 @@
+node_modules/
+__pycache__/
+.env
+.env.*
+*.log
+*.ngb
+emotion-lcd-backup*.json
+emotion-backup*.json
+
+vendor/
+
+# Intermediários reproduzíveis; o bootstrap downloads/INSTALAR_EMOTION.exe é a distribuição.
+/installer/payload.zip
+/installer/icon.ico
+/installer/icon_windows_amd64.syso
+/installer/runtime.zip
+/installer/runtime.sha256
+/EMOTION_SETUP_OFFLINE.exe
+/EMOTION_SETUP_OFFLINE.sha256.txt
+/WINDOWS_SMOKE.txt

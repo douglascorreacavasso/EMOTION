@@ -1,0 +1,3 @@
+PASS 1440 900 HTML em memória; sem teste do modelo remoto
+PASS 390 844 HTML em memória; sem teste do modelo remoto
+PASS 844 390 HTML em memória; sem teste do modelo remoto
