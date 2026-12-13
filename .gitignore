@@ -18,3 +18,25 @@ vendor/
 /EMOTION_SETUP_OFFLINE.exe
 /EMOTION_SETUP_OFFLINE.sha256.txt
 /WINDOWS_SMOKE.txt
+
+# --- pastas que não devem subir (adicionado pelo Spark, 13/12/2026) ---
+.venv/
+.venv*/
+venv/
+env/
+node_modules/
+dist/
+build/
+.next/
+__pycache__/
+*.pyc
+MATERIAL_BASE/
+archives/
+*.rar
+*.7z
+*.iso
+*.log
+*.tmp
+Thumbs.db
+desktop.ini
+# --- fim do bloco ---
