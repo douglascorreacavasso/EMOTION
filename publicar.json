@@ -7,5 +7,6 @@
     "EMOTION_SETUP_OFFLINE.exe",
     "WINDOWS_SMOKE.txt"
   ],
-  "prerelease": false
+  "prerelease": false,
+  "revisao": 2
 }
