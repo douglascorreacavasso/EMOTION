@@ -1,0 +1,11 @@
+{
+  "nome": "EMOTION",
+  "versao": "0.1.0",
+  "fonte": "windows-desktop.yml",
+  "artefato": "EMOTION-Windows-x64-instalador-offline",
+  "arquivos": [
+    "EMOTION_SETUP_OFFLINE.exe",
+    "WINDOWS_SMOKE.txt"
+  ],
+  "prerelease": false
+}
