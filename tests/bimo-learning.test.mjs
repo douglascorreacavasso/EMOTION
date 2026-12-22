@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {runBenchmark,suggestShadow,verifyGradient,createReviewStore,contentHash} from '../app/bimo-learning.mjs';
+test('gradiente MLP confere com diferença numérica',()=>assert.ok(verifyGradient()<1e-7));
+test('holdout separado e guardas; modelo não atua',()=>{
+ const b=runBenchmark();
+ assert.equal(b.controls.familySplitsDisjoint,true);
+ assert.equal(b.controls.liveOutOfSupport,true);
+ assert.equal(b.decision,'shadow-only');
+ assert.equal(b.shadow.guardViolations,0);
+ assert.ok(b.shadow.brier<b.controls.shuffled.brier);
+ assert.equal(suggestShadow({},b.model).applied,false);
+ assert.ok(b.shadow.accuracy>b.native.accuracy);
+});
+test('revisão explícita, origem virtual, replay, hash, rollback e revogação', async()=>{
+ const st=createReviewStore();
+ const features={rigFamily:'bimo-test',sceneFamily:'cena-teste',durationRatio:.9,motionDemand:.5,holdRatio:.4,priorMotion:.2,overlap:.1,continuityCost:.2};
+ assert.equal(st.authorize('src'),false);
+ assert.equal(st.authorize('src',{confirmed:true}),true);
+ const sample={reviewId:'review-0',sourceId:'src',features,preferredPreset:'neutro',confirmed:true,provenance:{schema:'emotion.avatar-session.v1',origin:'synthetic-fixture',virtual:true,sessionId:'virtual-0',seed:293,receiptSha256:await contentHash({fixture:'own'})}};
+ assert.equal(st.recordReview({...sample,confirmed:false}),false);
+ assert.equal(st.recordReview({...sample,provenance:{...sample.provenance,virtual:false}}),false);
+ assert.equal(st.recordReview({...sample,provenance:{...sample.provenance,receiptSha256:''}}),false);
+ for(let i=0;i<40;i++)assert.equal(st.recordReview({...sample,reviewId:'review-'+i,features:{...features,motionDemand:i/40},preferredPreset:i<20?'contido':'amplo'}),true);
+ assert.equal(st.recordReview(sample),false);
+ const one=await st.train();assert.match(one,/^[0-9a-f]{64}$/);
+ const two=await st.train({parentId:one});assert.notEqual(one,two);
+ assert.equal(st.selectShadow(two),true);assert.equal(st.rollback(),one);
+ assert.equal(st.suggest(features).applied,false);
+ st.revoke('src');assert.equal(st.selectShadow(two),false);assert.equal(st.status().counts.invalid,2);
+ assert.equal(st.status().reviewCount,0);assert.equal(st.suggest(features).reason,'no-shadow-model');
+});

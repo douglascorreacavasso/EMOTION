@@ -1,0 +1,44 @@
+{
+  "chromium": "151.0.7922.34",
+  "desktop": [
+    1440,
+    960
+  ],
+  "mobile": [
+    390,
+    844
+  ],
+  "checks": [
+    "navegação pela página index real até as 12 bancadas",
+    "texto editorial explícito e presets ponderados só entram após confirmação",
+    "navegação e 12 capturas sem overflow",
+    "anotação e fusão manual",
+    "voz em legenda",
+    "bibliografia",
+    "benchmark opt-in em sombra",
+    "LCD real e chat sintético",
+    "export EMO-LINK validado",
+    "relatório demo e replay sem execução",
+    "rig e calibração persistentes",
+    "IndexedDB CAS impede gravar uma revisão superada",
+    "Rig no viewport 390×844 sem overflow"
+  ],
+  "screens": [
+    "Biblioteca",
+    "Mídia e gestos",
+    "Ficha editorial",
+    "Voz e roteiro",
+    "Referências",
+    "Fusão e revisão",
+    "Validação técnica",
+    "Ensaio",
+    "Export visual",
+    "Fila de experiências",
+    "Evolução da persona",
+    "Rig Facial"
+  ],
+  "external_requests": [],
+  "page_errors": [],
+  "uses_real_people": false,
+  "native_external_portal_executions": 0
+}

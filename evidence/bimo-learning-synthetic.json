@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "trainCount": 800,
+  "validationCount": 240,
+  "testCount": 360,
+  "baseline": {
+    "accuracy": 0.9527777777777777,
+    "brier": 0.021478345122764187,
+    "coverage": 0.9527777777777777,
+    "count": 360,
+    "guardViolations": 0
+  },
+  "shadow": {
+    "accuracy": 0.9638888888888889,
+    "brier": 0.018435748471708313,
+    "coverage": 0.9833333333333333,
+    "count": 360,
+    "guardViolations": 0
+  },
+  "native": {
+    "accuracy": 0.9,
+    "brier": 0.051834190978557466,
+    "coverage": 0.9361111111111111,
+    "count": 360,
+    "guardViolations": 0
+  },
+  "validation": {
+    "shadow": {
+      "accuracy": 0.9416666666666667,
+      "brier": 0.02452985129960213,
+      "coverage": 0.975,
+      "count": 240,
+      "guardViolations": 0
+    },
+    "baseline": {
+      "accuracy": 0.9375,
+      "brier": 0.026514686811218612,
+      "coverage": 0.95,
+      "count": 240,
+      "guardViolations": 0
+    }
+  },
+  "controls": {
+    "familySplitsDisjoint": true,
+    "shuffled": {
+      "accuracy": 0.8027777777777778,
+      "brier": 0.10724968088200641,
+      "coverage": 0.49444444444444446,
+      "count": 360,
+      "guardViolations": 0
+    },
+    "shift": {
+      "shadow": {
+        "accuracy": 0.9388888888888889,
+        "brier": 0.02870351486373909,
+        "coverage": 0.9888888888888889,
+        "count": 360,
+        "guardViolations": 0
+      },
+      "baseline": {
+        "accuracy": 0.9388888888888889,
+        "brier": 0.029484445484456397,
+        "coverage": 0.9666666666666667,
+        "count": 360,
+        "guardViolations": 0
+      },
+      "native": {
+        "accuracy": 0.8833333333333333,
+        "brier": 0.05337146576035264,
+        "coverage": 0.9277777777777778,
+        "count": 360,
+        "guardViolations": 0
+      }
+    },
+    "liveOutOfSupport": true
+  },
+  "decision": "shadow-only",
+  "modelSha256": "eac3ab07bd2b4604de48642a4f6e05418c1027e92ebe5c353038d13f945ac749"
+}
