@@ -1,0 +1,19 @@
+{ good: 800000, bad: 200000, seed: 20261208 }
+✔ retificação identidade e giro de 180 graus (7.071767ms)
+✔ cores adjacentes separadas e área (18.253235ms)
+✔ aprendizado limitado, isolamento e reversão (5.815292ms)
+✔ 1440 sequências sociais válidas (235.490344ms)
+✔ milhão de casos de aprendizado e ataques (10027.557946ms)
+✔ 192 receitas base válidas e identificáveis (383.644908ms)
+✔ 120 personalidades com parâmetros e identificadores distintos (5.165207ms)
+✔ 1920 reações únicas em 16 situações e animação válida (174.629988ms)
+✔ 100000 eventos e recuperação com semente fixa (286.2589ms)
+✔ máscaras, dimensões e dados inválidos (5.157035ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10808.058218

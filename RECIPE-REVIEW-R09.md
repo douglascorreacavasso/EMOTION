@@ -1,0 +1,7 @@
+# R09: consistência técnica de receitas LCD fictícias
+
+Candidato offline e opt-in, não conectado à interface. Aprende uma recomendação de abertura vertical de um elemento do desenho, com feedback explicitamente autorizado em receitas do catálogo fictício. Não interpreta emoção humana, não recebe câmera, imagens, biometria ou dados de pessoas. Nada é escrito no grafo de produção. Apenas o campo numérico eye pode mudar na cópia mostrada ao criador; a aplicação continua voluntária. O módulo retorna a receita original quando falta suporte de contexto ou faixa, ou se a receita final não for válida.
+
+O fluxo nativo Evolution produz as receitas, registra correções e expõe o grafo. O candidato estima a tendência linear regularizada de um delta de montagem por contexto a partir desse grafo. O teste sintético tem 480 registros de treino e 240 receitas de quatro famílias de personagens inteiramente reservadas. Foram aceitas 213 receitas e 27 ficaram fora do suporte. MAE nas mesmas linhas: nativo sem correção de família inédita 0,083800; média por contexto 0,071796; cinco vizinhos 0,009417; candidato 0,009071. A diferença frente ao melhor comparador é pequena e mede recuperação da regra técnica plantada no fixture, não validação criativa ou desempenho real. Não promovido. Também se verifica abstenção em contexto não visto.
+
+Executar da raiz: `node tests/recipe-review-r09.test.js` e `node --test tests/lcd.test.js tests/evolution.test.js`. Dez testes nativos passaram. Nenhuma alteração à UI, instalador, visão opcional ou biblioteca de receitas.

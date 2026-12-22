@@ -1,0 +1,20 @@
+{
+  "train": 480,
+  "holdout": 240,
+  "holdoutArchetypes": [
+    "Guardião",
+    "Tímido",
+    "Sonhador",
+    "Dramático"
+  ],
+  "covered": 213,
+  "abstained": 27,
+  "mae": {
+    "native": 0.0838002699671066,
+    "contextMean": 0.07179620639292923,
+    "nearest5": 0.009417069995839057,
+    "learned": 0.009071192407740283
+  },
+  "tool": "Evolution.sequence/learn/graph/apply + LCD.valid",
+  "matrix": "synthetic only"
+}
