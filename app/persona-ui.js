@@ -246,7 +246,7 @@ function wild(p){desk.innerHTML=`<div class="panel"><h2>Fila de experiências ·
  click('w-example',async()=>{await load();if(!still())return;worldResult=worldMod.demoWorldResult(worldRequest||undefined);demoResult=true;$('w-verify').checked=false;$('w-attach').disabled=true;draw();msg('Exemplo sintético carregado; não é evidência de execução.')});
  let native=null;
  click('w-native-read',async()=>{
-   native=null;$('w-native-preview').hidden=true;$('w-native-ok').checked=false;$('w-native-ok').disabled=true;$('w-native-attach').disabled=true;
+   msg('');native=null;$('w-native-preview').hidden=true;$('w-native-ok').checked=false;$('w-native-ok').disabled=true;$('w-native-attach').disabled=true;
    const f=$('w-native-file').files[0];if(!f||f.size>28000)throw Error('Selecione o arquivo JSON da prova de navegador.');
    $('w-native-status').textContent='Conferindo schema e SHA-256…';
    try{
@@ -254,7 +254,7 @@ function wild(p){desk.innerHTML=`<div class="panel"><h2>Fila de experiências ·
      const proof=await m.importNativeBmoArtifact(await f.arrayBuffer());if(!still())return;native=proof;
      $('w-native-status').textContent='Resultado virtual ROBOFICINA verificado em navegador · importação passiva. HIP orquestração ainda não conectada.';
      $('w-native-preview').textContent=JSON.stringify({observacoes:proof.actions,ticks:proof.ticks,sha256:proof.hash,origem:proof.provenance,execucaoNoEmotion:false},null,2);
-     $('w-native-preview').hidden=false;$('w-native-ok').disabled=false;
+     $('w-native-preview').hidden=false;$('w-native-ok').disabled=false;msg('Integridade da prova conferida. Nenhum cenário foi executado.');
    }catch(e){if(still())$('w-native-status').textContent='Prova não vinculada: '+e.message;throw e}
  });
  $('w-native-ok').onchange=()=>{$('w-native-attach').disabled=!native||!$('w-native-ok').checked};

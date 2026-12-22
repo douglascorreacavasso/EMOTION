@@ -105,6 +105,7 @@ with sync_playwright() as w:
     page.locator('#w-native-file').set_input_files(artifact);page.locator('#w-native-read').click()
     expect(page.locator('#w-native-status')).to_contain_text('Resultado virtual ROBOFICINA verificado em navegador')
     expect(page.locator('#w-native-preview')).to_contain_text('0b30ad876e00a217e')
+    expect(page.locator('#p-notice')).to_contain_text('Integridade da prova conferida')
     page.screenshot(path=out/'14-fila-prova-real-roboficina.png',full_page=True)
     page.locator('#w-native-ok').check();page.locator('#w-native-attach').click()
     expect(page.locator('#p-notice')).to_contain_text('Prova de navegador vinculada')
