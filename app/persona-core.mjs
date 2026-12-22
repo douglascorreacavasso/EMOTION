@@ -1,8 +1,10 @@
+import {parseOpticalEvidence,serializeOpticalEvidence,validateOpticalEvidenceShape} from './persona-optics.mjs';
 import {checkStoredNativeBmo,wasVerifiedBmoArtifact} from './persona-robo-observation.mjs';
-import {validateRig,lcdPreview} from './persona-rig.mjs';
+import {validateRig,lcdPreview,defaultRig,setChannel} from './persona-rig.mjs';
 import {importWorldResult,worldReport} from './persona-world.mjs';
 // Persona Studio: authoring only. No image, microphone, account, network or person analysis.
 const DB='emotion-persona-studio-v1', STORE='workspace', KEY='local';
+const OPTICAL_KNOWN='fde04b75be9d1fcd76291b58fe4efcfc74a8f5750356df5b9a7a1e3a9dc7ed41';
 const VERSION=1, BUDGET=1_300_000, TEMPLATES=['gesto','ritmo','expressao','roteiro'];
 const own=(o,k)=>Object.hasOwn(o,k), obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const SPEC={
@@ -32,7 +34,7 @@ const defaultProfile={label:'Bimo • demonstração fictícia',color:'#f8b44e',
 function make(name,synthetic=false){
   const base={...clone(defaultProfile),label:name, id:uuid(),sourceIds:[],baseVersion:null,n:1,at:stamp()};
   if(!synthetic)base.traits=[];
-  return {id:uuid(),name,synthetic,activeVersion:base.id,versionSeq:1,versions:[base],sources:[],observations:[],pending:null,reviews:[],chat:[],worldSessions:[]};
+  return {id:uuid(),name,synthetic,activeVersion:base.id,versionSeq:1,versions:[base],sources:[],observations:[],pending:null,reviews:[],chat:[],worldSessions:[],optical:[],opticalRig:null};
 }
 export function fixture(){
   const p=make(defaultProfile.label,true);
@@ -119,6 +121,8 @@ export function revokeSource(state,id){
   const tomb={id:s.id,label:'[fonte revogada]',text:'',display:false,train:false,export:false,revoked:true,kind:'revoked',at:stamp()};
   p.sources=p.sources.map(q=>q.id===id?tomb:q);
   p.observations=p.observations.filter(o=>o.sourceId!==id);
+  p.optical=(p.optical??[]).filter(o=>o.sourceId!==id);
+  if(p.opticalRig?.sourceId===id)undoOpticalRig(p);
   const doomed=new Set(p.versions.filter(v=>v.sourceIds.includes(id)).map(v=>v.id));
   p.versions=p.versions.filter(v=>!doomed.has(v.id));
   if(doomed.has(p.activeVersion))p.activeVersion=p.versions[0].id;
@@ -157,10 +161,66 @@ export function recipe(state){
   const rig=project(state).rig;
   return rig?lcdPreview(authored,rig):authored;
 }
-export function saveRig(state,x){project(state).rig=clone(validateRig(x));}
+export function saveRig(state,x){
+  const p=project(state),next=clone(validateRig(x));
+  if(p.opticalRig&&next.channels[p.opticalRig.channel].raw!==p.opticalRig.appliedRaw)p.opticalRig=null;
+  p.rig=next;
+}
+export async function attachOpticalEvidence(state,text,sourceId,expectedHash){
+  const p=project(state);
+  if(!safeSource(p,sourceId))throw Error('Selecione a fonte autorizada do personagem.');
+  const e=await parseOpticalEvidence(text,expectedHash||undefined);
+  if(project(state).id!==p.id||!safeSource(p,sourceId))throw Error('O projeto ou a permissão mudou durante a conferência.');
+  const rows=p.optical??(p.optical=[]);
+  if(rows.some(v=>v.wire.sha256===e.sha256))return {added:false,sha256:e.sha256};
+  if(rows.length>=10)throw Error('Limite de 10 relatórios ópticos por personagem.');
+  rows.push({id:uuid(),sourceId,wire:{schema:e.schema,bodyJson:e.bodyJson,sha256:e.sha256},at:stamp()});
+  return {added:true,sha256:e.sha256};
+}
+function opticalEntry(p,id){
+  const item=(p.optical??[]).find(x=>x.id===id);
+  if(!item||!safeSource(p,item.sourceId))throw Error('Relatório removido ou sem autorização.');
+  validateOpticalEvidenceShape(item.wire);return item;
+}
+export function opticalLibrary(state){
+  const p=project(state);
+  return (p.optical??[]).filter(i=>safeSource(p,i.sourceId)).map(i=>({id:i.id,sourceId:i.sourceId,sha256:i.wire.sha256,knownFixture:i.wire.sha256===OPTICAL_KNOWN,body:JSON.parse(i.wire.bodyJson)}));
+}
+export async function exportOpticalEvidence(state,id){
+  const p=project(state),i=opticalEntry(p,id);
+  if(!safeSource(p,i.sourceId)?.export)throw Error('Esta fonte não autorizou exportação de observações.');
+  const r=await serializeOpticalEvidence(i.wire);opticalEntry(p,id);return r;
+}
+export function previewOpticalRig(state,{evidenceId,neutralFrame,targetFrame,channel,scale}={}){
+  const p=project(state),item=opticalEntry(p,evidenceId),body=JSON.parse(item.wire.bodyJson);
+  if(p.opticalRig)throw Error('Reverta a proposta óptica anterior ou ajuste manualmente o canal antes de outra.');
+  if(!['blinkL','blinkR'].includes(channel)||!Number.isInteger(neutralFrame)||!Number.isInteger(targetFrame)||neutralFrame===targetFrame||!Number.isFinite(scale)||scale<0||scale>1)throw Error('Selecione dois quadros distintos aceitos do olho LCD e um peso de 0 a 1.');
+  const valid=x=>x.region==='olho-lcd'&&x.engine==='OCROTA'&&x.decision==='accept'&&x.bbox&&!x.occluded;
+  const a=body.observations.find(x=>x.frame===neutralFrame&&valid(x)),b=body.observations.find(x=>x.frame===targetFrame&&valid(x));
+  if(!a||!b)throw Error('Um dos quadros não tem contorno visível aprovado. Marque manualmente no Rig Facial.');
+  const before=(p.rig??defaultRig()).channels[channel].raw;
+  const change=Math.min(1,Math.max(0,(a.bbox[3]-b.bbox[3])/a.bbox[3]))*scale;
+  return {evidenceId,sourceId:item.sourceId,neutralFrame,targetFrame,channel,scale,before,after:Math.min(1,before+change),change,version:p.activeVersion,authoredOnly:true};
+}
+export function confirmOpticalRig(state,proposed){
+  const p=project(state),x=previewOpticalRig(state,proposed);
+  if(!proposed||x.before!==proposed.before||x.after!==proposed.after||x.version!==proposed.version||x.sourceId!==proposed.sourceId)throw Error('Prévia desatualizada.');
+  if(x.after<=x.before+1e-8)throw Error('Sem redução de altura para aplicar. Escolha outro par ou edite manualmente.');
+  p.rig=setChannel(p.rig??defaultRig(),x.channel,{raw:x.after});
+  p.opticalRig={evidenceId:x.evidenceId,sourceId:x.sourceId,channel:x.channel,beforeRaw:x.before,appliedRaw:x.after};
+  return clone(p.opticalRig);
+}
+function undoOpticalRig(p){
+  if(!p.opticalRig)return;
+  const o=p.opticalRig;
+  if(p.rig?.channels[o.channel]?.raw===o.appliedRaw)p.rig=setChannel(p.rig,o.channel,{raw:o.beforeRaw});
+  p.opticalRig=null;
+}
+export function rollbackOpticalRig(state){undoOpticalRig(project(state));}
 export function exportVisual(state){
   const p=project(state),v=active(p);
   if(p.pending)throw Error('Resolva ou descarte a prévia de fusão antes de exportar.');
+  if(p.opticalRig&&!safeSource(p,p.opticalRig.sourceId)?.export)throw Error('O ajuste óptico ativo usa uma fonte sem autorização de exportação.');
   if(v.sourceIds.some(id=>!safeSource(p,id)?.export))throw Error('Esta versão usa fonte sem autorização de exportação. Use versão autorizada.');
   if(!globalThis.EmotionLink||!globalThis.LCD?.valid(recipe(state)))throw Error('Visualizador EMO-LINK indisponível.');
   return globalThis.EmotionLink.frame(uuid().replaceAll('-',''),0,recipe(state),'retangular',320,240,[]);
@@ -178,6 +238,10 @@ export function graph(state){
   }
   for(const o of p.observations){
     add(o.id,'observation',o.kind,o.kind==='roteiro'?'linguagem':'gesto');edges.push({from:o.id,to:o.sourceId,type:'observa'});
+  }
+  for(const i of p.optical??[])if(safeSource(p,i.sourceId)){
+    add(i.id,'optical','Observações ópticas · '+i.wire.sha256.slice(0,10),'gesto');edges.push({from:i.id,to:i.sourceId,type:'prova_tecnica_autorizada'});
+    if(p.opticalRig?.evidenceId===i.id){const q=i.id+':rig';add(q,'rig','Ajuste de malha confirmado','gesto');edges.push({from:q,to:i.id,type:'usa_variacao_2d'});}
   }
   for(const w of p.worldSessions){
     add(w.id,'world',(w.kind==='roboficina-browser-receipt'?'Prova ROBOFICINA · semente ':'Relatório declarado · semente ')+w.seed,'cenario');edges.push({from:p.id,to:w.id,type:'ensaio'});
@@ -207,6 +271,16 @@ function checked(x){
   for(const p of x.projects){
     if(!obj(p)||!isId(p.id)||ids.has(p.id)||!Array.isArray(p.versions)||!p.versions.length||p.versions.length>64||!Array.isArray(p.sources)||p.sources.length>80||!Array.isArray(p.observations)||p.observations.length>120||!Array.isArray(p.reviews)||!Array.isArray(p.chat)||!Array.isArray(p.worldSessions)||p.worldSessions.length>24||!Number.isInteger(p.versionSeq))throw Error('Projeto local fora do contrato.');
     ids.add(p.id);short(p.name,80);if(p.rig)validateRig(p.rig);
+    if(p.optical!==undefined&&(!Array.isArray(p.optical)||p.optical.length>10))throw Error('Biblioteca óptica fora do limite.');
+    const opticalKeys=new Set();
+    for(const k of p.optical??[]){
+      if(!isId(k.id)||!safeSource(p,k.sourceId)||opticalKeys.has(k.wire?.sha256))throw Error('Vínculo óptico inválido ou repetido.');
+      validateOpticalEvidenceShape(k.wire);opticalKeys.add(k.wire.sha256);
+    }
+    if(p.opticalRig){
+      const x=p.opticalRig,e=opticalEntry(p,x.evidenceId);
+      if(x.sourceId!==e.sourceId||!['blinkL','blinkR'].includes(x.channel)||![x.beforeRaw,x.appliedRaw].every(v=>Number.isFinite(v)&&v>=-1&&v<=1)||p.rig?.channels[x.channel]?.raw!==x.appliedRaw)throw Error('Ajuste óptico órfão.');
+    }
     if(new Set(p.sources.map(s=>s.id)).size!==p.sources.length||p.sources.some(s=>!isId(s.id)||typeof s.display!=='boolean'||typeof s.revoked!=='boolean'||(s.revoked&&(s.display||s.train||s.export||s.text))))throw Error('Permissões locais inconsistentes.');
     if(new Set(p.versions.map(v=>v.id)).size!==p.versions.length||p.versions.some(v=>!isId(v.id)||!Array.isArray(v.sourceIds)||!v.sourceIds.every(id=>safeSource(p,id))))throw Error('Versão local inválida.');
     if(p.observations.some(o=>!safeSource(p,o.sourceId)))throw Error('Observação sem autorização.');
@@ -244,7 +318,7 @@ export async function openStudio(){
   let db,x;
   try{db=await openDB();x=await get(db);}catch{return {state:fixture(),saved:false,warning:'Armazenamento indisponível; rascunho só nesta aba.',assertCurrent:async()=>true,save:async()=>false};}
   let state;
-  try{state=x?checked(x):fixture();}catch{db.close();return {state:fixture(),saved:false,warning:'Dados anteriores fora do contrato. Nenhuma gravação foi feita.',assertCurrent:async()=>true,save:async()=>false};}
+  try{state=x?checked(x):fixture();for(const p of state.projects)for(const i of p.optical??[])await parseOpticalEvidence(JSON.stringify(i.wire));}catch{db.close();return {state:fixture(),saved:false,warning:'Dados anteriores fora do contrato. Nenhuma gravação foi feita.',assertCurrent:async()=>true,save:async()=>false};}
   let revision=state.revision, queue=Promise.resolve();
   return {state,saved:true,async assertCurrent(){await queue;const current=await get(db);if((current?.revision??0)!==revision)throw Error("Outra aba alterou o projeto. Recarregue antes de exportar.");return true;},save(){
     let snap;

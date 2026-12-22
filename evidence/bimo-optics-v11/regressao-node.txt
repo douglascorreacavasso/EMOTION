@@ -1,0 +1,36 @@
+✔ gradiente MLP confere com diferença numérica (5.436017ms)
+✔ holdout separado e guardas; modelo não atua (1683.8645ms)
+✔ revisão explícita, origem virtual, replay, hash, rollback e revogação (62.35616ms)
+{ ok: 800000, bad: 200000, seed: 20261208 }
+✔ contrato e renderização em todos os formatos (4.620325ms)
+✔ sequência repetida, sessão alheia e parada (0.971003ms)
+✔ limites e campos desconhecidos (0.565741ms)
+✔ um milhão de validações de protocolo (2063.702635ms)
+✔ objetos internos corrompidos rejeitados sem interromper validação (0.520296ms)
+✔ 192 receitas base válidas e identificáveis (276.21074ms)
+✔ 120 personalidades com parâmetros e identificadores distintos (0.478992ms)
+✔ 1920 reações únicas em 16 situações e animação válida (188.170121ms)
+✔ 100000 eventos e recuperação com semente fixa (430.369405ms)
+✔ máscaras, dimensões e dados inválidos (4.405559ms)
+✔ campos explícitos somente e fluxo exige ficção (9.84028ms)
+✔ resultados limitados, dedupe, pesos e determinismo (5.960486ms)
+✔ três motores, hash, dedupe, biblioteca isolada e autorização explícita (57.828355ms)
+✔ prévia, abstenção, reversão e revogação da variação bidimensional (32.605675ms)
+✔ exact UTF-8 and Python interoperation (359.322116ms)
+✔ reject unpinned and unsupported observations (4.099341ms)
+✔ duplicate keys, expected hash, bounds and provenance consistency (14.126149ms)
+✔ fusão: confirma conflitos, dedupe, troca, permanência da base e rollback (7.511ms)
+✔ autorização separada: marcação, revogação limpa texto, proíbe derivados e rollback (1.97208ms)
+✔ import declarativo e export EMO-LINK reais; nunca texto, vídeo nem hardware (2.311644ms)
+✔ mundo é somente contrato: pedido, replay, limites, proveniência não verificada e sem simular (7.121531ms)
+✔ rig: relação numérica, faixa, incerteza, preservação geométrica e LCD válido (510.781043ms)
+✔ bibliografia bloqueia uso como dataset e mantém licença explícita (0.351853ms)
+✔ resultado WebGL real ROBOFICINA: PIN exato, replay passivo e vínculo idempotente (61.95395ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2737.710273

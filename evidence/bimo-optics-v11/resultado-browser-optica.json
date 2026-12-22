@@ -1,0 +1,22 @@
+{
+  "browser": "151.0.7922.34",
+  "checks": [
+    "13 bancadas",
+    "fonte autorizada",
+    "hash adulterado recusado",
+    "prova oficial verificada",
+    "dedupe",
+    "prévia sem aplicação automática",
+    "rig virtual aplicado",
+    "exportação íntegra",
+    "persistência IndexedDB",
+    "rollback",
+    "revogação remove relatório e ajuste",
+    "fallback manual",
+    "mobile sem overflow"
+  ],
+  "javascript_errors": [],
+  "external_requests": [],
+  "video_uploaded": false,
+  "native_engines_run_in_browser": false
+}

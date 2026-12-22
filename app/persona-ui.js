@@ -1,3 +1,4 @@
+import {renderOpticalStudio} from './persona-optics-ui.mjs';
 import {renderRig} from './persona-rig-ui.mjs';
 import * as core from './persona-core.mjs';
 import { CODES16, SIGNS, parseEditorial, proposeEditorial } from './persona-editorial.mjs';
@@ -15,7 +16,8 @@ const screens=[
  ['Export visual','Confira a saída antes de gerar um arquivo local.'],
  ['Fila de experiências','Prepare um plano para o HIP Arena e revise resultados técnicos importados.'],
  ['Evolução da persona','Explore o grafo local, o replay e as versões elegíveis.'],
- ['Rig Facial','Relacione canais normalizados a pontos da malha de um avatar fictício.']
+ ['Rig Facial','Relacione canais normalizados a pontos da malha de um avatar fictício.'],
+ ['Óptica técnica','Revise provas de contorno virtual e aplique um ajuste ao rig após confirmação.']
 ];
 let studio,screen=0, fusion=null, fusionDraft=null, bench=null, worldMod, worldRequest=null, worldResult=null, demoResult=false, busy=false, playback=null, exportText='';
 const project=()=>core.project(studio.state);
@@ -29,7 +31,7 @@ const form=(id,fn)=>$(id).addEventListener('submit',e=>{e.preventDefault();safe(
 const click=(id,fn)=>$(id).addEventListener('click',()=>safe(fn));
 const stopPlayback=()=>{cancelAnimationFrame(playback);playback=null;globalThis.speechSynthesis?.cancel()};
 function saveLabel(){$('p-save').textContent=studio.saved?'Registro local (IndexedDB)':'Sessão temporária · sem persistência'}
-async function act(fn,message){if(busy)return;busy=true;try{const result=fn(studio.state);await studio.save();saveLabel();releaseMedia?.();releaseMedia=null;render(false);msg(message);return result}catch(error){$('p-save').textContent='Alteração não confirmada · recarregue antes de tentar novamente';throw error}finally{busy=false}}
+async function act(fn,message){if(busy)return;busy=true;try{const result=await fn(studio.state);await studio.save();saveLabel();releaseMedia?.();releaseMedia=null;render(false);msg(message);return result}catch(error){$('p-save').textContent='Alteração não confirmada · recarregue antes de tentar novamente';throw error}finally{busy=false}}
 function safe(fn){try{Promise.resolve(fn()).catch(e=>msg(e.message||String(e),true))}catch(e){msg(e.message||String(e),true)}}
 function row(target,title,detail){const e=elem('article',null,'p-cardline');e.append(elem('strong',title));if(detail)e.append(elem('p',detail));target.append(e);return e}
 function list(id,items,renderRow,empty='Nenhum registro nesta bancada.'){const t=$(id);t.replaceChildren();if(!items.length)t.append(elem('p',empty,'p-empty'));for(const item of items)renderRow(t,item)}
@@ -47,7 +49,7 @@ function render(focus){const p=project();if(!p)throw Error('Projeto local não d
  $('p-kicker').textContent='BANCADA '+String(screen+1).padStart(2,'0')+' / '+screens.length;$('p-title').textContent=screens[screen][0];$('p-intro').textContent=screens[screen][1];
  $('p-context').textContent=p.name+' · '+((p.name.toLowerCase().includes('bimo'))?'demonstração de personagem fictício.':'projeto de personagem fictício.');
  for(const [i,b] of [...navigation.children].entries())b.setAttribute('aria-current',i===screen?'page':'false');
- [library,media,profile,voice,references,fuse,validation,chat,exportPanel,wild,evolution,facialRig][screen](p);
+ [library,media,profile,voice,references,fuse,validation,chat,exportPanel,wild,evolution,facialRig,opticLab][screen](p);
  if(focus)$('bancada').focus();
 }
 function library(p){
@@ -219,6 +221,7 @@ function validation(){desk.innerHTML='<div class="panel"><h2>Comparação em som
  function draw(){const t=$('p-bench-report');if(!t||!bench)return;t.replaceChildren();const n=x=>Number.isFinite(x)?x.toFixed(3):'indisponível';row(t,'Divisão por famílias',`Treino: ${bench.trainCount} · validação: ${bench.validationCount} · reserva: ${bench.testCount}`);row(t,'Baseline técnico',`Acurácia ${n(bench.baseline?.accuracy)} · Brier ${n(bench.baseline?.brier)}`);row(t,'Neural em sombra',`Acurácia ${n(bench.shadow?.accuracy)} · Brier ${n(bench.shadow?.brier)} · cobertura ${n(bench.shadow?.coverage)} · não aplicado`)}
  draw();click('p-bench',async()=>{const b=$('p-bench');b.disabled=true;try{const {runBenchmark}=await import('./bimo-learning.mjs');bench=runBenchmark();draw();msg('Comparação concluída. Nenhuma sugestão foi aplicada.')}finally{if(b.isConnected)b.disabled=!$('p-opt').checked}});
 }
+function opticLab(){return renderOpticalStudio({desk,state:()=>studio.state,active:project,act,notice:msg,manual:()=>open(11),assertCurrent:()=>studio.assertCurrent()});}
 function facialRig(p){return renderRig({desk,project:p,save:cfg=>act(s=>core.saveRig(s,cfg),'Rig virtual salvo.'),message:msg,canExport:async()=>{await studio.assertCurrent();return core.exportVisual(studio.state);}});}
 function chat(p){desk.innerHTML=`<div class="panel"><h2>Avatar · resposta sintética</h2><div class="p-stage" id="p-native-lcd" aria-label="Avatar LCD renderizado da receita ativa"></div><p>Ensaio por roteiro explícito, sem contato com outras pessoas. CCS não conectado.</p><div id="p-chat-log" aria-live="polite"></div><form id="p-chat-form" class="p-fields"><label>Fala de teste<input id="p-chat-msg" maxlength="220" placeholder="Ex.: Oi, Bimo" required></label><div class="p-actions"><button class="primary">Enviar ao roteiro local</button><button id="p-chat-clear" type="button">Limpar ensaio da tela</button></div></form></div>`;
  const r=core.recipe(studio.state);
