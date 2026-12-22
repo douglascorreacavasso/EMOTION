@@ -21,6 +21,7 @@
     "relatório demo e replay sem execução",
     "rig e calibração persistentes",
     "IndexedDB CAS impede gravar uma revisão superada",
+    "artefato WebGL ROBOFICINA: hash/schema, adulteração negada, dedupe e replay persistente",
     "Rig no viewport 390×844 sem overflow"
   ],
   "screens": [

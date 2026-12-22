@@ -1,3 +1,5 @@
+import {readFileSync} from 'node:fs';
+import * as N from '../app/persona-robo-observation.mjs';
 import {test} from 'node:test';
 import A from 'node:assert/strict';
 import {createRequire} from 'node:module';
@@ -80,3 +82,18 @@ test('bibliografia bloqueia uso como dataset e mantém licença explícita',()=>
  A.ok(references.length>=6);A.ok(references.every(r=>r.use==='education-only'&&/^https:\/\//.test(r.url)&&r.license&&r.reliability));
 });
 
+
+test('resultado WebGL real ROBOFICINA: PIN exato, replay passivo e vínculo idempotente',async()=>{
+ const bytes=readFileSync(new URL('../evidence/persona-integration/roboficina-webgl-observation.json',import.meta.url));
+ const st=C.fixture(), bad=bytes.slice(); const tampered=Buffer.from(bad);tampered[60]^=1;
+ await A.rejects(N.importNativeBmoArtifact(tampered),/SHA-256/);
+ const proof=await N.importNativeBmoArtifact(bytes);
+ A.equal(proof.hash,N.PIN);A.equal(proof.executedByEmotion,false);A.equal(proof.hipOrchestrationConnected,false);
+ A.deepEqual(proof.events.map(e=>e.tick),[0,2,3,4,6,7]);
+ A.throws(()=>C.attachNativeBmo(st,structuredClone(proof)),/Valide os bytes/);
+ A.equal(C.attachNativeBmo(st,proof).added,true);
+ A.equal(C.attachNativeBmo(st,await N.importNativeBmoArtifact(bytes)).added,false);
+ const p=C.project(st);A.equal(p.worldSessions.length,1);
+ A.deepEqual(N.checkStoredNativeBmo(p.worldSessions[0]).events,proof.events);
+ const s=grant(st);C.revokeSource(st,s.id);A.equal(p.worldSessions.length,1);
+});

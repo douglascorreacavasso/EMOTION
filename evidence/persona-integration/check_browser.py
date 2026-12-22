@@ -97,6 +97,25 @@ with sync_playwright() as w:
       try{await b.assertCurrent();return false}catch(e){return denied && /Outra aba/.test(e.message)}
     }""")
     assert cas;checks.append('IndexedDB CAS impede gravar uma revisão superada')
+    page.reload();expect(page.locator('#p-project option').first).to_be_attached();area(9)
+    artifact=source/'evidence/persona-integration/roboficina-webgl-observation.json'
+    raw=artifact.read_bytes(); tampered=bytes([raw[0]^1])+raw[1:]
+    page.locator('#w-native-file').set_input_files({'name':'prova-adulterada.json','mimeType':'application/json','buffer':tampered})
+    page.locator('#w-native-read').click();expect(page.locator('#w-native-status')).to_contain_text('SHA-256 diferente')
+    page.locator('#w-native-file').set_input_files(artifact);page.locator('#w-native-read').click()
+    expect(page.locator('#w-native-status')).to_contain_text('Resultado virtual ROBOFICINA verificado em navegador')
+    expect(page.locator('#w-native-preview')).to_contain_text('0b30ad876e00a217e')
+    page.screenshot(path=out/'14-fila-prova-real-roboficina.png',full_page=True)
+    page.locator('#w-native-ok').check();page.locator('#w-native-attach').click()
+    expect(page.locator('#p-notice')).to_contain_text('Prova de navegador vinculada')
+    page.locator('#w-native-file').set_input_files(artifact);page.locator('#w-native-read').click()
+    expect(page.locator('#w-native-status')).to_contain_text('verificado em navegador')
+    page.locator('#w-native-ok').check();page.locator('#w-native-attach').click()
+    expect(page.locator('#p-notice')).to_contain_text('nenhum registro duplicado')
+    page.reload();expect(page.locator('#p-project option').first).to_be_attached();area(10)
+    page.locator('#e-replay').click();expect(page.locator('#e-replay-summary')).to_contain_text('show_scripted_caption')
+    expect(page.locator('#p-notice')).to_contain_text('6 observações')
+    checks.append('artefato WebGL ROBOFICINA: hash/schema, adulteração negada, dedupe e replay persistente')
     q=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
     q.goto(origin+'/persona.html');q.locator('#p-menu').click();q.locator('#p-nav button').nth(11).click()
     assert q.locator('html').evaluate('(el)=>el.scrollWidth')<=390

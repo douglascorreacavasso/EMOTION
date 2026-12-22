@@ -1,3 +1,4 @@
+import {checkStoredNativeBmo,wasVerifiedBmoArtifact} from './persona-robo-observation.mjs';
 import {validateRig,lcdPreview} from './persona-rig.mjs';
 import {importWorldResult,worldReport} from './persona-world.mjs';
 // Persona Studio: authoring only. No image, microphone, account, network or person analysis.
@@ -122,7 +123,7 @@ export function revokeSource(state,id){
   p.versions=p.versions.filter(v=>!doomed.has(v.id));
   if(doomed.has(p.activeVersion))p.activeVersion=p.versions[0].id;
   if(p.pending?.sourceId===id||doomed.has(p.pending?.baseVersion))p.pending=null;
-  p.chat=[];p.reviews=p.reviews.filter(r=>!r.sourceIds?.includes(id));p.worldSessions=[];
+  p.chat=[];p.reviews=p.reviews.filter(r=>!r.sourceIds?.includes(id));
   return {removedVersions:doomed.size,activeVersion:p.activeVersion};
 }
 export function importDeclaredPersona(state,json,sourceId){
@@ -179,7 +180,7 @@ export function graph(state){
     add(o.id,'observation',o.kind,o.kind==='roteiro'?'linguagem':'gesto');edges.push({from:o.id,to:o.sourceId,type:'observa'});
   }
   for(const w of p.worldSessions){
-    add(w.id,'world','Relatório declarado · semente '+w.seed,'cenario');edges.push({from:p.id,to:w.id,type:'ensaio'});
+    add(w.id,'world',(w.kind==='roboficina-browser-receipt'?'Prova ROBOFICINA · semente ':'Relatório declarado · semente ')+w.seed,'cenario');edges.push({from:p.id,to:w.id,type:'ensaio'});
     for(const [key,count] of Object.entries(w.domains??{}))if(count>0){const id=w.id+':'+key;add(id,'metric',count+' eventos',key==='cenário'?'cenario':key==='memória'?'memoria':key);edges.push({from:w.id,to:id,type:'medida_declarada'});}
   }
   return {nodes,edges};
@@ -193,6 +194,13 @@ export function attachWorldRun(state,report){
   const w={id:uuid(),seed:r.seed,actions:r.actions,consistent:r.consistent,domains:r.domains,originVerified:false,report:source,at:stamp()};
   p.worldSessions.push(w);if(p.worldSessions.length>24)p.worldSessions.shift();return w;
 }
+export function attachNativeBmo(state,result){
+  if(!wasVerifiedBmoArtifact(result))throw Error('Valide os bytes da prova antes de vinculá-la.');
+  const clean=checkStoredNativeBmo(result),p=project(state);
+  if(p.worldSessions.some(w=>w.hash===clean.hash))return {added:false,hash:clean.hash};
+  p.worldSessions.push({...clean,id:uuid(),at:stamp()});if(p.worldSessions.length>24)p.worldSessions.shift();
+  return {added:true,hash:clean.hash};
+}
 function checked(x){
   if(!obj(x)||x.schema!==VERSION||!Number.isSafeInteger(x.revision)||x.revision<0||!Array.isArray(x.projects)||!x.projects.length||x.projects.length>24)throw Error('Base local incompatível.');
   const ids=new Set();
@@ -202,7 +210,7 @@ function checked(x){
     if(new Set(p.sources.map(s=>s.id)).size!==p.sources.length||p.sources.some(s=>!isId(s.id)||typeof s.display!=='boolean'||typeof s.revoked!=='boolean'||(s.revoked&&(s.display||s.train||s.export||s.text))))throw Error('Permissões locais inconsistentes.');
     if(new Set(p.versions.map(v=>v.id)).size!==p.versions.length||p.versions.some(v=>!isId(v.id)||!Array.isArray(v.sourceIds)||!v.sourceIds.every(id=>safeSource(p,id))))throw Error('Versão local inválida.');
     if(p.observations.some(o=>!safeSource(p,o.sourceId)))throw Error('Observação sem autorização.');
-    for(const w of p.worldSessions){const report=importWorldResult(JSON.stringify(w.report));if(report.origin!=='hip-arena-declared'||w.originVerified!==false)throw Error('Relatório arquivado fora do contrato.');}
+    for(const w of p.worldSessions){if(w.kind==='roboficina-browser-receipt'){checkStoredNativeBmo(w);continue;}const report=importWorldResult(JSON.stringify(w.report));if(report.origin!=='hip-arena-declared'||w.originVerified!==false)throw Error('Relatório arquivado fora do contrato.');}
     for(const v of p.versions)fields({label:v.label,color:v.color,tempo:v.tempo,traits:v.traits});
     active(p);
   }

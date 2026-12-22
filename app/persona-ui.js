@@ -235,7 +235,7 @@ function exportPanel(){desk.innerHTML='<div class="panel"><h2>Pacote visual EMO-
 }
 function downloadJSON(value,name){const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));const a=elem('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),500)}
 function wild(p){desk.innerHTML=`<div class="panel"><h2>Fila de experiências · HIP Arena</h2><p>EMOTION prepara e revisa arquivos. O HIP Arena orquestra; o mundo roda na ROBOFICINA. Ambos estão não conectados nesta versão. Não há botões de executar, pausar ou parar: essas ações pertencem ao HIP Arena.</p><form id="w-plan" class="p-fields"><div class="p-pair"><label>Seed<input id="w-seed" type="number" min="0" max="4294967295" value="42" required></label><label>Orçamento de ações<input id="w-steps" type="number" min="4" max="64" value="12" required></label></div><label>Limite de tempo (ms)<input id="w-limit" type="number" min="1000" max="120000" value="30000" required></label><p>Cenário de contrato: Bimo · exploração virtual. O plano não contém comandos físicos nem inicia o cenário.</p><div class="p-actions"><button class="primary">Preparar plano</button><button id="w-download" type="button" disabled>Baixar plano JSON</button></div></form><pre id="w-plan-preview" hidden></pre></div>
-<div class="panel"><h2>Revisar relatório recebido</h2><p id="w-result-note">Nenhum resultado analisado. O exemplo disponível nesta mesa é uma fixture, não uma sessão executada.</p><div class="p-fields"><label>Relatório técnico JSON<input id="w-file" type="file" accept=".json,application/json"></label><div class="p-actions"><button id="w-read">Validar relatório</button><button id="w-example">Abrir exemplo sintético</button></div><pre id="w-result" hidden></pre><label class="p-check"><input id="w-verify" type="checkbox" disabled>Revisei este resumo e quero vinculá-lo ao grafo local.</label><div><button id="w-attach" class="primary" disabled>Vincular resumo técnico</button></div></div></div>`;
+<div class="panel"><h2>Revisar relatório recebido</h2><p id="w-result-note">Nenhum resultado analisado. O exemplo disponível nesta mesa é uma fixture, não uma sessão executada.</p><div class="p-fields"><label>Relatório técnico JSON<input id="w-file" type="file" accept=".json,application/json"></label><div class="p-actions"><button id="w-read">Validar relatório</button><button id="w-example">Abrir exemplo sintético</button></div><pre id="w-result" hidden></pre><label class="p-check"><input id="w-verify" type="checkbox" disabled>Revisei este resumo e quero vinculá-lo ao grafo local.</label><div><button id="w-attach" class="primary" disabled>Vincular resumo técnico</button></div></div></div><div class="panel"><h2>Prova virtual ROBOFICINA</h2><p>Importação passiva de uma prova WebGL sintética conhecida, com integridade verificada. HIP orquestração ainda não conectada. Nenhum cenário vai rodar aqui.</p><div class="p-fields"><a download href="evidence/persona-integration/roboficina-webgl-observation.json">Baixar arquivo de prova fornecido</a><label>Resultado virtual ROBOFICINA JSON<input id="w-native-file" type="file" accept=".json,application/json"></label><button id="w-native-read">Verificar prova de navegador</button></div><p id="w-native-status" role="status">Nenhuma prova verificada nesta aba.</p><pre id="w-native-preview" hidden></pre><label class="p-check"><input id="w-native-ok" type="checkbox" disabled>Confirmo o vínculo somente com o grafo técnico deste projeto.</label><button id="w-native-attach" disabled>Vincular prova passiva</button></div>`;
  function draw(){if(worldRequest){$('w-plan-preview').hidden=false;$('w-plan-preview').textContent=JSON.stringify(worldRequest,null,2);$('w-download').disabled=false}if(worldResult){$('w-result').hidden=false;$('w-result').textContent=JSON.stringify(worldMod.worldReport(worldResult),null,2);$('w-result-note').textContent=demoResult?'Relatório de exemplo sintético. Não foi executado pelo EMOTION e não será anexado ao histórico.':worldRequest?'Arquivo importado e validado para o plano da sessão. Isso não autentica seu emissor.':'Arquivo importado e validado. Sem plano local para comparação ou prova de autoria.';$('w-verify').disabled=demoResult;}}
  const load=async()=>worldMod ||= await import('./persona-world.mjs');
  const still=()=>screen===9&&project().id===p.id;
@@ -244,12 +244,41 @@ function wild(p){desk.innerHTML=`<div class="panel"><h2>Fila de experiências ·
  click('w-download',()=>{if(worldRequest)downloadJSON(worldRequest,'emotion-hip-arena-plano.json')});
  click('w-read',async()=>{const file=$('w-file').files[0];if(!file||file.size>65536)throw Error('Selecione relatório JSON de até 64 KB.');await load();const data=await file.text();if(!still())return;worldResult=worldMod.importWorldResult(data,worldRequest||undefined);demoResult=worldResult.origin==='synthetic-fixture';$('w-verify').checked=false;$('w-attach').disabled=true;draw();msg('Relatório validado localmente. Revise antes de vincular.')});
  click('w-example',async()=>{await load();if(!still())return;worldResult=worldMod.demoWorldResult(worldRequest||undefined);demoResult=true;$('w-verify').checked=false;$('w-attach').disabled=true;draw();msg('Exemplo sintético carregado; não é evidência de execução.')});
+ let native=null;
+ click('w-native-read',async()=>{
+   native=null;$('w-native-preview').hidden=true;$('w-native-ok').checked=false;$('w-native-ok').disabled=true;$('w-native-attach').disabled=true;
+   const f=$('w-native-file').files[0];if(!f||f.size>28000)throw Error('Selecione o arquivo JSON da prova de navegador.');
+   $('w-native-status').textContent='Conferindo schema e SHA-256…';
+   try{
+     const m=await import('./persona-robo-observation.mjs');
+     const proof=await m.importNativeBmoArtifact(await f.arrayBuffer());if(!still())return;native=proof;
+     $('w-native-status').textContent='Resultado virtual ROBOFICINA verificado em navegador · importação passiva. HIP orquestração ainda não conectada.';
+     $('w-native-preview').textContent=JSON.stringify({observacoes:proof.actions,ticks:proof.ticks,sha256:proof.hash,origem:proof.provenance,execucaoNoEmotion:false},null,2);
+     $('w-native-preview').hidden=false;$('w-native-ok').disabled=false;
+   }catch(e){if(still())$('w-native-status').textContent='Prova não vinculada: '+e.message;throw e}
+ });
+ $('w-native-ok').onchange=()=>{$('w-native-attach').disabled=!native||!$('w-native-ok').checked};
+ click('w-native-attach',()=>{
+   if(!native||!$('w-native-ok').checked)return;
+   if(project().worldSessions.some(w=>w.hash===native.hash))return msg('Esta prova já está no grafo; nenhum registro duplicado.');
+   const toSave=native;native=null;worldResult=null;return act(s=>core.attachNativeBmo(s,toSave),'Prova de navegador vinculada. O mundo e o HIP não foram acionados.');
+ });
  $('w-verify').onchange=()=>{$('w-attach').disabled=!worldResult||demoResult||!$('w-verify').checked};
  click('w-attach',()=>{if(!worldResult||demoResult||!$('w-verify').checked)return;const report=worldMod.worldReport(worldResult);worldResult=null;return act(s=>core.attachWorldRun(s,report),'Resumo técnico vinculado; o arquivo bruto não foi persistido.')});
 }
 function evolution(p){desk.innerHTML='<div class="panel"><h2>Grafo local e retenção</h2><p>O grafo liga registros reais do projeto. O treinamento técnico é separado e nunca promove resultados automaticamente. A remoção de fonte invalida versões dependentes.</p><div id="e-graph"></div><details><summary>Ver nós e relações</summary><pre id="e-json"></pre></details></div><div class="panel"><h2>Versões e rollback</h2><div id="e-versions"></div></div><div class="panel"><h2>Replay do relatório da sessão</h2><button id="e-replay" disabled>Inspecionar sequência de eventos</button><pre id="e-replay-summary" hidden></pre></div>';
  const g=core.graph(studio.state);row($('e-graph'),'Conexões registradas',`${g.nodes.length} nós · ${g.edges.length} ligações`);$('e-json').textContent=JSON.stringify(g,null,2);
  list('e-versions',p.versions||[],(t,v)=>{const active=v.id===p.activeVersion||v.id===p.activeVersion?.id;const invalid=v.revoked||v.invalid||v.eligible===false;const r=row(t,v.id,active?'Ativa':invalid?'Indisponível · fonte revogada':'Versão arquivada');if(active||invalid)return;const b=elem('button','Voltar para '+v.id);b.onclick=()=>safe(()=>{if(!confirm('Restaurar esta versão do personagem?'))return;fusion=fusionDraft=null;return act(s=>core.rollback(s,v.id),'Versão restaurada.')});r.append(b)});
- const replaySource=worldResult||p.worldSessions?.at(-1)?.report;$('e-replay').disabled=!replaySource;click('e-replay',async()=>{worldMod ||= await import('./persona-world.mjs');if(screen!==10)return;const e=$('e-replay-summary');e.hidden=false;e.textContent=JSON.stringify(worldMod.replayWorld(replaySource,24),null,2);msg(replaySource.origin==='synthetic-fixture'?'Sequência do exemplo sintético, sem executar o cenário.':'Sequência lida do relatório; o cenário não foi executado.');});
+ const stored=p.worldSessions?.at(-1), replaySource=worldResult||stored?.report;$('e-replay').disabled=!replaySource;
+ click('e-replay',async()=>{
+   if(!worldResult&&stored?.kind==='roboficina-browser-receipt'){
+     const m=await import('./persona-robo-observation.mjs');if(screen!==10||project().id!==p.id)return;
+     const proof=m.checkStoredNativeBmo(stored),e=$('e-replay-summary');e.hidden=false;e.textContent=JSON.stringify(proof.events,null,2);
+     return msg('Replay de 6 observações da prova de navegador ROBOFICINA, importação passiva. HIP ainda não conectado.');
+   }
+   worldMod ||= await import('./persona-world.mjs');if(screen!==10||project().id!==p.id)return;
+   const e=$('e-replay-summary');e.hidden=false;e.textContent=JSON.stringify(worldMod.replayWorld(replaySource,24),null,2);
+   msg(replaySource.origin==='synthetic-fixture'?'Sequência do exemplo sintético, sem executar o cenário.':'Sequência lida do relatório; o cenário não foi executado.');
+ });
 }
 try{studio=await core.openStudio();saveLabel();render(false);if(studio.warning)msg(studio.warning,true)}catch(e){msg('Não foi possível abrir Persona Lab: '+e.message,true)}
