@@ -45,7 +45,8 @@
  x('s5-context-add').onclick=()=>{if(!subject||!x('s5-consent').checked||!x('s5-context').value||contexts.length>=100)return msg('Carregue material autorizado e marque contexto visível');contexts.push({time:v.currentTime,observation:x('s5-context').value,source:'operator',objectROI:rects.object||null,manualFocus:gaze||null});gallery();msg('Contexto observado registrado, sem inferência de emoção')};
  x('s5-export').onclick=()=>{if(!subject||!x('s5-consent').checked)return msg('Nenhuma sessão autorizada');let data={schema:'emotion.scanner-session.v1',scope:'fictional-screen-only',subject,observations:rows.map(({preview,...r})=>r),contexts,geometricPersona:summary,automaticTraining:false,applied:false};let u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='emotion-evidencias.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
  fields();gallery();
- cleanup=()=>{disposed=true;v.ontimeupdate=null;v.onloadeddata=null;v.onerror=null;v.pause();v.removeAttribute('src');v.load();if(url)URL.revokeObjectURL(url);stage.classList.remove('r5-stage');cleanup=null};
+ let manualDispose=null;import('./manual-annotations-ui-r15.mjs').then(m=>{if(!disposed)manualDispose=m.mountManual(stage)}).catch(e=>msg('Anotação manual indisponível: '+e.message));
+ cleanup=()=>{if(manualDispose)manualDispose();disposed=true;v.ontimeupdate=null;v.onloadeddata=null;v.onerror=null;v.pause();v.removeAttribute('src');v.load();if(url)URL.revokeObjectURL(url);stage.classList.remove('r5-stage');cleanup=null};
  }
  root.EMOScannerR5={mount,dispose(){if(cleanup)cleanup()}};
 })(globalThis);
