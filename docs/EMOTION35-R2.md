@@ -1,0 +1,11 @@
+# EMOTION candidata R2 — execução 23/12/2026
+Esta rodada é alteração manual orientada pela prova real RIP, não código gerado autonomamente pelo HIP/RIP. Base R1 preservada. A aparência é autoral vetorial, não reprodução pixel a pixel das imagens de referência, nem modelo 3D de pele realista.
+
+## Visual e scanner
+- Janela 1344×756: 35 rotas renderizadas e home cabe na janela, com scroll interno quando necessário. Visor LCD ganhou olhos arredondados, pupilas, brilho, moldura, scanlines e camadas. Cabeça humanoide é desenho vetorial de engenharia, não malha física.
+- Tela 20 renderiza a própria imagem sintética de teste (160×100) e permite editar retângulos hierárquicos da carcaça, visor, dois olhos e boca. A análise não usa cor global: mede contraste contra a borda de cada região. Teste visível com 3 componentes estáveis; ocultação deliberada de um olho causa 2/3 e abstinência. Essa função processa apenas os quadros sintéticos incorporados. Não aceita vídeo nem faz análise humana.
+- Importa recibo sintético JSON do RIP; valida esquema, contagem e hashes em formato, sem certificar autoria criptográfica. A prova real do RIP (commit cumulativo a587c4aa, harness 32de8d2) executou 2 PNG e 1 WebM selecionados, registro queued, motor RIPVision/Tracking em duas imagens com ROI, status rip-analysis, completo=false. Cena inteira 1 região; visor 3 estáveis. O vídeo permaneceu anexo. O recibo de análise desta fixture está em evidence/emotion35-r2/rip-fixture-analysis.json.
+
+## Provas
+Teste Electron real isolado em 23/12: 35/35 rotas 1344×756; home sem overflow do viewport; controles dos olhos alteram SVG; scanner 3→2 regiões e abstinência; importação da prova RIP 1→3. Capturas reais de 01, 20 e 35, medições de todas as 35 rotas e recibo sintético no diretório de evidência. Teste reproduzível em tests/emotion35-r2-electron.cjs (EMOTION_TEST_ROOT diretório de teste, EMOTION_TEST_RECEIPT caminho de recibo sintético autorizado). Sem instalação ou hardware físico.
+Pendências: fidelidade de todos os painéis, render humanoide/robô corpo 3D real, análise de vídeos autorizados via anotação e integração automática do scanner com RIP, ligar módulos de demonstração aos motores funcionais, validar instalação e desempenho real. Nenhuma métrica física reivindicada.

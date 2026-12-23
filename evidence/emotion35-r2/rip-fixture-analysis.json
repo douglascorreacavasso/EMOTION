@@ -1,0 +1,30 @@
+{
+  "schema": "rip.brief-analysis.v1",
+  "engine": "RIPVision + RIPTracking",
+  "subject": "synthetic-fictional-robot",
+  "frames": [
+    {
+      "frame": 0,
+      "sha256": "f6ce235db7d5b6ab16a6eb01caa0bff740e77df24098ac99788b641b5de165fa",
+      "whole": 1,
+      "roi": 3
+    },
+    {
+      "frame": 1,
+      "sha256": "cbc386b9fc66e791a38e4867957b28e7187a0fc2a5e9b97f73280e6a98586254",
+      "whole": 1,
+      "roi": 3
+    }
+  ],
+  "roi": {
+    "x": 50,
+    "y": 24,
+    "w": 60,
+    "h": 30
+  },
+  "wholeTracks": 1,
+  "roiTracks": 3,
+  "stableTracks": 3,
+  "decision": "geometria consistente (hipótese)",
+  "scope": "Comparação cromática e geométrica de duas imagens sintéticas; sem semântica, identidade, emoções, voz ou execução de programa."
+}

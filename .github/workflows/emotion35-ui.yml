@@ -1,7 +1,7 @@
 name: EMOTION R1 — UI candidata
 on:
   push:
-    branches: ['candidate/emotion35-cyberpunk-ui-r1']
+    branches: ['candidate/emotion35-cyberpunk-ui-r1','candidate/emotion35-cyberpunk-r2']
   workflow_dispatch:
 permissions:
   contents: read

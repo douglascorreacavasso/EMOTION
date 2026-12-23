@@ -23,6 +23,13 @@ try:
   assert 'etapa 2' in page.locator('#stage').inner_text().lower()
   page.locator('[data-act="approve"]').click()
   assert 'Avaliação registrada' in page.locator('#status').inner_text()
+  page.locator('[data-act="roi-test"]').click()
+  assert '3/3' in page.locator('#stage').inner_text()
+  page.locator('[data-act="roi-abstain"]').click()
+  assert '2/3' in page.locator('#stage').inner_text()
+  page.locator('#rip-evidence').set_input_files(str(root/'evidence'/'emotion35-r2'/'rip-fixture-analysis.json'))
+  page.get_by_text('Evidência RIP importada',exact=True).wait_for()
+  page.screenshot(path=str(output/'20-evidence.png'),full_page=True)
   assert not errs, errs
   b.close()
  print('35/35 rotas abertas; ajuste da abertura dos olhos, navegação scanner e avaliação aprovados')
