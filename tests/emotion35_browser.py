@@ -20,7 +20,7 @@ try:
   assert before!=page.locator('[data-preview]').inner_html()
   page.locator('#routes button[data-route="20"]').click()
   page.locator('[data-act="nextstep"]').click()
-  assert 'etapa 2' in page.locator('#stage').inner_text()
+  assert 'etapa 2' in page.locator('#stage').inner_text().lower()
   page.locator('[data-act="approve"]').click()
   assert 'Avaliação registrada' in page.locator('#status').inner_text()
   assert not errs, errs
