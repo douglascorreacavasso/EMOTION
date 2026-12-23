@@ -43,3 +43,6 @@ body[data-route="20"] #routes button{font-size:9px;padding:2px 5px;height:21px;l
 
 .r7-bezel{height:260px;max-height:100%;width:min(95%,500px);min-height:0;align-self:center;justify-self:center}.r7-glass{height:100%;min-height:0}.r7-glass svg{height:100%!important;width:100%!important}.r6-screen:has(.r7-bezel){min-height:170px;padding:7px}.r7-profiles button{padding:4px 7px}#r7-radar{height:80px;flex:none}#r7-traits .r6-rng{font-size:10px;gap:2px!important}.r6-grid .r6-pad:has(#r7-palette) select{padding:4px}.r6-grid .r6-pad:has(#r7-palette){gap:3px}.r6-grid .r6-pad:has(#r7-palette) .r6-rng{padding:0;gap:2px!important}.r7-palette svg{height:23px!important}
 
+
+#r7-radar{height:106px}#r7-radar svg{width:100%;height:100%}#r8-savedbar{display:flex;gap:6px;align-items:center}#r8-savedbar>button{padding:4px;font-size:10px;flex:none}#r8-savedbar #r7-saved{flex:1;max-height:35px;overflow:auto}.r7-bezel{width:min(96%,540px);height:275px}.r8-state{display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:10px}.r8-state label{display:grid;gap:2px;color:#b6d9e5}.r8-state small{grid-column:1/3;color:#89a7b8}.r7-stimuli{margin-top:2px}.r6-grid .r6-pad:has(#r7-palette) .r6-rng{gap:1px!important}.r6-grid .r6-pad:has(#r7-palette) select{padding:3px;font-size:11px}
+
