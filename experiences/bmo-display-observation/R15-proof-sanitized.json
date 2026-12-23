@@ -1,0 +1,76 @@
+{
+  "baseline": {
+    "manual_regions_supported": 2,
+    "manual_only_exported_observations": 0,
+    "manual_keyframe_persistence": false
+  },
+  "synthetic": {
+    "manual_regions_per_keyframe": [
+      5,
+      2
+    ],
+    "roundtrip_equal": true,
+    "undo_equal": true,
+    "redo_equal": true,
+    "zoom_equal": true,
+    "handle_edit": true,
+    "explicit_abstention": true,
+    "source_hash_match": true,
+    "no_pixel_payload": true,
+    "editor_in_fresh_renderer": true
+  },
+  "private_authorized_sequence": {
+    "bmo": {
+      "manualRegions": 5,
+      "keyframes": 2,
+      "verifiedSource": true,
+      "ambiguousWithoutGeometry": true,
+      "defaultR5Restored": true
+    },
+    "consoleErrors": [],
+    "externalRequestsBlocked": 0
+  },
+  "limitations": [
+    "same renderer reopening same route timed out at export enable after synthetic completed; fresh separate renderer passed BMO; no multi-source session homologation",
+    "initial harness declaration collision corrected; no autonomous detection or inference",
+    "one annotation per role per keyframe; no multiple instances per role",
+    "source <=16 MB; larger R5 unchanged",
+    "no mask segmentation, interpolation or training",
+    "none of 35 screens completely visually homologated"
+  ],
+  "rip": {
+    "queued": true,
+    "four_authorial_reference_screens": true,
+    "autonomous_execution": false
+  },
+  "synthetic_final_electron": {
+    "r12": {
+      "manualBodyVisor": 2,
+      "independentLandmarkTools": 0,
+      "manualExportedRegions": 0,
+      "seekClears": true
+    },
+    "r15": {
+      "manualRegions": 7,
+      "keyframes": 2,
+      "editablePolygon": true,
+      "handles": true,
+      "undoRedo": true,
+      "zoomInvariant": true,
+      "manualExportRoundtrip": true,
+      "seekNoPropagation": true,
+      "explicitAbstention": true,
+      "sourceHash": true,
+      "noPixels": true
+    },
+    "consoleErrors": [],
+    "externalRequestsBlocked": 0
+  },
+  "unit_tests": {
+    "total": 15,
+    "new": 5,
+    "previous": 10,
+    "pass": 15
+  },
+  "visual_fix": "active-only label and lateral overflow; synthetic final proof; BMO earlier proof unchanged"
+}
