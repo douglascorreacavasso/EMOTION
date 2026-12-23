@@ -33,4 +33,3 @@ function createServer(root,relay,{lan=false}={}){
 }
 function listen(server,port,host){return new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,host,()=>{server.removeListener('error',reject);resolve(server)})})}
 module.exports={allowed,createRelay,createServer,listen,addresses};
-
