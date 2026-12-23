@@ -1,0 +1,597 @@
+[
+  {
+    "id": 1,
+    "title": "EMOTION — 1. Página inicial",
+    "rendered": true,
+    "consoleErrors": 0,
+    "demoControls": 0,
+    "disabledControls": 0,
+    "viewport": {
+      "w": 1344,
+      "h": 615,
+      "scrollW": 1344,
+      "scrollH": 615
+    },
+    "reference": "individual não confirmada nesta rodada",
+    "decision": "NÃO HOMOLOGADA",
+    "gap": "Painel inicial: métricas 120/192/1920/1440 ilustrativas; sem base de personalidades validada."
+  },
+  {
+    "id": 2,
+    "title": "EMOTION — 2. Estúdio de expressões",
+    "rendered": true,
+    "consoleErrors": 0,
+    "demoControls": 0,
+    "disabledControls": 0,
+    "viewport": {
+      "w": 1344,
+      "h": 615,
+      "scrollW": 1344,
+      "scrollH": 615
+    },
+    "reference": "root dispõe de referência original; revisão pendente",
+    "decision": "PARCIAL",
+    "gap": "R8: cinco arquétipos autorais, radar, parâmetros vinculados, edição e animação LCD; não 120 perfis nem fidelidade total."
+  },
+  {
+    "id": 3,
+    "title": "EMOTION — 3. Receitas e geometria",
+    "rendered": true,
+    "consoleErrors": 0,
+    "demoControls": 2,
+    "disabledControls": 0,
+    "viewport": {
+      "w": 1344,
+      "h": 615,
+      "scrollW": 1344,
+      "scrollH": 615
+    },
+    "reference": "individual não confirmada nesta rodada",
+    "decision": "NÃO HOMOLOGADA",
+    "gap": "Face genérica compartilhada; geometria/receitas completas e fidelidade ausentes."
+  },
+  {
+    "id": 4,
+    "title": "EMOTION — 4. Estados ao vivo",
+    "rendered": true,
+    "consoleErrors": 0,
+    "demoControls": 4,
+    "disabledControls": 0,
+    "viewport": {
+      "w": 1344,
+      "h": 615,
+      "scrollW": 1344,
+      "scrollH": 615
+    },
+    "reference": "individual não confirmada nesta rodada",
+    "decision": "NÃO HOMOLOGADA",
+    "gap": "Estados simulados; sem dinâmica real de estímulos."
+  },
+  {
+    "id": 5,
+    "title": "EMOTION — 5. Estímulos e estados",
+    "rendered": true,
+    "consoleErrors": 0,
+    "demoControls": 4,
+    "disabledControls": 0,
+    "viewport": {
+      "w": 1344,
+      "h": 615,
+      "scrollW": 1344,
+      "scrollH": 615
+    },
+    "reference": "individual não confirmada nesta rodada",
+    "decision": "NÃO HOMOLOGADA",
+    "gap": "Controles demo; resposta temporal real não homologada."
+  },
+  {
+    "id": 6,
+    "title": "EMOTION — 6. Corpos virtuais",
+    "rendered": true,
+    "consoleErrors": 0,
+    "demoControls": 5,
+    "disabledControls": 0,
+    "viewport": {
+      "w": 1344,
+      "h": 615,
+      "scrollW": 1344,
+      "scrollH": 615
+    },
+    "reference": "individual não confirmada nesta rodada",
+    "decision": "NÃO HOMOLOGADA",
+    "gap": "Corpo genérico; não tem modelo físico nem composição real."
+  },
+  {
+    "id": 7,
+    "title": "EMOTION — 7. Biblioteca e quarentena",
+    "rendered": true,
+    "consoleErrors": 0,
+    "demoControls": 0,
+    "disabledControls": 0,
+    "viewport": {
+      "w": 1344,
+      "h": 615,
+      "scrollW": 1344,
+      "scrollH": 615
+    },
+    "reference": "visível qualitativamente",
+    "decision": "PARCIAL",
+    "gap": "R8: 192 receitas nativas, famílias visualmente distintas, filtro/preview/editar/exportar, quarentena e reimport; banco ROBOFICINA estático privado, não animação nativa."
+  },
+  {
+    "id": 8,
+    "title": "EMOTION — 8. Receitas vetoriais",
+    "rendered": true,
+    "consoleErrors": 0,
+    "demoControls": 2,
+    "disabledControls": 0,
+    "viewport": {
+      "w": 1344,
+      "h": 615,
+      "scrollW": 1344,
+      "scrollH": 615
+    },
+    "reference": "individual não confirmada nesta rodada",
+    "decision": "NÃO HOMOLOGADA",
+    "gap": "Face genérica; edição vetorial por nós não efetiva."
+  },
+  {
+    "id": 9,
+    "title": "EMOTION — 9. Mundo 3D",
+    "rendered": true,
+    "consoleErrors": 0,
+    "demoControls": 0,
+    "disabledControls": 0,
+    "viewport": {
+      "w": 1344,
+      "h": 615,
+      "scrollW": 1344,
+      "scrollH": 615
+    },
+    "reference": "root dispõe de referência original; revisão pendente",
+    "decision": "PARCIAL",
+    "gap": "R8: malha procedural CPU, juntas, órbita, 4 estados, estímulo temporizado, ângulos simulados; falta modelo mecânico detalhado e gráficos históricos."
+  },
+  {
+    "id": 10,
+    "title": "EMOTION — 10. Juntas e calibração",
+    "rendered": true,
+    "consoleErrors": 0,
+    "demoControls": 5,
+    "disabledControls": 0,
+    "viewport": {
+      "w": 1344,
+      "h": 615,
+      "scrollW": 1344,
+      "scrollH": 615
+    },
+    "reference": "individual não confirmada nesta rodada",
+    "decision": "NÃO HOMOLOGADA",
+    "gap": "Calibração e juntas demonstrativas; sem motor cinemático homologado."
+  },
+  {
+    "id": 11,
+    "title": "EMOTION — 11. Placa EMO-P",
+    "rendered": true,
+    "consoleErrors": 0,
+    "demoControls": 4,
+    "disabledControls": 0,
+    "viewport": {
+      "w": 1344,
+      "h": 615,
+      "scrollW": 1344,
+      "scrollH": 615
+    },
+    "reference": "individual não confirmada nesta rodada",
+    "decision": "NÃO HOMOLOGADA",
+    "gap": "Placa simulada; sem protocolo/hardware testado."
+  },
+  {
+    "id": 12,
+    "title": "EMOTION — 12. Personalidade regional",
+    "rendered": true,
+    "consoleErrors": 0,
+    "demoControls": 5,
+    "disabledControls": 0,
+    "viewport": {
+      "w": 1344,
+      "h": 615,
+      "scrollW": 1344,
+      "scrollH": 615
+    },
+    "reference": "visível qualitativamente",
+    "decision": "NÃO HOMOLOGADA",
+    "gap": "Estilo regional listado; sem TTS regional medido nem parâmetros comportamentais reais."
+  },
+  {
+    "id": 13,
+    "title": "EMOTION — 13. Aprendizado",
+    "rendered": true,
+    "consoleErrors": 0,
+    "demoControls": 5,
+    "disabledControls": 0,
+    "viewport": {
+      "w": 1344,
+      "h": 615,
+      "scrollW": 1344,
+      "scrollH": 615
+    },
+    "reference": "visível qualitativamente",
+    "decision": "NÃO HOMOLOGADA",
+    "gap": "Grafo demo; sem atualização de pesos validada."
+  },
+  {
+    "id": 14,
+    "title": "EMOTION — 14. Consolidar experiências",
+    "rendered": true,
+    "consoleErrors": 0,
+    "demoControls": 5,
+    "disabledControls": 0,
+    "viewport": {
+      "w": 1344,
+      "h": 615,
+      "scrollW": 1344,
+      "scrollH": 615
+    },
+    "reference": "visível qualitativamente",
+    "decision": "NÃO HOMOLOGADA",
+    "gap": "Consolidação demo; sem transação/reversão real."
+  },
+  {
+    "id": 15,
+    "title": "EMOTION — 15. Teste cego",
+    "rendered": true,
+    "consoleErrors": 0,
+    "demoControls": 5,
+    "disabledControls": 0,
+    "viewport": {
+      "w": 1344,
+      "h": 615,
+      "scrollW": 1344,
+      "scrollH": 615
+    },
+    "reference": "visível qualitativamente",
+    "decision": "NÃO HOMOLOGADA",
+    "gap": "Teste cego demonstrativo, sem avaliação cega mensurada."
+  },
+  {
+    "id": 16,
+    "title": "EMOTION — 16. Configurações e privacidade",
+    "rendered": true,
+    "consoleErrors": 0,
+    "demoControls": 3,
+    "disabledControls": 0,
+    "viewport": {
+      "w": 1344,
+      "h": 615,
+      "scrollW": 1344,
+      "scrollH": 615
+    },
+    "reference": "visível qualitativamente",
+    "decision": "NÃO HOMOLOGADA",
+    "gap": "Privacidade indicada; backup/restore e permissões não verificados nesta rodada."
+  },
+  {
+    "id": 17,
+    "title": "EMOTION — 17. Instrução",
+    "rendered": true,
+    "consoleErrors": 0,
+    "demoControls": 4,
+    "disabledControls": 0,
+    "viewport": {
+      "w": 1344,
+      "h": 615,
+      "scrollW": 1344,
+      "scrollH": 615
+    },
+    "reference": "visível qualitativamente",
+    "decision": "NÃO HOMOLOGADA",
+    "gap": "Guia genérico; quatro passos operacionais reais não homologados."
+  },
+  {
+    "id": 18,
+    "title": "EMOTION — 18. Sequências sociais",
+    "rendered": true,
+    "consoleErrors": 0,
+    "demoControls": 1,
+    "disabledControls": 0,
+    "viewport": {
+      "w": 1344,
+      "h": 615,
+      "scrollW": 1344,
+      "scrollH": 615
+    },
+    "reference": "individual não confirmada nesta rodada",
+    "decision": "NÃO HOMOLOGADA",
+    "gap": "Timeline ilustrativa; sequências sociais não homologadas."
+  },
+  {
+    "id": 19,
+    "title": "EMOTION — 19. Estúdio de animação",
+    "rendered": true,
+    "consoleErrors": 0,
+    "demoControls": 1,
+    "disabledControls": 0,
+    "viewport": {
+      "w": 1344,
+      "h": 615,
+      "scrollW": 1344,
+      "scrollH": 615
+    },
+    "reference": "visível qualitativamente",
+    "decision": "NÃO HOMOLOGADA",
+    "gap": "Timeline e onion skinning ilustrativos, sem edição multitrilha real."
+  },
+  {
+    "id": 20,
+    "title": "EMOTION — 20. Scanner de vídeo e mimetismo",
+    "rendered": true,
+    "consoleErrors": 0,
+    "demoControls": 0,
+    "disabledControls": 1,
+    "viewport": {
+      "w": 1344,
+      "h": 637,
+      "scrollW": 1344,
+      "scrollH": 637
+    },
+    "reference": "individual não confirmada nesta rodada",
+    "decision": "PARCIAL",
+    "gap": "R5: scanner parcial local, ROI manual e timeline; detector automático R4 reprovado, R3 preservado; persona não confirmada."
+  },
+  {
+    "id": 21,
+    "title": "EMOTION — 21. Vetores e geometria",
+    "rendered": true,
+    "consoleErrors": 0,
+    "demoControls": 2,
+    "disabledControls": 0,
+    "viewport": {
+      "w": 1344,
+      "h": 615,
+      "scrollW": 1344,
+      "scrollH": 615
+    },
+    "reference": "individual não confirmada nesta rodada",
+    "decision": "NÃO HOMOLOGADA",
+    "gap": "Face compartilhada; editor vetorial específico ausente."
+  },
+  {
+    "id": 22,
+    "title": "EMOTION — 22. Central de integração",
+    "rendered": true,
+    "consoleErrors": 0,
+    "demoControls": 4,
+    "disabledControls": 0,
+    "viewport": {
+      "w": 1344,
+      "h": 615,
+      "scrollW": 1344,
+      "scrollH": 615
+    },
+    "reference": "visível qualitativamente",
+    "decision": "NÃO HOMOLOGADA",
+    "gap": "Transmissor de configuração não transmite; modo humanoide físico/API não homologado."
+  },
+  {
+    "id": 23,
+    "title": "EMOTION — 23. Conexão de dispositivos",
+    "rendered": true,
+    "consoleErrors": 0,
+    "demoControls": 4,
+    "disabledControls": 0,
+    "viewport": {
+      "w": 1344,
+      "h": 615,
+      "scrollW": 1344,
+      "scrollH": 615
+    },
+    "reference": "visível qualitativamente",
+    "decision": "NÃO HOMOLOGADA",
+    "gap": "Sem pareamento local real/QR e reconexão homologados."
+  },
+  {
+    "id": 24,
+    "title": "EMOTION — 24. Central de diagnóstico",
+    "rendered": true,
+    "consoleErrors": 0,
+    "demoControls": 0,
+    "disabledControls": 2,
+    "viewport": {
+      "w": 1344,
+      "h": 615,
+      "scrollW": 1344,
+      "scrollH": 615
+    },
+    "reference": "visível qualitativamente",
+    "decision": "PARCIAL",
+    "gap": "R11: 6 verificações reais software local, checklist manual indicativo, export JSON; não testa hardware, mic/câmera/GPU física, LAN ou servos."
+  },
+  {
+    "id": 25,
+    "title": "EMOTION — 25. Visor limpo",
+    "rendered": true,
+    "consoleErrors": 0,
+    "demoControls": 0,
+    "disabledControls": 0,
+    "viewport": {
+      "w": 1344,
+      "h": 756,
+      "scrollW": 1344,
+      "scrollH": 756
+    },
+    "reference": "visível qualitativamente",
+    "decision": "PARCIAL",
+    "gap": "R11: visor limpo e ACK real em duas janelas de mesma origem, payload inválido rejeitado, frame seguinte aceito; tela cheia física/LAN não homologadas."
+  },
+  {
+    "id": 26,
+    "title": "EMOTION — 26. Evolução de repertório",
+    "rendered": true,
+    "consoleErrors": 0,
+    "demoControls": 5,
+    "disabledControls": 0,
+    "viewport": {
+      "w": 1344,
+      "h": 615,
+      "scrollW": 1344,
+      "scrollH": 615
+    },
+    "reference": "individual não confirmada nesta rodada",
+    "decision": "NÃO HOMOLOGADA",
+    "gap": "Grafo exemplo; sem evolução/repertório cumulativo validado."
+  },
+  {
+    "id": 27,
+    "title": "EMOTION — 27. Microexpressões autônomas",
+    "rendered": true,
+    "consoleErrors": 0,
+    "demoControls": 0,
+    "disabledControls": 0,
+    "viewport": {
+      "w": 1344,
+      "h": 615,
+      "scrollW": 1344,
+      "scrollH": 615
+    },
+    "reference": "visível qualitativamente",
+    "decision": "PARCIAL",
+    "gap": "R10: piscada, sacadas e respiração virtuais e export; sem FACS/humanoide físico."
+  },
+  {
+    "id": 28,
+    "title": "EMOTION — 28. Voz, fonemas e lip-sync",
+    "rendered": true,
+    "consoleErrors": 0,
+    "demoControls": 0,
+    "disabledControls": 0,
+    "viewport": {
+      "w": 1344,
+      "h": 615,
+      "scrollW": 1344,
+      "scrollH": 615
+    },
+    "reference": "visível qualitativamente",
+    "decision": "PARCIAL",
+    "gap": "R10: áudio sintético decodificado + RMS, 8 visemas manuais e timeline, sem ASR, voz Bimo ou precisão fonética/servo."
+  },
+  {
+    "id": 29,
+    "title": "EMOTION — 29. Simulador de hardware e óptica",
+    "rendered": true,
+    "consoleErrors": 0,
+    "demoControls": 4,
+    "disabledControls": 0,
+    "viewport": {
+      "w": 1344,
+      "h": 615,
+      "scrollW": 1344,
+      "scrollH": 615
+    },
+    "reference": "visível qualitativamente",
+    "decision": "NÃO HOMOLOGADA",
+    "gap": "Simulação de ótica e hardware sem métricas físicas verificadas."
+  },
+  {
+    "id": 30,
+    "title": "EMOTION — 30. Árvore de comportamento",
+    "rendered": true,
+    "consoleErrors": 0,
+    "demoControls": 0,
+    "disabledControls": 0,
+    "viewport": {
+      "w": 1344,
+      "h": 615,
+      "scrollW": 1344,
+      "scrollH": 615
+    },
+    "reference": "visível qualitativamente",
+    "decision": "NÃO HOMOLOGADA",
+    "gap": "Árvore de nós demo, sem editor/execução real."
+  },
+  {
+    "id": 31,
+    "title": "EMOTION — 31. Camadas, partículas e VFX",
+    "rendered": true,
+    "consoleErrors": 0,
+    "demoControls": 0,
+    "disabledControls": 0,
+    "viewport": {
+      "w": 1344,
+      "h": 615,
+      "scrollW": 1344,
+      "scrollH": 615
+    },
+    "reference": "visível qualitativamente",
+    "decision": "PARCIAL",
+    "gap": "R9: seis camadas VFX reais Canvas, emissão, opacidade, ordenação, play/pause, export; falta criação/import sprites e fidelidade total."
+  },
+  {
+    "id": 32,
+    "title": "EMOTION — 32. Transições e curvas",
+    "rendered": true,
+    "consoleErrors": 0,
+    "demoControls": 0,
+    "disabledControls": 0,
+    "viewport": {
+      "w": 1344,
+      "h": 615,
+      "scrollW": 1344,
+      "scrollH": 615
+    },
+    "reference": "visível qualitativamente",
+    "decision": "PARCIAL",
+    "gap": "R9: quatro curvas, Bézier arrastável, atrasos reais 3 grupos, export e preview; sem 12 presets, matriz completa e servo físico."
+  },
+  {
+    "id": 33,
+    "title": "EMOTION — 33. Arena de cenários e estresse",
+    "rendered": true,
+    "consoleErrors": 0,
+    "demoControls": 4,
+    "disabledControls": 0,
+    "viewport": {
+      "w": 1344,
+      "h": 615,
+      "scrollW": 1344,
+      "scrollH": 615
+    },
+    "reference": "visível qualitativamente",
+    "decision": "NÃO HOMOLOGADA",
+    "gap": "Gráfico exemplo, sem stress test e detecção mensurada."
+  },
+  {
+    "id": 34,
+    "title": "EMOTION — 34. Exportador de firmware e sprites",
+    "rendered": true,
+    "consoleErrors": 0,
+    "demoControls": 4,
+    "disabledControls": 0,
+    "viewport": {
+      "w": 1344,
+      "h": 615,
+      "scrollW": 1344,
+      "scrollH": 615
+    },
+    "reference": "visível qualitativamente",
+    "decision": "NÃO HOMOLOGADA",
+    "gap": "JSON de configuração, não firmware compilado."
+  },
+  {
+    "id": 35,
+    "title": "EMOTION — 35. Pele sintética e atuadores faciais",
+    "rendered": true,
+    "consoleErrors": 0,
+    "demoControls": 0,
+    "disabledControls": 5,
+    "viewport": {
+      "w": 1344,
+      "h": 615,
+      "scrollW": 1344,
+      "scrollH": 615
+    },
+    "reference": "individual não confirmada nesta rodada",
+    "decision": "PARCIAL",
+    "gap": "R6–R11: SVG humanoide esquemático, AU5/AU12 proxy, sem malha de pele nem ator físico; referência individual não confirmada."
+  }
+]
