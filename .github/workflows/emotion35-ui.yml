@@ -1,0 +1,26 @@
+name: EMOTION R1 — UI candidata
+on:
+  push:
+    branches: ['candidate/emotion35-cyberpunk-ui-r1']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test tests/*.test.js tests/*.test.mjs
+      - run: pip install playwright==1.51.0 && playwright install --with-deps chromium
+      - run: python tests/emotion35_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emotion35-r1-capturas
+          path: evidence/emotion35-r1/

@@ -1,0 +1,4 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const {ROUTES}=require('../app/emotion35.js');const LCD=require('../app/lcd.js');
+test('35 unique routes and existing destinations',()=>{assert.equal(ROUTES.length,35);assert.deepEqual(ROUTES.map(x=>x.id),Array.from({length:35},(_,i)=>i+1));for(const r of ROUTES)assert.ok(fs.existsSync(r.legacy),r.legacy);assert.equal(ROUTES[19].kind,'scanner');assert.equal(ROUTES[34].kind,'humanoid')});
+test('catalog and controls remain valid',()=>{assert.equal(LCD.catalog().length,192);for(const r of LCD.catalog())assert.ok(LCD.valid(r));});
+test('new UI does not acquire real sensors, network, or hardware',()=>{const code=fs.readFileSync('app/emotion35.js','utf8');for(const key of ['getUserMedia','navigator.serial','navigator.usb','WebSocket','fetch('])assert.ok(!code.includes(key),key);});

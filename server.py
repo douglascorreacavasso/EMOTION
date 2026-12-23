@@ -54,7 +54,7 @@ class Handler(BaseHTTPRequestHandler):
             if not self.authorized(): return self.js(401,{'error':'Código inválido'})
             return self.js(200,self.server.relay.read())
         path=path.lstrip('/') or 'index.html'; p=(ROOT/path).resolve()
-        allowed=(p.parent==ROOT and p.suffix in ('.html','.svg','.js','.webmanifest','.png')) or (p.parent==ROOT/'app' and p.suffix in ('.js','.css'))
+        allowed=(p.parent==ROOT and p.suffix in ('.html','.svg','.js','.webmanifest','.png')) or (p.parent==ROOT/'app' and p.suffix in ('.js','.css','.mjs'))
         allowed=allowed or (p.parent==ROOT/'docs'/'screenshots' and p.name in ('LCD_1440x900.png','FINAL_390x844.png','ESTUDIO_DESKTOP.png','ESTUDIO_CELULAR.png'));
         allowed=allowed or p==ROOT/'downloads'/'INSTALAR_EMOTION.exe';
         vendor=ROOT/'vendor'/'mediapipe'; allowed=allowed or p in {vendor/'vision_bundle.mjs',vendor/'face_landmarker.task',*(vendor/'wasm'/x for x in ('vision_wasm_internal.js','vision_wasm_internal.wasm','vision_wasm_nosimd_internal.js','vision_wasm_nosimd_internal.wasm'))};
