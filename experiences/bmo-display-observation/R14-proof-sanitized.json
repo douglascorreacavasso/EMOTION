@@ -1,0 +1,44 @@
+{
+  "status": "REPROVADO_COMO_SUBSTITUTO",
+  "summary": {
+    "R5": {
+      "visibleFrames": 20,
+      "visorIoU50": 16,
+      "bodyIoU40": 17,
+      "visorCandidates": 16,
+      "wrongCandidates": 0,
+      "identitySwitches": 0,
+      "abstained": 4,
+      "meanMs": 9.07
+    },
+    "R14": {
+      "visibleFrames": 20,
+      "visorIoU50": 12,
+      "bodyIoU40": 13,
+      "visorCandidates": 12,
+      "wrongCandidates": 0,
+      "identitySwitches": 0,
+      "abstained": 8,
+      "meanMs": 6.8
+    }
+  },
+  "injectedCutLocked": true,
+  "injectedReturnLocked": true,
+  "manualCorrectionResumed": true,
+  "ui": {
+    "optInDefaultOff": true,
+    "r5DefaultAvailable": true,
+    "authorizedLocalVideoLoaded": true,
+    "windowCompleted": true,
+    "windowLost": false,
+    "reanchorClear": true,
+    "reanchorRequired": true,
+    "exportNoRawPreview": true,
+    "automaticTraining": false,
+    "errors": 0,
+    "blocked": 0
+  },
+  "sourceIndependentHoldout": false,
+  "privateFramesPublished": false,
+  "defaultPreserved": true
+}
