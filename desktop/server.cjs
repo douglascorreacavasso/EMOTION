@@ -1,7 +1,7 @@
 'use strict';
 const http=require('node:http'),fs=require('node:fs/promises'),path=require('node:path'),crypto=require('node:crypto'),os=require('node:os');
 const MIME={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png','.ico':'image/x-icon','.wasm':'application/wasm','.task':'application/octet-stream'};
-const pages=new Set(['index.html','emotion35.html','persona.html','laboratorio.html','lcd.html','vision.html','advanced.html','vector.html','evolution.html','integration.html','display.html','network.html','diagnostico.html','sw.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png']);
+const pages=new Set(['index.html','emotion35.html','fictional-display-review.html','fictional-anchor.html','persona.html','laboratorio.html','lcd.html','vision.html','advanced.html','vector.html','evolution.html','integration.html','display.html','network.html','diagnostico.html','sw.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png']);
 function allowed(relative){return pages.has(relative)||/^app\/[A-Za-z0-9_-]+\.(js|css|mjs)$/.test(relative)||/^docs\/screenshots\/[A-Za-z0-9_-]+\.png$/.test(relative)||/^vendor\/mediapipe\/(vision_bundle\.mjs|face_landmarker\.task|wasm\/vision_wasm_(nosimd_)?internal\.(js|wasm))$/.test(relative);}
 function createRelay(validate,{clock=Date.now,token=crypto.randomBytes(16).toString('hex')}={}){
  let rev=0,message=null,expiry=0;const seq=new Map();
@@ -33,3 +33,4 @@ function createServer(root,relay,{lan=false}={}){
 }
 function listen(server,port,host){return new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,host,()=>{server.removeListener('error',reject);resolve(server)})})}
 module.exports={allowed,createRelay,createServer,listen,addresses};
+
