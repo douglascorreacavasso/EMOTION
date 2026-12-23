@@ -14,21 +14,21 @@ function createServer(root,relay,{lan=false}={}){
   const headers={'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Cache-Control':'no-store','X-Frame-Options':'DENY'};
   function send(status,body,type='application/json; charset=utf-8'){if(res.destroyed)return;const bytes=Buffer.isBuffer(body)?body:Buffer.from(typeof body==='string'?body:JSON.stringify(body));res.writeHead(status,{...headers,'Content-Type':type,'Content-Length':bytes.length});res.end(req.method==='HEAD'?undefined:bytes)}
   try{
-   const host=(req.headers.host||'').replace(/:\d+$/,'');if(!hostnames.has(host))return send(403,{error:'Host n�o autorizado'});
-   const raw=req.url||'/';let rel;try{rel=decodeURIComponent(raw.split('?')[0]);}catch{return send(400,{error:'Endere�o inv�lido'})}if(rel.includes('\\')||rel.includes('\0')||rel.split('/').some(v=>v==='..'||v==='.'))return send(404,{error:'N�o encontrado'});
+   const host=(req.headers.host||'').replace(/:\d+$/,'');if(!hostnames.has(host))return send(403,{error:'Host não autorizado'});
+   const raw=req.url||'/';let rel;try{rel=decodeURIComponent(raw.split('?')[0]);}catch{return send(400,{error:'Endereço inválido'})}if(rel.includes('\\')||rel.includes('\0')||rel.split('/').some(v=>v==='..'||v==='.'))return send(404,{error:'Não encontrado'});
    if(rel==='/api/frame'){
-    if(!relay.authorize(req.headers.authorization))return send(401,{error:'C�digo inv�lido'});
+    if(!relay.authorize(req.headers.authorization))return send(401,{error:'Código inválido'});
     if(req.method==='GET')return send(200,relay.read());
-    if(req.method!=='POST')return send(405,{error:'M�todo inv�lido'});
-    const length=Number(req.headers['content-length']);if(!Number.isSafeInteger(length)||length<=0||length>65536||req.headers['transfer-encoding'])return send(413,{error:'Tamanho inv�lido'});
-    const parts=[];let n=0;for await(const chunk of req){n+=chunk.length;if(n>65536)return send(413,{error:'Tamanho inv�lido'});parts.push(chunk)}if(n!==length)return send(400,{error:'Mensagem incompleta'});
-    let m;try{m=JSON.parse(Buffer.concat(parts).toString('utf8'))}catch{return send(400,{error:'JSON inv�lido'})}return relay.write(m)?send(200,{ok:true}):send(422,{error:'Mensagem inv�lida ou repetida'});
+    if(req.method!=='POST')return send(405,{error:'Método inválido'});
+    const length=Number(req.headers['content-length']);if(!Number.isSafeInteger(length)||length<=0||length>65536||req.headers['transfer-encoding'])return send(413,{error:'Tamanho inválido'});
+    const parts=[];let n=0;for await(const chunk of req){n+=chunk.length;if(n>65536)return send(413,{error:'Tamanho inválido'});parts.push(chunk)}if(n!==length)return send(400,{error:'Mensagem incompleta'});
+    let m;try{m=JSON.parse(Buffer.concat(parts).toString('utf8'))}catch{return send(400,{error:'JSON inválido'})}return relay.write(m)?send(200,{ok:true}):send(422,{error:'Mensagem inválida ou repetida'});
    }
-   if(!['GET','HEAD'].includes(req.method))return send(405,{error:'M�todo inv�lido'});
-   rel=rel==='/'?'index.html':rel.replace(/^\//,'');if(!allowed(rel))return send(404,{error:'N�o encontrado'});
-   const full=path.resolve(root,rel);if(!full.startsWith(root+path.sep))return send(404,{error:'N�o encontrado'});
+   if(!['GET','HEAD'].includes(req.method))return send(405,{error:'Método inválido'});
+   rel=rel==='/'?'index.html':rel.replace(/^\//,'');if(!allowed(rel))return send(404,{error:'Não encontrado'});
+   const full=path.resolve(root,rel);if(!full.startsWith(root+path.sep))return send(404,{error:'Não encontrado'});
    const data=await fs.readFile(full);return send(200,data,MIME[path.extname(full)]||'application/octet-stream');
-  }catch(e){return send(e.code==='ENOENT'?404:500,{error:e.code==='ENOENT'?'N�o encontrado':'Falha local'})}
+  }catch(e){return send(e.code==='ENOENT'?404:500,{error:e.code==='ENOENT'?'Não encontrado':'Falha local'})}
  });server.requestTimeout=10000;server.headersTimeout=5000;server.keepAliveTimeout=1000;return server;
 }
 function listen(server,port,host){return new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,host,()=>{server.removeListener('error',reject);resolve(server)})})}
