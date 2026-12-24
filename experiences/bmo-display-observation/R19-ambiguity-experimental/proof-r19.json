@@ -1,0 +1,1265 @@
+{
+  "schema": "emotion.lcd.ambiguity.qa/1",
+  "decision": "passes_new_synthetic_gate_only",
+  "checks": {
+    "positive_gate": true,
+    "negative_gate": true,
+    "guard_has_new_negative_veto": true,
+    "no_new_candidates_when_base_abstains": true,
+    "frames_unchanged": true,
+    "new_disjoint_seeds": true,
+    "confirmation_required": true,
+    "confirmed_draft": true,
+    "changed_proposal_refused": true,
+    "cannot_confirm_veto": true
+  },
+  "metrics": {
+    "r18": {
+      "positive": 24,
+      "accepted": 24,
+      "correct": 24,
+      "incorrect": 0,
+      "negative": 16,
+      "false_accept": 6,
+      "mean_ms": 3.321410124999997,
+      "max_ms": 45.08161200000001
+    },
+    "r19": {
+      "positive": 24,
+      "accepted": 24,
+      "correct": 24,
+      "incorrect": 0,
+      "negative": 16,
+      "false_accept": 0,
+      "mean_ms": 5.1821679250000035,
+      "max_ms": 60.42051799999996
+    },
+    "newVeto": 6,
+    "groups": {
+      "frame": {
+        "total": 3,
+        "r18_accept": 3,
+        "r19_accept": 3,
+        "r19_veto": 0
+      },
+      "window": {
+        "total": 3,
+        "r18_accept": 3,
+        "r19_accept": 3,
+        "r19_veto": 0
+      },
+      "graphics": {
+        "total": 3,
+        "r18_accept": 3,
+        "r19_accept": 3,
+        "r19_veto": 0
+      },
+      "controls": {
+        "total": 3,
+        "r18_accept": 3,
+        "r19_accept": 3,
+        "r19_veto": 0
+      },
+      "clean": {
+        "total": 3,
+        "r18_accept": 3,
+        "r19_accept": 3,
+        "r19_veto": 0
+      },
+      "lighting": {
+        "total": 3,
+        "r18_accept": 3,
+        "r19_accept": 3,
+        "r19_veto": 0
+      },
+      "color": {
+        "total": 3,
+        "r18_accept": 3,
+        "r19_accept": 3,
+        "r19_veto": 0
+      },
+      "position": {
+        "total": 3,
+        "r18_accept": 3,
+        "r19_accept": 3,
+        "r19_veto": 0
+      },
+      "double": {
+        "total": 2,
+        "r18_accept": 0,
+        "r19_accept": 0,
+        "r19_veto": 0
+      },
+      "two_marks": {
+        "total": 2,
+        "r18_accept": 2,
+        "r19_accept": 0,
+        "r19_veto": 2
+      },
+      "partial": {
+        "total": 2,
+        "r18_accept": 2,
+        "r19_accept": 0,
+        "r19_veto": 2
+      },
+      "low_body": {
+        "total": 2,
+        "r18_accept": 2,
+        "r19_accept": 0,
+        "r19_veto": 2
+      },
+      "empty": {
+        "total": 2,
+        "r18_accept": 0,
+        "r19_accept": 0,
+        "r19_veto": 0
+      },
+      "missing": {
+        "total": 2,
+        "r18_accept": 0,
+        "r19_accept": 0,
+        "r19_veto": 0
+      },
+      "truncated": {
+        "total": 2,
+        "r18_accept": 0,
+        "r19_accept": 0,
+        "r19_veto": 0
+      },
+      "noise": {
+        "total": 2,
+        "r18_accept": 0,
+        "r19_accept": 0,
+        "r19_veto": 0
+      }
+    },
+    "elapsed_seconds": 1.173295836,
+    "paired_mean_difference_ms": 1.8607578000000062
+  },
+  "locks": {
+    "prelocalize-r18.mjs": "11da33697eaa6cf9914fffda32f56638fde6d2f18323afd9a84ed9689d185314",
+    "ambiguity-r19.mjs": "b8816324cb5ab3a37491fbd3419753490c4b16eefaf0988dd2727e9f2a83070f",
+    "fixtures-r19.mjs": "d760de8cca677143b37ea0e90e7606b4737edc3e5cce7c95be76bb6eb882702a",
+    "prereg-r19.json": "5d00d934cb81676f3a671e9e03a816964230aaef48c9d8e3461d7220a74c17cf",
+    "test-r19.mjs": "69c1671ec23dc519444defe9290799ff1833d978cd22d15880934c37db6ee4ce"
+  },
+  "guard": {
+    "edgeFloor": 13,
+    "gapMax": 2,
+    "rowSupport": 0.72,
+    "minWidth": 16,
+    "minHeight": 11,
+    "verticalSupport": 0.55,
+    "maxSegments": 380,
+    "maxPairs": 60000,
+    "maxBoxes": 96,
+    "markContrast": 16
+  },
+  "results": [
+    {
+      "seed": 1001,
+      "type": "frame",
+      "positive": true,
+      "r18": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": null,
+        "rectangles": null,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 45.08161200000001
+      },
+      "r19": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": "no-secondary-evidence",
+        "rectangles": 1,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 60.42051799999996
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1008,
+      "type": "frame",
+      "positive": true,
+      "r18": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": null,
+        "rectangles": null,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 5.011630000000025
+      },
+      "r19": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": "no-secondary-evidence",
+        "rectangles": 1,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 10.306504999999959
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1015,
+      "type": "frame",
+      "positive": true,
+      "r18": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": null,
+        "rectangles": null,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 2.070489000000009
+      },
+      "r19": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": "no-secondary-evidence",
+        "rectangles": 1,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 8.43925200000001
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1022,
+      "type": "window",
+      "positive": true,
+      "r18": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": null,
+        "rectangles": null,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 2.220914999999991
+      },
+      "r19": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": "no-secondary-evidence",
+        "rectangles": 1,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 3.809999000000005
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1029,
+      "type": "window",
+      "positive": true,
+      "r18": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": null,
+        "rectangles": null,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 2.424441999999999
+      },
+      "r19": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": "no-secondary-evidence",
+        "rectangles": 1,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 7.87501199999997
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1036,
+      "type": "window",
+      "positive": true,
+      "r18": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": null,
+        "rectangles": null,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 4.684010999999998
+      },
+      "r19": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": "no-secondary-evidence",
+        "rectangles": 1,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 12.230367000000001
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1043,
+      "type": "graphics",
+      "positive": true,
+      "r18": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": null,
+        "rectangles": null,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 1.3328880000000254
+      },
+      "r19": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": "no-secondary-evidence",
+        "rectangles": 1,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 2.6646540000000414
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1050,
+      "type": "graphics",
+      "positive": true,
+      "r18": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": null,
+        "rectangles": null,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 1.4937400000000025
+      },
+      "r19": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": "no-secondary-evidence",
+        "rectangles": 1,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 3.5165719999999965
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1057,
+      "type": "graphics",
+      "positive": true,
+      "r18": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": null,
+        "rectangles": null,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 1.6628749999999854
+      },
+      "r19": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": "no-secondary-evidence",
+        "rectangles": 1,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 3.2944330000000264
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1064,
+      "type": "controls",
+      "positive": true,
+      "r18": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": null,
+        "rectangles": null,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 2.3236709999999903
+      },
+      "r19": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": "no-secondary-evidence",
+        "rectangles": 1,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 3.154922000000056
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1071,
+      "type": "controls",
+      "positive": true,
+      "r18": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": null,
+        "rectangles": null,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 2.349788999999987
+      },
+      "r19": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": "no-secondary-evidence",
+        "rectangles": 1,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 4.444135000000074
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1078,
+      "type": "controls",
+      "positive": true,
+      "r18": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": null,
+        "rectangles": null,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 1.6164240000000518
+      },
+      "r19": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": "no-secondary-evidence",
+        "rectangles": 1,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 3.770179999999982
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1085,
+      "type": "clean",
+      "positive": true,
+      "r18": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": null,
+        "rectangles": null,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 1.463263999999981
+      },
+      "r19": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": "no-secondary-evidence",
+        "rectangles": 0,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 2.037288999999987
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1092,
+      "type": "clean",
+      "positive": true,
+      "r18": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": null,
+        "rectangles": null,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 1.4968039999999974
+      },
+      "r19": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": "no-secondary-evidence",
+        "rectangles": 0,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 2.662541000000033
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1099,
+      "type": "clean",
+      "positive": true,
+      "r18": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": null,
+        "rectangles": null,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 1.8036370000000943
+      },
+      "r19": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": "no-secondary-evidence",
+        "rectangles": 0,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 2.2626490000000103
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1106,
+      "type": "lighting",
+      "positive": true,
+      "r18": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": null,
+        "rectangles": null,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 2.219443999999953
+      },
+      "r19": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": "no-secondary-evidence",
+        "rectangles": 0,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 4.1557900000000245
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1113,
+      "type": "lighting",
+      "positive": true,
+      "r18": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": null,
+        "rectangles": null,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 1.383935000000065
+      },
+      "r19": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": "no-secondary-evidence",
+        "rectangles": 0,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 1.8238979999999856
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1120,
+      "type": "lighting",
+      "positive": true,
+      "r18": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": null,
+        "rectangles": null,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 6.6793010000000095
+      },
+      "r19": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": "no-secondary-evidence",
+        "rectangles": 0,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 3.412800999999945
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1127,
+      "type": "color",
+      "positive": true,
+      "r18": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": null,
+        "rectangles": null,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 2.1634990000000016
+      },
+      "r19": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": "no-secondary-evidence",
+        "rectangles": 0,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 2.6982949999999164
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1134,
+      "type": "color",
+      "positive": true,
+      "r18": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": null,
+        "rectangles": null,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 2.1385420000000295
+      },
+      "r19": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": "no-secondary-evidence",
+        "rectangles": 0,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 2.6677989999999454
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1141,
+      "type": "color",
+      "positive": true,
+      "r18": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": null,
+        "rectangles": null,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 1.402121999999963
+      },
+      "r19": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": "no-secondary-evidence",
+        "rectangles": 0,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 2.5628810000000612
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1148,
+      "type": "position",
+      "positive": true,
+      "r18": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": null,
+        "rectangles": null,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 1.3095329999999876
+      },
+      "r19": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": "no-secondary-evidence",
+        "rectangles": 0,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 1.6285729999999603
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1155,
+      "type": "position",
+      "positive": true,
+      "r18": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": null,
+        "rectangles": null,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 1.4063380000000052
+      },
+      "r19": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": "no-secondary-evidence",
+        "rectangles": 0,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 1.6729799999999386
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1162,
+      "type": "position",
+      "positive": true,
+      "r18": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": null,
+        "rectangles": null,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 1.7827350000000024
+      },
+      "r19": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": "no-secondary-evidence",
+        "rectangles": 0,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        },
+        "correct": true,
+        "ms": 1.7335219999999936
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1201,
+      "type": "double",
+      "positive": false,
+      "r18": {
+        "decision": "abstain",
+        "reason": "hipóteses concorrentes",
+        "guard": null,
+        "rectangles": null,
+        "iou": null,
+        "correct": false,
+        "ms": 1.5614020000000437
+      },
+      "r19": {
+        "decision": "abstain",
+        "reason": "hipóteses concorrentes",
+        "guard": "not-needed",
+        "rectangles": null,
+        "iou": null,
+        "correct": false,
+        "ms": 1.9402729999999337
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1208,
+      "type": "double",
+      "positive": false,
+      "r18": {
+        "decision": "abstain",
+        "reason": "hipóteses concorrentes",
+        "guard": null,
+        "rectangles": null,
+        "iou": null,
+        "correct": false,
+        "ms": 2.2499900000000252
+      },
+      "r19": {
+        "decision": "abstain",
+        "reason": "hipóteses concorrentes",
+        "guard": "not-needed",
+        "rectangles": null,
+        "iou": null,
+        "correct": false,
+        "ms": 2.2369399999998905
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1215,
+      "type": "two_marks",
+      "positive": false,
+      "r18": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": null,
+        "rectangles": null,
+        "iou": null,
+        "correct": false,
+        "ms": 1.431826000000001
+      },
+      "r19": {
+        "decision": "abstain",
+        "reason": "segunda região LCD plausível por linhas e marcas locais",
+        "guard": "veto",
+        "rectangles": 2,
+        "iou": null,
+        "correct": false,
+        "ms": 4.122418999999923
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1222,
+      "type": "two_marks",
+      "positive": false,
+      "r18": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": null,
+        "rectangles": null,
+        "iou": null,
+        "correct": false,
+        "ms": 2.129868999999985
+      },
+      "r19": {
+        "decision": "abstain",
+        "reason": "segunda região LCD plausível por linhas e marcas locais",
+        "guard": "veto",
+        "rectangles": 2,
+        "iou": null,
+        "correct": false,
+        "ms": 14.547864000000118
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1229,
+      "type": "partial",
+      "positive": false,
+      "r18": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": null,
+        "rectangles": null,
+        "iou": null,
+        "correct": false,
+        "ms": 2.8790070000000014
+      },
+      "r19": {
+        "decision": "abstain",
+        "reason": "segunda região LCD plausível por linhas e marcas locais",
+        "guard": "veto",
+        "rectangles": 1,
+        "iou": null,
+        "correct": false,
+        "ms": 5.0038580000000366
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1236,
+      "type": "partial",
+      "positive": false,
+      "r18": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": null,
+        "rectangles": null,
+        "iou": null,
+        "correct": false,
+        "ms": 1.4740900000001602
+      },
+      "r19": {
+        "decision": "abstain",
+        "reason": "segunda região LCD plausível por linhas e marcas locais",
+        "guard": "veto",
+        "rectangles": 1,
+        "iou": null,
+        "correct": false,
+        "ms": 2.0503680000001623
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1243,
+      "type": "low_body",
+      "positive": false,
+      "r18": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": null,
+        "rectangles": null,
+        "iou": null,
+        "correct": false,
+        "ms": 1.3508150000000114
+      },
+      "r19": {
+        "decision": "abstain",
+        "reason": "segunda região LCD plausível por linhas e marcas locais",
+        "guard": "veto",
+        "rectangles": 1,
+        "iou": null,
+        "correct": false,
+        "ms": 3.17999500000019
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1250,
+      "type": "low_body",
+      "positive": false,
+      "r18": {
+        "decision": "candidate",
+        "reason": null,
+        "guard": null,
+        "rectangles": null,
+        "iou": null,
+        "correct": false,
+        "ms": 2.194635999999946
+      },
+      "r19": {
+        "decision": "abstain",
+        "reason": "segunda região LCD plausível por linhas e marcas locais",
+        "guard": "veto",
+        "rectangles": 1,
+        "iou": null,
+        "correct": false,
+        "ms": 3.096234000000095
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1257,
+      "type": "empty",
+      "positive": false,
+      "r18": {
+        "decision": "abstain",
+        "reason": "sem hierarquia corpo/visor e três marcas compatíveis",
+        "guard": null,
+        "rectangles": null,
+        "iou": null,
+        "correct": false,
+        "ms": 2.2197739999999158
+      },
+      "r19": {
+        "decision": "abstain",
+        "reason": "sem hierarquia corpo/visor e três marcas compatíveis",
+        "guard": "not-needed",
+        "rectangles": null,
+        "iou": null,
+        "correct": false,
+        "ms": 2.153233
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1264,
+      "type": "empty",
+      "positive": false,
+      "r18": {
+        "decision": "abstain",
+        "reason": "sem hierarquia corpo/visor e três marcas compatíveis",
+        "guard": null,
+        "rectangles": null,
+        "iou": null,
+        "correct": false,
+        "ms": 2.1983009999999013
+      },
+      "r19": {
+        "decision": "abstain",
+        "reason": "sem hierarquia corpo/visor e três marcas compatíveis",
+        "guard": "not-needed",
+        "rectangles": null,
+        "iou": null,
+        "correct": false,
+        "ms": 1.9843999999998232
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1271,
+      "type": "missing",
+      "positive": false,
+      "r18": {
+        "decision": "abstain",
+        "reason": "sem hierarquia corpo/visor e três marcas compatíveis",
+        "guard": null,
+        "rectangles": null,
+        "iou": null,
+        "correct": false,
+        "ms": 2.1179399999998623
+      },
+      "r19": {
+        "decision": "abstain",
+        "reason": "sem hierarquia corpo/visor e três marcas compatíveis",
+        "guard": "not-needed",
+        "rectangles": null,
+        "iou": null,
+        "correct": false,
+        "ms": 2.035526000000118
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1278,
+      "type": "missing",
+      "positive": false,
+      "r18": {
+        "decision": "abstain",
+        "reason": "sem hierarquia corpo/visor e três marcas compatíveis",
+        "guard": null,
+        "rectangles": null,
+        "iou": null,
+        "correct": false,
+        "ms": 1.3073190000000068
+      },
+      "r19": {
+        "decision": "abstain",
+        "reason": "sem hierarquia corpo/visor e três marcas compatíveis",
+        "guard": "not-needed",
+        "rectangles": null,
+        "iou": null,
+        "correct": false,
+        "ms": 1.5858089999999265
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1285,
+      "type": "truncated",
+      "positive": false,
+      "r18": {
+        "decision": "abstain",
+        "reason": "sem hierarquia corpo/visor e três marcas compatíveis",
+        "guard": null,
+        "rectangles": null,
+        "iou": null,
+        "correct": false,
+        "ms": 1.3010189999999966
+      },
+      "r19": {
+        "decision": "abstain",
+        "reason": "sem hierarquia corpo/visor e três marcas compatíveis",
+        "guard": "not-needed",
+        "rectangles": null,
+        "iou": null,
+        "correct": false,
+        "ms": 1.2614300000000185
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1292,
+      "type": "truncated",
+      "positive": false,
+      "r18": {
+        "decision": "abstain",
+        "reason": "sem hierarquia corpo/visor e três marcas compatíveis",
+        "guard": null,
+        "rectangles": null,
+        "iou": null,
+        "correct": false,
+        "ms": 1.3498629999999139
+      },
+      "r19": {
+        "decision": "abstain",
+        "reason": "sem hierarquia corpo/visor e três marcas compatíveis",
+        "guard": "not-needed",
+        "rectangles": null,
+        "iou": null,
+        "correct": false,
+        "ms": 1.2820710000000872
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1299,
+      "type": "noise",
+      "positive": false,
+      "r18": {
+        "decision": "abstain",
+        "reason": "sem hierarquia corpo/visor e três marcas compatíveis",
+        "guard": null,
+        "rectangles": null,
+        "iou": null,
+        "correct": false,
+        "ms": 5.840948000000026
+      },
+      "r19": {
+        "decision": "abstain",
+        "reason": "sem hierarquia corpo/visor e três marcas compatíveis",
+        "guard": "not-needed",
+        "rectangles": null,
+        "iou": null,
+        "correct": false,
+        "ms": 3.721225999999888
+      },
+      "unchanged": true
+    },
+    {
+      "seed": 1306,
+      "type": "noise",
+      "positive": false,
+      "r18": {
+        "decision": "abstain",
+        "reason": "sem hierarquia corpo/visor e três marcas compatíveis",
+        "guard": null,
+        "rectangles": null,
+        "iou": null,
+        "correct": false,
+        "ms": 3.727965999999924
+      },
+      "r19": {
+        "decision": "abstain",
+        "reason": "sem hierarquia corpo/visor e três marcas compatíveis",
+        "guard": "not-needed",
+        "rectangles": null,
+        "iou": null,
+        "correct": false,
+        "ms": 3.8395040000000336
+      },
+      "unchanged": true
+    }
+  ],
+  "limits": "Axis-aligned authorial synthetic geometric LCD regions only; no Bimo/video/identity/emotion, no browser or installed application. Difference is full entrypoint time, not isolated guard timing."
+}
