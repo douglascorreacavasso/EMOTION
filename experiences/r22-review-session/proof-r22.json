@@ -1,0 +1,326 @@
+{
+  "base": "46235d69344cfe48cbd9e70a2577b4e3665c54f4",
+  "controller": {
+    "schema": "emotion.r22.synthetic-proof/1",
+    "directed": {
+      "passed": 20,
+      "checks": [
+        "R21 accepts orientation on absent; R22 rejects",
+        "R21 accepts closed gaze on ambiguous; R22 rejects",
+        "old async load resolves after swap",
+        "revocation/reconsent invalidates pending old promise",
+        "file swapped without change event is rejected",
+        "competing loads without event still reject old",
+        "duplicate scope/source tamper rejects",
+        "unauthorized fails",
+        "no draft of reviewed persona before explicit line accept",
+        "stage confirmation is explicit and immutable",
+        "feedback revisions and dedupe",
+        "correction queue does not contaminate original measurement",
+        "inconsistent or target-imputed correction rejected",
+        "only confirmed original present enters profile, approved absence excluded",
+        "stale draft invalidated by feedback and source",
+        "export and snapshot copies cannot tamper",
+        "oversized decoded payload guards forged file length",
+        "confirm after source swap rejected, stale draft gone",
+        "no automatic orientation, accuracy undefined with no reference",
+        "invalid replacement stage cannot leave old pending"
+      ]
+    },
+    "holdout": {
+      "passed": 36,
+      "total": 36,
+      "rows": 666,
+      "worlds": [
+        {
+          "seed": "r22-holdout-20261224-31000",
+          "n": 1,
+          "present": 1,
+          "knownOrientation": 1,
+          "passed": true
+        },
+        {
+          "seed": "r22-holdout-20261224-31017",
+          "n": 8,
+          "present": 0,
+          "knownOrientation": 0,
+          "passed": true
+        },
+        {
+          "seed": "r22-holdout-20261224-31034",
+          "n": 15,
+          "present": 0,
+          "knownOrientation": 0,
+          "passed": true
+        },
+        {
+          "seed": "r22-holdout-20261224-31051",
+          "n": 22,
+          "present": 12,
+          "knownOrientation": 10,
+          "passed": true
+        },
+        {
+          "seed": "r22-holdout-20261224-31068",
+          "n": 29,
+          "present": 29,
+          "knownOrientation": 22,
+          "passed": true
+        },
+        {
+          "seed": "r22-holdout-20261224-31085",
+          "n": 36,
+          "present": 0,
+          "knownOrientation": 0,
+          "passed": true
+        },
+        {
+          "seed": "r22-holdout-20261224-31102",
+          "n": 1,
+          "present": 0,
+          "knownOrientation": 0,
+          "passed": true
+        },
+        {
+          "seed": "r22-holdout-20261224-31119",
+          "n": 8,
+          "present": 5,
+          "knownOrientation": 4,
+          "passed": true
+        },
+        {
+          "seed": "r22-holdout-20261224-31136",
+          "n": 15,
+          "present": 15,
+          "knownOrientation": 11,
+          "passed": true
+        },
+        {
+          "seed": "r22-holdout-20261224-31153",
+          "n": 22,
+          "present": 0,
+          "knownOrientation": 0,
+          "passed": true
+        },
+        {
+          "seed": "r22-holdout-20261224-31170",
+          "n": 29,
+          "present": 0,
+          "knownOrientation": 0,
+          "passed": true
+        },
+        {
+          "seed": "r22-holdout-20261224-31187",
+          "n": 36,
+          "present": 15,
+          "knownOrientation": 11,
+          "passed": true
+        },
+        {
+          "seed": "r22-holdout-20261224-31204",
+          "n": 1,
+          "present": 1,
+          "knownOrientation": 1,
+          "passed": true
+        },
+        {
+          "seed": "r22-holdout-20261224-31221",
+          "n": 8,
+          "present": 0,
+          "knownOrientation": 0,
+          "passed": true
+        },
+        {
+          "seed": "r22-holdout-20261224-31238",
+          "n": 15,
+          "present": 0,
+          "knownOrientation": 0,
+          "passed": true
+        },
+        {
+          "seed": "r22-holdout-20261224-31255",
+          "n": 22,
+          "present": 16,
+          "knownOrientation": 12,
+          "passed": true
+        },
+        {
+          "seed": "r22-holdout-20261224-31272",
+          "n": 29,
+          "present": 29,
+          "knownOrientation": 24,
+          "passed": true
+        },
+        {
+          "seed": "r22-holdout-20261224-31289",
+          "n": 36,
+          "present": 0,
+          "knownOrientation": 0,
+          "passed": true
+        },
+        {
+          "seed": "r22-holdout-20261224-31306",
+          "n": 1,
+          "present": 0,
+          "knownOrientation": 0,
+          "passed": true
+        },
+        {
+          "seed": "r22-holdout-20261224-31323",
+          "n": 8,
+          "present": 2,
+          "knownOrientation": 2,
+          "passed": true
+        },
+        {
+          "seed": "r22-holdout-20261224-31340",
+          "n": 15,
+          "present": 15,
+          "knownOrientation": 11,
+          "passed": true
+        },
+        {
+          "seed": "r22-holdout-20261224-31357",
+          "n": 22,
+          "present": 0,
+          "knownOrientation": 0,
+          "passed": true
+        },
+        {
+          "seed": "r22-holdout-20261224-31374",
+          "n": 29,
+          "present": 0,
+          "knownOrientation": 0,
+          "passed": true
+        },
+        {
+          "seed": "r22-holdout-20261224-31391",
+          "n": 36,
+          "present": 18,
+          "knownOrientation": 11,
+          "passed": true
+        },
+        {
+          "seed": "r22-holdout-20261224-31408",
+          "n": 1,
+          "present": 1,
+          "knownOrientation": 1,
+          "passed": true
+        },
+        {
+          "seed": "r22-holdout-20261224-31425",
+          "n": 8,
+          "present": 0,
+          "knownOrientation": 0,
+          "passed": true
+        },
+        {
+          "seed": "r22-holdout-20261224-31442",
+          "n": 15,
+          "present": 0,
+          "knownOrientation": 0,
+          "passed": true
+        },
+        {
+          "seed": "r22-holdout-20261224-31459",
+          "n": 22,
+          "present": 13,
+          "knownOrientation": 11,
+          "passed": true
+        },
+        {
+          "seed": "r22-holdout-20261224-31476",
+          "n": 29,
+          "present": 29,
+          "knownOrientation": 24,
+          "passed": true
+        },
+        {
+          "seed": "r22-holdout-20261224-31493",
+          "n": 36,
+          "present": 0,
+          "knownOrientation": 0,
+          "passed": true
+        },
+        {
+          "seed": "r22-holdout-20261224-31510",
+          "n": 1,
+          "present": 0,
+          "knownOrientation": 0,
+          "passed": true
+        },
+        {
+          "seed": "r22-holdout-20261224-31527",
+          "n": 8,
+          "present": 3,
+          "knownOrientation": 3,
+          "passed": true
+        },
+        {
+          "seed": "r22-holdout-20261224-31544",
+          "n": 15,
+          "present": 15,
+          "knownOrientation": 12,
+          "passed": true
+        },
+        {
+          "seed": "r22-holdout-20261224-31561",
+          "n": 22,
+          "present": 0,
+          "knownOrientation": 0,
+          "passed": true
+        },
+        {
+          "seed": "r22-holdout-20261224-31578",
+          "n": 29,
+          "present": 0,
+          "knownOrientation": 0,
+          "passed": true
+        },
+        {
+          "seed": "r22-holdout-20261224-31595",
+          "n": 36,
+          "present": 18,
+          "knownOrientation": 18,
+          "passed": true
+        }
+      ]
+    },
+    "scope": "original R21 public sanitized contract; no real video, no identification, no training, no homologation; exact module in Node",
+    "node": "v24.24.0"
+  },
+  "ui": {
+    "schema": "emotion.r22.ui-fixture/1",
+    "baseline": "R21 old asynchronous read reproduced after source change, present proposal generated and export enabled",
+    "candidate": {
+      "passed": 8,
+      "total": 8,
+      "checks": [
+        "stale source UI old load cannot overwrite current",
+        "reviewed draft requires per-line accept",
+        "unchecked pending cannot commit",
+        "row/form change invalidates previously staged feedback",
+        "confirmed original row can form scoped proposal",
+        "name change invalidates old draft",
+        "consent revocation clears display and draft",
+        "correction queue excluded from reviewed proposal"
+      ]
+    },
+    "scope": "Node DOM fixture invoking actual UI event handlers; not browser"
+  },
+  "browser": {
+    "status": "blocked-not-executed",
+    "attempt1": "EROFS while creating temporary Playwright profile",
+    "attempt2": "approved isolated headless test, /usr/bin/chromium wrapper could not exec missing /usr/lib/chromium/chromium (127)",
+    "checksCompleted": 0
+  },
+  "verification": {
+    "novelSyntheticFixtures": "36 deterministic bundles, 666 abstract records; not independently labeled video or detector accuracy",
+    "R21_baseline_UI": "actual R21 source reproduction in Node DOM fixture",
+    "r21private": false,
+    "mainChanged": false,
+    "automaticTraining": false,
+    "homologated": false,
+    "workflow": "in-memory ES modules using exact source; relative import locations replaced by equivalent data URLs for read-only cloud test"
+  }
+}
