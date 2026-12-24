@@ -7,7 +7,7 @@ export function validateEntry(a){if(!a||!ROLES.includes(a.role)||!STATUS.include
  else{if(a.status==='abstain'||a.points.length<(a.shape==='rect'?2:3)||a.points.length>(a.shape==='rect'?2:32)||a.points.some(p=>!Array.isArray(p)||p.length!==2||!p.every(finite)))throw Error('geometria inválida');
   const xs=a.points.map(p=>p[0]),ys=a.points.map(p=>p[1]);if(Math.max(...xs)-Math.min(...xs)<.0001||Math.max(...ys)-Math.min(...ys)<.0001)throw Error('região vazia');
   if(a.shape==='polygon'){let area=0;for(let i=0;i<a.points.length;i++){const p=a.points[i],q=a.points[(i+1)%a.points.length];area+=p[0]*q[1]-q[0]*p[1]}if(Math.abs(area)<.000001)throw Error('polígono degenerado')}
- }return {role:a.role,status:a.status,shape:a.shape,points:copy(a.points)};
+ }if(a.method!==undefined&&a.method!=='operator-confirmed-anchored-pattern-r17')throw Error('método da anotação inválido');return {role:a.role,status:a.status,shape:a.shape,points:copy(a.points),...(a.method?{method:a.method}:{})};
 }
 function validateSource(s){if(!s||typeof s.name!=='string'||s.name.length>255||!Number.isSafeInteger(s.bytes)||s.bytes<=0||!Number.isSafeInteger(s.width)||s.width<=0||!Number.isSafeInteger(s.height)||s.height<=0||!Number.isFinite(s.duration)||s.duration<=0||!/^[a-f0-9]{64}$/.test(s.sha256))throw Error('origem local sem hash');return {name:s.name,bytes:s.bytes,width:s.width,height:s.height,duration:s.duration,sha256:s.sha256}}
 export class AnnotationSession{
