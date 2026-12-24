@@ -1,0 +1,160 @@
+{
+  "schema": "emotion.r17-manual-anchor-proof.v1",
+  "base": "5d59ac376db8d2f0aaba5448861b7d42158f9755",
+  "preregister_sha256": "8d8ccae119c6ea84575153c467b6c2a1682e1d3454c8663593fc0a70ab9956c8",
+  "synthetic": {
+    "scope": "new authored synthetic motion/scale/occlusion/distractor; manual-only R16 no propagated candidate",
+    "rows": [
+      {
+        "id": "move-1",
+        "expected": "candidate",
+        "decision": "candidate",
+        "reason": null,
+        "ms": 38.8,
+        "iou": {
+          "body": 0.9999999999999997,
+          "visor": 0.999999999999999
+        }
+      },
+      {
+        "id": "move-2",
+        "expected": "candidate",
+        "decision": "candidate",
+        "reason": null,
+        "ms": 12.4,
+        "iou": {
+          "body": 0.9999999999999997,
+          "visor": 0.999999999999999
+        }
+      },
+      {
+        "id": "scale-up",
+        "expected": "candidate",
+        "decision": "candidate",
+        "reason": null,
+        "ms": 10.3,
+        "iou": {
+          "body": 0.9787376778766085,
+          "visor": 0.951073378074405
+        }
+      },
+      {
+        "id": "scale-return",
+        "expected": "candidate",
+        "decision": "candidate",
+        "reason": null,
+        "ms": 11.5,
+        "iou": {
+          "body": 0.9801000000000007,
+          "visor": 0.9801000000000004
+        }
+      },
+      {
+        "id": "occlusion",
+        "expected": "abstain",
+        "decision": "abstain",
+        "reason": "body: padr\u00c3\u00a3o fraco ou oclus\u00c3\u00a3o",
+        "ms": 10
+      },
+      {
+        "id": "similar-distractor",
+        "expected": "abstain",
+        "decision": "abstain",
+        "reason": "body: padr\u00c3\u00a3o fraco ou oclus\u00c3\u00a3o",
+        "ms": 9.1
+      }
+    ],
+    "visiblePairGood": 4,
+    "visibleCases": 4,
+    "negativeFalseCandidate": 0,
+    "negativeCases": 2,
+    "gate": true
+  },
+  "synthetic_ui": {
+    "ui": {
+      "sourceHashVerified": true,
+      "candidateNotSavedUntilConfirm": true,
+      "confirmedSteps": 3,
+      "manualAnchorPreserved": true,
+      "methodRecorded": true,
+      "abstentionLock": true,
+      "externalRequests": 0,
+      "consoleErrors": 0
+    }
+  },
+  "bmo_same_short_window": {
+    "scope": "single reused authorized clip, new timecodes; manually frozen truth; natural cut last step; no independent source/generalization",
+    "rows": [
+      {
+        "step": 1,
+        "expected": "candidate",
+        "decision": "candidate",
+        "ms": 18,
+        "reason": null,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        }
+      },
+      {
+        "step": 2,
+        "expected": "candidate",
+        "decision": "candidate",
+        "ms": 10.3,
+        "reason": null,
+        "iou": {
+          "body": 1,
+          "visor": 1
+        }
+      },
+      {
+        "step": 3,
+        "expected": "abstain",
+        "decision": "abstain",
+        "ms": 8.1,
+        "reason": "body: padr\u00c3\u00a3o fraco ou oclus\u00c3\u00a3o"
+      }
+    ],
+    "visiblePairGood": 2,
+    "visibleCases": 2,
+    "negativeFalseCandidate": 0,
+    "negativeCases": 1,
+    "gate": true
+  },
+  "bmo_ui_same_window": {
+    "bmoUI": {
+      "sourceHashVerified": true,
+      "confirmed": 2,
+      "abstainLock": true,
+      "originalAnchorUnchanged": true,
+      "externalRequests": 0,
+      "consoleErrors": 0
+    }
+  },
+  "evidence_hashes": {
+    "R17-preregister.json": "8d8ccae119c6ea84575153c467b6c2a1682e1d3454c8663593fc0a70ab9956c8",
+    "R17-synthetic-proof.json": "6a3ae0937c63012ba97b297a3cab05a734636bbd0122928c03a0ff846673b46c",
+    "R17-ui-final-proof.json": "4a9001bf0555415c808edc425d5be1f34cf1bf349b3a663304a9e40c0f3b54a4",
+    "R17-BMO-proof-sanitized.json": "cf627dcf18a5a6ba01a79a97e249fe9705293cd941a76c06e9b670a3398e5f0f",
+    "R17-BMO-ui-proof-sanitized.json": "2ecba6066c499f85908f772ddbfe69e7598c4cdd6629e17ee188f6cf5bda69aa"
+  },
+  "unit_tests": {
+    "total": 22,
+    "previous": 19,
+    "new": 3,
+    "passed": 22
+  },
+  "rip": {
+    "queued": true,
+    "external_proof_recorded": true,
+    "receipt_sha256": "df61c2ddadedeba08951fc9885edd84e81272adc680fb20882c9fdfea89b9b73",
+    "autonomous_generation": false
+  },
+  "root_review": "narrow manual anchored tracking gate approved; no detector/general visual promotion",
+  "limitations": [
+    "synthetic four positives movement/scale and two negatives; negative distractor refused by quality, no separate evidence for ambiguity-margin trigger",
+    "BMO single reused source and nearly-static two positive steps; natural cut abstained, no BMO movement generalization",
+    "only two visible rectangular body/visor anchors, local search, frozen template, operator confirm; not auto-extraction",
+    "no persona, voice, training, global detector, production install, 0/35 fully homologated"
+  ]
+}
