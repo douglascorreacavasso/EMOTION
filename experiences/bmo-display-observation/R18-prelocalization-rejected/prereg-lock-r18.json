@@ -1,0 +1,11 @@
+{
+  "prelocalize-r18.mjs": "11da33697eaa6cf9914fffda32f56638fde6d2f18323afd9a84ed9689d185314",
+  "fixtures-r18.mjs": "551c20c2c08df15bbbd89c2c9ad553c87dbc57b1b9ecfe0a1f19c7567802fbb7",
+  "prereg-r18.json": "bdd10d3d7e4f3efc68c36568320ae951f2af5907b402736c117e5228bfed22d0",
+  "test-r18.mjs": "555d74d374690b1cb332299077ec4faaceb46113cfc929a8d8ceaa7cddf24a0a",
+  "native/app/vector.js": "cdce86fe49758661cb2309ab1762f721e28c7966029ca97d7d9af1f570a5dbe9",
+  "native/app/lcd.js": "1bb8dda28446a1de3aee7753c0274813f90f7088595547b30f2af37775caeed3",
+  "native/app/advanced.js": "214e4fcd2ed275b160b371eb6a045e952ed2aa084845401232b71e3dbcc2cd47",
+  "native/app/personas.js": "c67998f72cae3537534936029840fb8ca21a6189001d56e66f8ed0d4e0c2b20d",
+  "native/app/anchored-pattern-r17.mjs": "9d165eb0468b6dd6b7739a2aca221b116a1a3f440d4da3585ea3f32915755dff"
+}

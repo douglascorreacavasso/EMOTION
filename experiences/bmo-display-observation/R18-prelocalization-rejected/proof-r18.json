@@ -1,0 +1,681 @@
+{
+  "schema": "emotion.lcd.prelocalization.qa/1",
+  "decision": "rejected",
+  "checks": {
+    "positive_gate": true,
+    "negative_gate": false,
+    "frames_unchanged": true,
+    "input_limit": true,
+    "scope_required": true,
+    "baseline_executed": true,
+    "distinct_predeclared_seeds": true,
+    "explicit_confirmation_required": true,
+    "tampered_proposal_refused": true,
+    "r17_native_anchor_accepts_confirmed_draft": true,
+    "ambiguous_competitors_abstained": true
+  },
+  "metrics": {
+    "pos": 24,
+    "accepted": 24,
+    "correct": 24,
+    "bad": 0,
+    "negative": 12,
+    "negativeAccepted": 1,
+    "baseline_oracle_available": 12,
+    "baseline_errors": 0,
+    "byFamily": {
+      "lighting": {
+        "correct": 6,
+        "baseline_available": 6,
+        "total": 6
+      },
+      "texture": {
+        "correct": 6,
+        "baseline_available": 2,
+        "total": 6
+      },
+      "color": {
+        "correct": 6,
+        "baseline_available": 2,
+        "total": 6
+      },
+      "position": {
+        "correct": 6,
+        "baseline_available": 2,
+        "total": 6
+      }
+    },
+    "max_candidate_ms": 30.643137999999965,
+    "mean_candidate_ms": 4.147307166666668,
+    "elapsed_seconds": 2.154865803
+  },
+  "policy": {
+    "edgeThresholds": [
+      18,
+      32,
+      52
+    ],
+    "sideMin": 0.67,
+    "maxBoxes": 96,
+    "minBodyWidth": 30,
+    "minBodyHeight": 28,
+    "minVisorWidth": 18,
+    "minVisorHeight": 13,
+    "ambiguityMargin": 0.1,
+    "maxPixels": 262144
+  },
+  "locks": {
+    "prelocalize-r18.mjs": "11da33697eaa6cf9914fffda32f56638fde6d2f18323afd9a84ed9689d185314",
+    "fixtures-r18.mjs": "551c20c2c08df15bbbd89c2c9ad553c87dbc57b1b9ecfe0a1f19c7567802fbb7",
+    "prereg-r18.json": "bdd10d3d7e4f3efc68c36568320ae951f2af5907b402736c117e5228bfed22d0",
+    "test-r18.mjs": "555d74d374690b1cb332299077ec4faaceb46113cfc929a8d8ceaa7cddf24a0a",
+    "native/app/vector.js": "cdce86fe49758661cb2309ab1762f721e28c7966029ca97d7d9af1f570a5dbe9",
+    "native/app/lcd.js": "1bb8dda28446a1de3aee7753c0274813f90f7088595547b30f2af37775caeed3",
+    "native/app/advanced.js": "214e4fcd2ed275b160b371eb6a045e952ed2aa084845401232b71e3dbcc2cd47",
+    "native/app/personas.js": "c67998f72cae3537534936029840fb8ca21a6189001d56e66f8ed0d4e0c2b20d",
+    "native/app/anchored-pattern-r17.mjs": "9d165eb0468b6dd6b7739a2aca221b116a1a3f440d4da3585ea3f32915755dff"
+  },
+  "results": [
+    {
+      "seed": 101,
+      "family": "lighting",
+      "positive": true,
+      "decision": "candidate",
+      "reason": null,
+      "score": 0.9895781637717121,
+      "iou": {
+        "body": 1,
+        "visor": 1
+      },
+      "correct": true,
+      "baseline_oracle": {
+        "body": 1,
+        "visor": 1
+      },
+      "baseline_available": true,
+      "candidate_ms": 30.643137999999965,
+      "original_unchanged": true
+    },
+    {
+      "seed": 107,
+      "family": "lighting",
+      "positive": true,
+      "decision": "candidate",
+      "reason": null,
+      "score": 0.9912681912681913,
+      "iou": {
+        "body": 1,
+        "visor": 1
+      },
+      "correct": true,
+      "baseline_oracle": {
+        "body": 1,
+        "visor": 1
+      },
+      "baseline_available": true,
+      "candidate_ms": 11.066269000000034,
+      "original_unchanged": true
+    },
+    {
+      "seed": 113,
+      "family": "lighting",
+      "positive": true,
+      "decision": "candidate",
+      "reason": null,
+      "score": 0.9924865831842575,
+      "iou": {
+        "body": 1,
+        "visor": 1
+      },
+      "correct": true,
+      "baseline_oracle": {
+        "body": 1,
+        "visor": 1
+      },
+      "baseline_available": true,
+      "candidate_ms": 5.9104730000000245,
+      "original_unchanged": true
+    },
+    {
+      "seed": 119,
+      "family": "lighting",
+      "positive": true,
+      "decision": "candidate",
+      "reason": null,
+      "score": 0.9910256410256411,
+      "iou": {
+        "body": 1,
+        "visor": 1
+      },
+      "correct": true,
+      "baseline_oracle": {
+        "body": 1,
+        "visor": 1
+      },
+      "baseline_available": true,
+      "candidate_ms": 4.832919999999831,
+      "original_unchanged": true
+    },
+    {
+      "seed": 125,
+      "family": "lighting",
+      "positive": true,
+      "decision": "candidate",
+      "reason": null,
+      "score": 0.9923076923076923,
+      "iou": {
+        "body": 1,
+        "visor": 1
+      },
+      "correct": true,
+      "baseline_oracle": {
+        "body": 1,
+        "visor": 1
+      },
+      "baseline_available": true,
+      "candidate_ms": 3.2923789999999826,
+      "original_unchanged": true
+    },
+    {
+      "seed": 131,
+      "family": "lighting",
+      "positive": true,
+      "decision": "candidate",
+      "reason": null,
+      "score": 0.9904977375565611,
+      "iou": {
+        "body": 1,
+        "visor": 1
+      },
+      "correct": true,
+      "baseline_oracle": {
+        "body": 1,
+        "visor": 1
+      },
+      "baseline_available": true,
+      "candidate_ms": 1.4458679999997912,
+      "original_unchanged": true
+    },
+    {
+      "seed": 202,
+      "family": "texture",
+      "positive": true,
+      "decision": "candidate",
+      "reason": null,
+      "score": 0.9904977375565611,
+      "iou": {
+        "body": 1,
+        "visor": 1
+      },
+      "correct": true,
+      "baseline_oracle": {
+        "body": 1,
+        "visor": 0.3165314536507514
+      },
+      "baseline_available": false,
+      "candidate_ms": 3.84680400000002,
+      "original_unchanged": true
+    },
+    {
+      "seed": 209,
+      "family": "texture",
+      "positive": true,
+      "decision": "candidate",
+      "reason": null,
+      "score": 1,
+      "iou": {
+        "body": 1,
+        "visor": 1
+      },
+      "correct": true,
+      "baseline_oracle": {
+        "body": 1,
+        "visor": 1
+      },
+      "baseline_available": true,
+      "candidate_ms": 11.125659000000041,
+      "original_unchanged": true
+    },
+    {
+      "seed": 216,
+      "family": "texture",
+      "positive": true,
+      "decision": "candidate",
+      "reason": null,
+      "score": 1,
+      "iou": {
+        "body": 1,
+        "visor": 1
+      },
+      "correct": true,
+      "baseline_oracle": {
+        "body": 1,
+        "visor": 0.3180578286961266
+      },
+      "baseline_available": false,
+      "candidate_ms": 3.579697000000124,
+      "original_unchanged": true
+    },
+    {
+      "seed": 223,
+      "family": "texture",
+      "positive": true,
+      "decision": "candidate",
+      "reason": null,
+      "score": 0.9923076923076923,
+      "iou": {
+        "body": 1,
+        "visor": 1
+      },
+      "correct": true,
+      "baseline_oracle": {
+        "body": 1,
+        "visor": 0.31858974358974357
+      },
+      "baseline_available": false,
+      "candidate_ms": 3.972573999999895,
+      "original_unchanged": true
+    },
+    {
+      "seed": 230,
+      "family": "texture",
+      "positive": true,
+      "decision": "candidate",
+      "reason": null,
+      "score": 0.9919230769230769,
+      "iou": {
+        "body": 1,
+        "visor": 1
+      },
+      "correct": true,
+      "baseline_oracle": {
+        "body": 1,
+        "visor": 0.3206205559146736
+      },
+      "baseline_available": false,
+      "candidate_ms": 7.719877999999881,
+      "original_unchanged": true
+    },
+    {
+      "seed": 237,
+      "family": "texture",
+      "positive": true,
+      "decision": "candidate",
+      "reason": null,
+      "score": 1,
+      "iou": {
+        "body": 1,
+        "visor": 1
+      },
+      "correct": true,
+      "baseline_oracle": {
+        "body": 1,
+        "visor": 1
+      },
+      "baseline_available": true,
+      "candidate_ms": 5.576570000000174,
+      "original_unchanged": true
+    },
+    {
+      "seed": 303,
+      "family": "color",
+      "positive": true,
+      "decision": "candidate",
+      "reason": null,
+      "score": 1,
+      "iou": {
+        "body": 1,
+        "visor": 1
+      },
+      "correct": true,
+      "baseline_oracle": {
+        "body": 1,
+        "visor": 1
+      },
+      "baseline_available": true,
+      "candidate_ms": 1.7013429999999516,
+      "original_unchanged": true
+    },
+    {
+      "seed": 310,
+      "family": "color",
+      "positive": true,
+      "decision": "candidate",
+      "reason": null,
+      "score": 0.9910256410256411,
+      "iou": {
+        "body": 1,
+        "visor": 1
+      },
+      "correct": true,
+      "baseline_oracle": {
+        "body": 1,
+        "visor": 0.32230059685295714
+      },
+      "baseline_available": false,
+      "candidate_ms": 1.6806520000000091,
+      "original_unchanged": true
+    },
+    {
+      "seed": 317,
+      "family": "color",
+      "positive": true,
+      "decision": "candidate",
+      "reason": null,
+      "score": 0.9902097902097902,
+      "iou": {
+        "body": 1,
+        "visor": 1
+      },
+      "correct": true,
+      "baseline_oracle": {
+        "body": 1,
+        "visor": 1
+      },
+      "baseline_available": true,
+      "candidate_ms": 2.514366999999993,
+      "original_unchanged": true
+    },
+    {
+      "seed": 324,
+      "family": "color",
+      "positive": true,
+      "decision": "candidate",
+      "reason": null,
+      "score": 0.9895781637717121,
+      "iou": {
+        "body": 1,
+        "visor": 1
+      },
+      "correct": true,
+      "baseline_oracle": {
+        "body": 1,
+        "visor": 0.3126260588947156
+      },
+      "baseline_available": false,
+      "candidate_ms": 1.8364420000000337,
+      "original_unchanged": true
+    },
+    {
+      "seed": 331,
+      "family": "color",
+      "positive": true,
+      "decision": "candidate",
+      "reason": null,
+      "score": 0.9924865831842575,
+      "iou": {
+        "body": 1,
+        "visor": 1
+      },
+      "correct": true,
+      "baseline_oracle": {
+        "body": 1,
+        "visor": 0.3195430346051464
+      },
+      "baseline_available": false,
+      "candidate_ms": 1.1537080000000515,
+      "original_unchanged": true
+    },
+    {
+      "seed": 338,
+      "family": "color",
+      "positive": true,
+      "decision": "candidate",
+      "reason": null,
+      "score": 1,
+      "iou": {
+        "body": 1,
+        "visor": 1
+      },
+      "correct": true,
+      "baseline_oracle": {
+        "body": 1,
+        "visor": 0.3142177589852008
+      },
+      "baseline_available": false,
+      "candidate_ms": 1.213267999999971,
+      "original_unchanged": true
+    },
+    {
+      "seed": 404,
+      "family": "position",
+      "positive": true,
+      "decision": "candidate",
+      "reason": null,
+      "score": 0.9919230769230769,
+      "iou": {
+        "body": 1,
+        "visor": 1
+      },
+      "correct": true,
+      "baseline_oracle": {
+        "body": 1,
+        "visor": 0.31604054859868813
+      },
+      "baseline_available": false,
+      "candidate_ms": 2.018289999999979,
+      "original_unchanged": true
+    },
+    {
+      "seed": 411,
+      "family": "position",
+      "positive": true,
+      "decision": "candidate",
+      "reason": null,
+      "score": 0.991715976331361,
+      "iou": {
+        "body": 1,
+        "visor": 1
+      },
+      "correct": true,
+      "baseline_oracle": {
+        "body": 1,
+        "visor": 1
+      },
+      "baseline_available": true,
+      "candidate_ms": 2.1751460000000407,
+      "original_unchanged": true
+    },
+    {
+      "seed": 418,
+      "family": "position",
+      "positive": true,
+      "decision": "candidate",
+      "reason": null,
+      "score": 0.9912681912681913,
+      "iou": {
+        "body": 1,
+        "visor": 1
+      },
+      "correct": true,
+      "baseline_oracle": {
+        "body": 1,
+        "visor": 0.3248327759197324
+      },
+      "baseline_available": false,
+      "candidate_ms": 3.147540999999819,
+      "original_unchanged": true
+    },
+    {
+      "seed": 425,
+      "family": "position",
+      "positive": true,
+      "decision": "candidate",
+      "reason": null,
+      "score": 1,
+      "iou": {
+        "body": 1,
+        "visor": 1
+      },
+      "correct": true,
+      "baseline_oracle": {
+        "body": 1,
+        "visor": 1
+      },
+      "baseline_available": true,
+      "candidate_ms": 2.5898909999998523,
+      "original_unchanged": true
+    },
+    {
+      "seed": 432,
+      "family": "position",
+      "positive": true,
+      "decision": "candidate",
+      "reason": null,
+      "score": 0.9902097902097902,
+      "iou": {
+        "body": 1,
+        "visor": 1
+      },
+      "correct": true,
+      "baseline_oracle": {
+        "body": 1,
+        "visor": 0.3187755102040816
+      },
+      "baseline_available": false,
+      "candidate_ms": 4.436662999999953,
+      "original_unchanged": true
+    },
+    {
+      "seed": 439,
+      "family": "position",
+      "positive": true,
+      "decision": "candidate",
+      "reason": null,
+      "score": 0.9895781637717121,
+      "iou": {
+        "body": 1,
+        "visor": 1
+      },
+      "correct": true,
+      "baseline_oracle": {
+        "body": 1,
+        "visor": 0.3181818181818182
+      },
+      "baseline_available": false,
+      "candidate_ms": 2.4751490000001013,
+      "original_unchanged": true
+    },
+    {
+      "seed": 501,
+      "kind": "empty",
+      "positive": false,
+      "decision": "abstain",
+      "reason": "sem hierarquia corpo/visor e três marcas compatíveis",
+      "alternatives": 0,
+      "candidate_ms": 1.5967760000000908,
+      "original_unchanged": true
+    },
+    {
+      "seed": 502,
+      "kind": "empty",
+      "positive": false,
+      "decision": "abstain",
+      "reason": "sem hierarquia corpo/visor e três marcas compatíveis",
+      "alternatives": 0,
+      "candidate_ms": 1.3465180000002874,
+      "original_unchanged": true
+    },
+    {
+      "seed": 503,
+      "kind": "missing",
+      "positive": false,
+      "decision": "abstain",
+      "reason": "sem hierarquia corpo/visor e três marcas compatíveis",
+      "alternatives": 0,
+      "candidate_ms": 2.3371000000001914,
+      "original_unchanged": true
+    },
+    {
+      "seed": 504,
+      "kind": "missing",
+      "positive": false,
+      "decision": "abstain",
+      "reason": "sem hierarquia corpo/visor e três marcas compatíveis",
+      "alternatives": 0,
+      "candidate_ms": 1.76825400000007,
+      "original_unchanged": true
+    },
+    {
+      "seed": 505,
+      "kind": "double",
+      "positive": false,
+      "decision": "abstain",
+      "reason": "hipóteses concorrentes",
+      "alternatives": 2,
+      "candidate_ms": 1.410754999999881,
+      "original_unchanged": true
+    },
+    {
+      "seed": 506,
+      "kind": "double",
+      "positive": false,
+      "decision": "candidate",
+      "reason": null,
+      "alternatives": 1,
+      "candidate_ms": 1.4630739999997786,
+      "original_unchanged": true
+    },
+    {
+      "seed": 507,
+      "kind": "truncated",
+      "positive": false,
+      "decision": "abstain",
+      "reason": "sem hierarquia corpo/visor e três marcas compatíveis",
+      "alternatives": 0,
+      "candidate_ms": 2.818785999999818,
+      "original_unchanged": true
+    },
+    {
+      "seed": 508,
+      "kind": "truncated",
+      "positive": false,
+      "decision": "abstain",
+      "reason": "sem hierarquia corpo/visor e três marcas compatíveis",
+      "alternatives": 0,
+      "candidate_ms": 1.3043549999997595,
+      "original_unchanged": true
+    },
+    {
+      "seed": 509,
+      "kind": "lowcontrast",
+      "positive": false,
+      "decision": "abstain",
+      "reason": "sem hierarquia corpo/visor e três marcas compatíveis",
+      "alternatives": 0,
+      "candidate_ms": 1.3262570000001688,
+      "original_unchanged": true
+    },
+    {
+      "seed": 510,
+      "kind": "lowcontrast",
+      "positive": false,
+      "decision": "abstain",
+      "reason": "sem hierarquia corpo/visor e três marcas compatíveis",
+      "alternatives": 0,
+      "candidate_ms": 2.1666040000000066,
+      "original_unchanged": true
+    },
+    {
+      "seed": 511,
+      "kind": "random",
+      "positive": false,
+      "decision": "abstain",
+      "reason": "sem hierarquia corpo/visor e três marcas compatíveis",
+      "alternatives": 0,
+      "candidate_ms": 6.752502000000277,
+      "original_unchanged": true
+    },
+    {
+      "seed": 512,
+      "kind": "random",
+      "positive": false,
+      "decision": "abstain",
+      "reason": "sem hierarquia corpo/visor e três marcas compatíveis",
+      "alternatives": 0,
+      "candidate_ms": 5.057388000000174,
+      "original_unchanged": true
+    }
+  ],
+  "limits": "Synthetic axis-aligned three-mark LCD geometry only. Not identity, emotion, real video, human face, 35-screen UI or installation. Baseline oracle availability is not detector."
+}
