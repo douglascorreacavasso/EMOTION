@@ -34,13 +34,16 @@ export function proposeEditorial(raw) {
  const warnings=[],trace=[];
  if(!raw||raw.fictional!==true)return {patch:{traits:[]},declaration:{fictional:false},trace,warnings:['restrito a personagens explicitamente fictícios']};
  const declaration={fictional:true,weights:{},traits:[]};
- const addTrait=(s)=>{const v=safeText(s,56);if(v&&!declaration.traits.some(x=>key(x)===key(v))&&declaration.traits.length<8)declaration.traits.push(v);};
- if(Array.isArray(raw.traits))for(const s of raw.traits.slice(0,40))addTrait(s);
+ const seenTraits=new Set();let invalidTraits=0,duplicateTraits=0;
+ const addTrait=(s)=>{const v=safeText(s,56);if(!v){invalidTraits++;return;}const normalized=key(v);if(seenTraits.has(normalized)){duplicateTraits++;return;}seenTraits.add(normalized);declaration.traits.push(v);};
+ if(Array.isArray(raw.traits))for(const s of raw.traits)addTrait(s);
+ if(invalidTraits)warnings.push('traços inválidos: '+invalidTraits);
+ if(duplicateTraits)warnings.push('traços duplicados: '+duplicateTraits);
  if(raw.label!==undefined){const v=safeText(raw.label,64);if(v)declaration.label=v;else warnings.push('nome inválido');}
  if(raw.code16!==undefined){const v=String(raw.code16).trim().toUpperCase();if(CODES16.includes(v))declaration.code16=v;else warnings.push('código autoral inválido');}
  if(raw.enneagram!==undefined){const v=typeof raw.enneagram==='number'?raw.enneagram:(/^[1-9]$/.test(raw.enneagram)?Number(raw.enneagram):0);if(Number.isInteger(v)&&v>=1&&v<=9)declaration.enneagram=v;else warnings.push('categoria criativa inválida');}
  for(const k of ['sun','moon','ascendant','midheaven'])if(raw[k]!==undefined){const v=SIGNS.find(x=>key(x)===key(raw[k]));if(v)declaration[k]=v;else warnings.push('marcador ausente ou inválido: '+k);}
- let total=0, delta=0, cols=[0,0,0];const traits=[...declaration.traits];
+ let total=0, delta=0, cols=[0,0,0];const traits=[...declaration.traits],traitKeys=new Set(seenTraits);
  for(const k of sources)if(declaration[k]!==undefined){
   const w=parseWeight(raw.weights?.[k]??1);
   if(!Number.isFinite(w)||w<0||w>1)warnings.push('peso inválido: '+k);
@@ -51,9 +54,11 @@ export function proposeEditorial(raw) {
   const mark=glyph[i], scope=role[k]??'composição de cena';
   trace.push({field:k,declared:val,weight:impact,rule:'paleta-e-cadência-editoriais-v1',scope,mark,color:palette[i],tempoDelta:term});
   total+=impact;delta+=impact*term;rgb(palette[i]).forEach((v,j)=>cols[j]+=impact*v);
-  if(traits.length<8&&!traits.some(x=>key(x)===key(mark)))traits.push(mark);
+  if(!traitKeys.has(key(mark))){traitKeys.add(key(mark));traits.push(mark);}
  }
- const patch={traits};
+ // Preserve the existing bounded patch/application contract. The authorial exploration is not truncated.
+ const patch={traits:traits.slice(0,8)};
+ if(traits.length>patch.traits.length)warnings.push('prévia limitada a 8; '+(traits.length-patch.traits.length)+' alternativas disponíveis na exploração paginada');
  if(declaration.label)patch.label=declaration.label;
  if(total){
    // Um peso baixo reduz o efeito; várias categorias não somam sem limite.
@@ -61,6 +66,14 @@ export function proposeEditorial(raw) {
    patch.color='#'+cols.map((v,i)=>Math.round((v+(scale-total)*neutral[i])/scale).toString(16).padStart(2,'0')).join('');
    patch.tempo=Math.round(clamp(1+delta/scale,.85,1.15)*1000)/1000;
  }
- return {patch,declaration,trace,warnings};
+ return {patch,declaration,trace,warnings,exploration:{traits,total:traits.length,previewCount:patch.traits.length,remaining:traits.length-patch.traits.length}};
 }
 
+
+// A page is an analytical preview, not an authorization to apply or promote it.
+export function exploreEditorialTraits(raw,{offset=0,pageSize=8}={}){
+ if(!Number.isSafeInteger(offset)||offset<0||!Number.isSafeInteger(pageSize)||pageSize<1||pageSize>1000)throw Error('Paginação inválida: offset inteiro não negativo, pageSize de 1 a 1000.');
+ const result=proposeEditorial(raw),all=result.exploration?.traits??[];
+ const start=Math.min(offset,all.length),end=Math.min(start+pageSize,all.length);
+ return {status:result.declaration.fictional?'analytical-preview':'blocked-nonfictional',items:all.slice(start,end),total:all.length,offset:start,pageSize,nextOffset:end<all.length?end:null,warnings:result.warnings};
+}
