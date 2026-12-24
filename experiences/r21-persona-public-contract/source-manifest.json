@@ -1,0 +1,67 @@
+{
+  "base": "local R20 browser-approved candidate, public R20 ancestor 5396d51a505cecace5a9688d4dd533800d4bb01b",
+  "source_files": {
+    "emotion35.html": {
+      "base_sha256": "b0b3e0e6e7a065bc10518349a5244ec486cfc6e0473b48c9b16b8a3ef81f82d4",
+      "private_candidate_sha256": "4650955a576654e7e83e56c10629ec3f35cc7fc17d0caee5d14128319c29f009",
+      "published_sha256": "4650955a576654e7e83e56c10629ec3f35cc7fc17d0caee5d14128319c29f009",
+      "mode": "exact-safe-source"
+    },
+    "persona-r21.html": {
+      "base_sha256": null,
+      "private_candidate_sha256": "405f9a8c8f5d4fc2a3a636a021625e494e54dff2270b4b62f92924a8f1cd82e3",
+      "published_sha256": "0fc6582434323591b0b2602e16946ffb62ec078d33ae4111a2137042d8076ef4",
+      "mode": "sanitized-public-variant"
+    },
+    "app/emotion35.css": {
+      "base_sha256": "df0e6952d7d61f8eac56f569cbbeafdc679ddd92cc9f3d84b2eb8586417b0532",
+      "private_candidate_sha256": "ff882858c45a14c1c21f51ae4d29083791ec4157f7daf8ada18e29347ddb14b0",
+      "published_sha256": "ff882858c45a14c1c21f51ae4d29083791ec4157f7daf8ada18e29347ddb14b0",
+      "mode": "exact-safe-source"
+    },
+    "app/emotion35.js": {
+      "base_sha256": "17f8f38e38af33e8c9857fc8367ca7a6d5047d383c55809437d8ee50ac5a0c48",
+      "private_candidate_sha256": "93037894b883226c6d50efca1ed2ca616dc01b7f372924bd1a508261d38e5652",
+      "published_sha256": "93037894b883226c6d50efca1ed2ca616dc01b7f372924bd1a508261d38e5652",
+      "mode": "exact-safe-source"
+    },
+    "app/persona-r21-ui.mjs": {
+      "base_sha256": null,
+      "private_candidate_sha256": "92bdedf42e4b723b26256c3365c82124addaf7269e8235286f401370d68ca395",
+      "published_sha256": "92bdedf42e4b723b26256c3365c82124addaf7269e8235286f401370d68ca395",
+      "mode": "exact-safe-source"
+    },
+    "app/persona-r21.css": {
+      "base_sha256": null,
+      "private_candidate_sha256": "e248d4b284835212d025a4b79d259766fc5eaf38c3769e42f77ce284f0bb86eb",
+      "published_sha256": "e248d4b284835212d025a4b79d259766fc5eaf38c3769e42f77ce284f0bb86eb",
+      "mode": "exact-safe-source"
+    },
+    "app/persona-r21.mjs": {
+      "base_sha256": null,
+      "private_candidate_sha256": "8fba06cf1a66583f6cc1e017fe5bd498242b755ac5f53ec87a37be5a5c9ec34a",
+      "published_sha256": "c62fbf5cfe8ac3114a2af7b01ab5a1d139d46947806e524b678c5c7c76be6f5b",
+      "mode": "sanitized-public-variant"
+    },
+    "app/scanner-r5.js": {
+      "base_sha256": "9a2aa16060dcdb35a50cdfa45fc0ef62a18c5be46feeb0d7e3ab219c88e9eb6e",
+      "private_candidate_sha256": "3f0e733378efcc62166aaf2665d88a591ded40d6cc8f027ca47e2d3f7611ab90",
+      "published_sha256": "b17cb916cac0333a8517b6071cc0274e9570d2e589caf329aafcb68149e64796",
+      "mode": "sanitized-public-variant"
+    },
+    "desktop/server.cjs": {
+      "base_sha256": "b21278a7f0f1e4a8f4601fe94182fd47f20a2dd480e2fed1bba76627ef9877fc",
+      "private_candidate_sha256": "bef5264422db598a7867c3a0626ca1511e856e9db2eb7bd575a8fd19004e3590",
+      "published_sha256": "bef5264422db598a7867c3a0626ca1511e856e9db2eb7bd575a8fd19004e3590",
+      "mode": "exact-safe-source"
+    },
+    "test-r20.mjs": {
+      "base_sha256": "3f43db02e799349d97d7e6dfe853c2f32594a589d82330b7c98792fb3e0c5956",
+      "private_candidate_sha256": "ececd97a0f9690e3b82538547f99006d082ef3094c6a05fb22bfa8010c0fdf8b",
+      "published_sha256": "ececd97a0f9690e3b82538547f99006d082ef3094c6a05fb22bfa8010c0fdf8b",
+      "mode": "exact-safe-source"
+    }
+  },
+  "private_data_omitted": true,
+  "modified_public_variant_not_same_hash_as_private_R21": true
+}

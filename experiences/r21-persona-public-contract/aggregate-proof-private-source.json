@@ -1,0 +1,39 @@
+{
+  "scope": "private original source R21; aggregate only, no identities or source hashes",
+  "independent_reference": 42,
+  "present": 25,
+  "absent": 6,
+  "ambiguous": 11,
+  "proposed_present": 13,
+  "proposed_negative_ambiguous": 0,
+  "visible_expression_reference": 19,
+  "orientation_reference": 25,
+  "proven_target": 0,
+  "shadow_ml_holdout": {
+    "base": 6,
+    "candidate": 1,
+    "total_present": 11,
+    "promoted": false
+  },
+  "second_temporal_holdout": {
+    "frames": 18,
+    "locatable": 8,
+    "both_correct": 2,
+    "negative_or_occluded": 10,
+    "promoted": false
+  },
+  "assisted_anchor": {
+    "novel_frames": 9,
+    "correct": 3,
+    "abstained": 6
+  },
+  "gates": {
+    "persona": 17,
+    "r20_regression": 27,
+    "browser": 11,
+    "routes": 35
+  },
+  "scope_gate": "autonomous identity/orientation/emotion/personality failed; assisted review only",
+  "automatic_training": false,
+  "stable_promotion": false
+}

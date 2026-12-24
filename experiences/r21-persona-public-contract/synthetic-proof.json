@@ -1,0 +1,23 @@
+{
+  "schema": "emotion.r21.public-variant.synthetic/1",
+  "checks": [
+    "source valid",
+    "compare aggregate",
+    "automatic abstains",
+    "explicit analyst consent",
+    "public generic claims are grounded",
+    "no target asserted",
+    "observable only",
+    "name editable & invalid rejected",
+    "forged source mismatch rejected",
+    "identity/target invented rejected",
+    "reject missing consent",
+    "no unsupported training/approval",
+    "unsupported editorial claim removed on loop"
+  ],
+  "passed": 13,
+  "total": 13,
+  "fixtures": "abstract synthetic no media no identity",
+  "private_R21_exact_variant": false,
+  "technical_scope": "contracts only; no browser or autonomous performance claim"
+}
