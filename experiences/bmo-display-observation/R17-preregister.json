@@ -1,0 +1,25 @@
+{
+  "scope": "manual anchored pair, fixed frozen template, no detector global, no tracking accepted without operator",
+  "fixture": "fresh authored 320x240 textured target, short translation/scale, occlusion and identical distractors; seed geometry known",
+  "criteria": {
+    "visible_both_iou_min": 0.6,
+    "visible_pair_coverage_min": 0.75,
+    "occlusion_no_false_candidate": true,
+    "distractor_no_false_candidate": true,
+    "abstention_locks": true,
+    "manual_original_unchanged": true
+  },
+  "thresholds": {
+    "min_score": 0.83,
+    "ambiguity_margin": 0.043,
+    "min_luma_std": 12,
+    "gradient_weight": 0.3,
+    "scales": [
+      0.9,
+      1,
+      1.1
+    ],
+    "search_max_px": 32
+  },
+  "holdout": "synthetic fixed cases; no tuning to BMO or old holdout; new BMO short only after gate"
+}
