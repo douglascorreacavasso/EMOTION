@@ -1,0 +1,292 @@
+{
+  "schema": "emotion.r23.protocol-proof/1",
+  "node": "v24.24.0",
+  "directed": {
+    "passed": 18,
+    "checks": [
+      "reference and hypothesis require explicit declarations",
+      "same source SHA across splits is rejected",
+      "same origin group even reencoded across splits rejects",
+      "same SHA with multiple groups rejects",
+      "duplicate frame id and source-time rejects",
+      "indeterminate identity cannot carry orientation or target",
+      "criteria require numeric minima and no zero denominator allowed",
+      "only dev labels exposed prior; holdout requests omit labels",
+      "reference and criteria snapshot immutable during async lock",
+      "one hypothesis per cycle / competing lock rejected",
+      "wrong model lock, missing or wrong timestamp rejected",
+      "without machine positive identity no orientation; invented gaze target reject",
+      "prediction snapshot; no replacement or evaluation replay",
+      "proposal-only R21 adapter cannot claim identity/orientation success",
+      "perfect synthetic prediction passes declared criteria, not promotion",
+      "known controls missing cannot pass denominator gate",
+      "one false presence and ambiguity coverage fail",
+      "next cycle cannot reuse exposed SHA or group; fresh accepted"
+    ]
+  },
+  "syntheticScenarios": {
+    "passed": 32,
+    "total": 32,
+    "rows": 427,
+    "worlds": [
+      {
+        "case": "gate-holdout-230000",
+        "n": 8,
+        "expectedCriterion": false,
+        "passed": true
+      },
+      {
+        "case": "gate-holdout-230037",
+        "n": 9,
+        "expectedCriterion": false,
+        "passed": true
+      },
+      {
+        "case": "gate-holdout-230074",
+        "n": 10,
+        "expectedCriterion": false,
+        "passed": true
+      },
+      {
+        "case": "gate-holdout-230111",
+        "n": 11,
+        "expectedCriterion": false,
+        "passed": true
+      },
+      {
+        "case": "gate-holdout-230148",
+        "n": 12,
+        "expectedCriterion": false,
+        "passed": true
+      },
+      {
+        "case": "gate-holdout-230185",
+        "n": 13,
+        "expectedCriterion": false,
+        "passed": true
+      },
+      {
+        "case": "gate-holdout-230222",
+        "n": 14,
+        "expectedCriterion": false,
+        "passed": true
+      },
+      {
+        "case": "gate-holdout-230259",
+        "n": 15,
+        "expectedCriterion": false,
+        "passed": true
+      },
+      {
+        "case": "gate-holdout-230296",
+        "n": 16,
+        "expectedCriterion": false,
+        "passed": true
+      },
+      {
+        "case": "gate-holdout-230333",
+        "n": 17,
+        "expectedCriterion": false,
+        "passed": true
+      },
+      {
+        "case": "gate-holdout-230370",
+        "n": 18,
+        "expectedCriterion": false,
+        "passed": true
+      },
+      {
+        "case": "gate-holdout-230407",
+        "n": 19,
+        "expectedCriterion": false,
+        "passed": true
+      },
+      {
+        "case": "gate-holdout-230444",
+        "n": 20,
+        "expectedCriterion": false,
+        "passed": true
+      },
+      {
+        "case": "gate-holdout-230481",
+        "n": 8,
+        "expectedCriterion": false,
+        "passed": true
+      },
+      {
+        "case": "gate-holdout-230518",
+        "n": 9,
+        "expectedCriterion": false,
+        "passed": true
+      },
+      {
+        "case": "gate-holdout-230555",
+        "n": 10,
+        "expectedCriterion": false,
+        "passed": true
+      },
+      {
+        "case": "gate-holdout-230592",
+        "n": 11,
+        "expectedCriterion": false,
+        "passed": true
+      },
+      {
+        "case": "gate-holdout-230629",
+        "n": 12,
+        "expectedCriterion": false,
+        "passed": true
+      },
+      {
+        "case": "gate-holdout-230666",
+        "n": 13,
+        "expectedCriterion": false,
+        "passed": true
+      },
+      {
+        "case": "gate-holdout-230703",
+        "n": 14,
+        "expectedCriterion": false,
+        "passed": true
+      },
+      {
+        "case": "gate-holdout-230740",
+        "n": 15,
+        "expectedCriterion": false,
+        "passed": true
+      },
+      {
+        "case": "gate-holdout-230777",
+        "n": 16,
+        "expectedCriterion": false,
+        "passed": true
+      },
+      {
+        "case": "gate-holdout-230814",
+        "n": 17,
+        "expectedCriterion": false,
+        "passed": true
+      },
+      {
+        "case": "gate-holdout-230851",
+        "n": 18,
+        "expectedCriterion": false,
+        "passed": true
+      },
+      {
+        "case": "gate-holdout-230888",
+        "n": 19,
+        "expectedCriterion": false,
+        "passed": true
+      },
+      {
+        "case": "gate-holdout-230925",
+        "n": 20,
+        "expectedCriterion": false,
+        "passed": true
+      },
+      {
+        "case": "gate-holdout-230962",
+        "n": 8,
+        "expectedCriterion": false,
+        "passed": true
+      },
+      {
+        "case": "gate-holdout-230999",
+        "n": 9,
+        "expectedCriterion": false,
+        "passed": true
+      },
+      {
+        "case": "gate-holdout-231036",
+        "n": 10,
+        "expectedCriterion": false,
+        "passed": true
+      },
+      {
+        "case": "gate-holdout-231073",
+        "n": 11,
+        "expectedCriterion": false,
+        "passed": true
+      },
+      {
+        "case": "gate-holdout-231110",
+        "n": 12,
+        "expectedCriterion": false,
+        "passed": true
+      },
+      {
+        "case": "gate-holdout-231147",
+        "n": 13,
+        "expectedCriterion": false,
+        "passed": true
+      }
+    ]
+  },
+  "scope": "synthetic deterministic contract tests only; no video recognition, no personality, no automatic learning, no promotion",
+  "base": "fc41b27905330740866b8272ce70dca4ad3c4107",
+  "noNewAuthorizedMediaAccessible": true,
+  "browserR22": {
+    "localExecutable": "Chromium/Playwright executável ausente",
+    "managedBrowser": "ERR_CONNECTION_REFUSED no loopback isolado; política da página de erro impediu controle",
+    "localServerStopped": true,
+    "passed": 0
+  },
+  "additionalPositiveSuite": "primeira tentativa desconectou antes de iniciar; recuperação permitiu executar somente os 8 novos controles, sem repetir os 32 anteriores",
+  "positiveControls": {
+    "schema": "emotion.r23.positive-control-proof/1",
+    "passed": 8,
+    "total": 8,
+    "rows": 128,
+    "worlds": [
+      {
+        "case": "gate-positive-241000",
+        "n": 16,
+        "orientationCoverage": 1,
+        "passed": true
+      },
+      {
+        "case": "gate-positive-241019",
+        "n": 16,
+        "orientationCoverage": 0.75,
+        "passed": true
+      },
+      {
+        "case": "gate-positive-241038",
+        "n": 16,
+        "orientationCoverage": 1,
+        "passed": true
+      },
+      {
+        "case": "gate-positive-241057",
+        "n": 16,
+        "orientationCoverage": 0.75,
+        "passed": true
+      },
+      {
+        "case": "gate-positive-241076",
+        "n": 16,
+        "orientationCoverage": 1,
+        "passed": true
+      },
+      {
+        "case": "gate-positive-241095",
+        "n": 16,
+        "orientationCoverage": 0.75,
+        "passed": true
+      },
+      {
+        "case": "gate-positive-241114",
+        "n": 16,
+        "orientationCoverage": 1,
+        "passed": true
+      },
+      {
+        "case": "gate-positive-241133",
+        "n": 16,
+        "orientationCoverage": 0.75,
+        "passed": true
+      }
+    ]
+  }
+}
