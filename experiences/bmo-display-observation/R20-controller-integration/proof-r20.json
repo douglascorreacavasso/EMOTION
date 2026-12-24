@@ -1,0 +1,42 @@
+{
+  "schema": "emotion.r20.controller.qa/1",
+  "checks": {
+    "undeclared_refused_without_capture": true,
+    "draft_only_two_boxes": true,
+    "explicit_confirmation_required": true,
+    "cancel_has_no_anchor_and_no_draft": true,
+    "fresh_draft": true,
+    "native_anchor_installed_once": true,
+    "native_session_not_persisted": true,
+    "native_R17_handler_callable_after_confirmation": true,
+    "existing_volatile_anchor_blocks_new_proposal": true,
+    "stale_source_generation_refused": true,
+    "stale_seek_refused": true,
+    "stale_consent_refused": true,
+    "stale_play_refused": true,
+    "stale_close_refused": true,
+    "stale_not_ready_refused": true,
+    "stale_source_url_refused": true,
+    "stale_declaration_refused": true,
+    "same_time_changed_pixels_rejected": true,
+    "native_manual_annotation_blocks_overwrite": true,
+    "native_manual_undo_preserved": true,
+    "native_manual_redo_preserved": true,
+    "cancel_during_digest_no_late_draft": true,
+    "source_race_during_confirm_no_late_install": true,
+    "cancel_race_during_confirm_no_late_install": true,
+    "new_second_visor_abstains": true,
+    "session_identity_changed_refused": true,
+    "external_preview_copy_not_mutable": true
+  },
+  "elapsed_seconds": 0.528463187,
+  "native_track_new_frame": "candidate",
+  "source_sha256": {
+    "controller": "863af730ece385025f906999c0eea87e8334f65bc9fdb5189bfc9994cb104d97",
+    "ui_candidate": "959b91055d949a713bf9ac884a030c0ea89e9462de501e2553fa2b5c9db06a22",
+    "r18": "11da33697eaa6cf9914fffda32f56638fde6d2f18323afd9a84ed9689d185314",
+    "r19": "b8816324cb5ab3a37491fbd3419753490c4b16eefaf0988dd2727e9f2a83070f",
+    "r17": "9d165eb0468b6dd6b7739a2aca221b116a1a3f440d4da3585ea3f32915755dff"
+  },
+  "limits": "Native controller, new RGBA synthetic fixtures and AnnotationSession/R17 calls; no UI browser, storage writes, media, persona or installed version."
+}
