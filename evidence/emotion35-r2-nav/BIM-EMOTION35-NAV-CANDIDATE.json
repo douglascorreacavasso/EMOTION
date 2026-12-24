@@ -1,0 +1,176 @@
+{
+  "schema": "emotion35-accessible-nav-candidate/1",
+  "source": "7a7957f1e59ee0ee7e534aa45eecc6eb1609d9ee",
+  "source_blobs": {
+    "emotion35.html": "efe4d94d53c53d7d229688c5dcd45bcc0e00df21",
+    "app/emotion35.css": "d53c1bc255d1369c92be29bc0078ebfdf4196e61",
+    "app/emotion35.js": "4016b23a265695003d8a18525c8d0117bc744c21",
+    "app/emotion35-art.js": "7f1e421852fbeffa38f9b6d1e183b4cf92cc35e8",
+    "app/lcd.js": "d433d4c6ab5aeb58114347e2a6228e656e8dc622",
+    "app/robot-roi.js": "b644ad2c3c0adaaa82d3e7a7cdcd2f505d4c857c"
+  },
+  "candidate_blobs": {
+    "emotion35.html": "5bd8df7c633b8e2d2e362bd762f97d46de54e8cd",
+    "app/emotion35.css": "4d6b9ff99e95cdad704d410b801fbc5b4dc8de4d",
+    "app/emotion35.js": "12f4705f6fdb72d92fefb79c5d8ceb7e52eb73ae",
+    "app/emotion35-art.js": "7f1e421852fbeffa38f9b6d1e183b4cf92cc35e8",
+    "app/lcd.js": "d433d4c6ab5aeb58114347e2a6228e656e8dc622",
+    "app/robot-roi.js": "b644ad2c3c0adaaa82d3e7a7cdcd2f505d4c857c"
+  },
+  "checks": {
+    "all_35_route_names_1024": true,
+    "all_35_route_buttons_visible_no_clip_1024": true,
+    "exactly_one_current_page_1024": true,
+    "all_35_route_names_1440": true,
+    "all_35_route_buttons_visible_no_clip_1440": true,
+    "exactly_one_current_page_1440": true,
+    "all_35_route_names_390": true,
+    "all_35_route_buttons_visible_no_clip_390": true,
+    "exactly_one_current_page_390": true,
+    "keyboard_enter_route_34_retains_focus": true,
+    "keyboard_focus_outline_visible": true,
+    "keyboard_tab_reaches_route_35": true,
+    "keyboard_space_route_35_retains_focus": true,
+    "previously_clipped_route_one_clickable": true,
+    "category_keyboard_focus_transfers_to_current_route": true,
+    "actual_shape_control_regression": true,
+    "actual_json_export_regression": true,
+    "zero_js_exceptions": true,
+    "zero_external_requests_observed": false
+  },
+  "passed": 18,
+  "total": 19,
+  "baseline": {
+    "checks": {
+      "subset_12_layouts_measured": true,
+      "desktop_1440_no_horizontal_document_overflow": true,
+      "desktop_1440_no_nav_clipping": true,
+      "desktop_1440_panel_inside_viewport": true,
+      "solid_background_text_contrast_4_5": true,
+      "active_route_aria_current": false,
+      "inactive_route_explicit_accessible_label": false,
+      "doc_no_horizontal_overflow_1024": true,
+      "all_nav_visible_1024": false,
+      "doc_no_horizontal_overflow_390": true,
+      "all_nav_visible_390": true,
+      "actual_shape_select_changes_native_preview": true,
+      "catalog_recipe_switches_to_studio": true,
+      "diagnosis_real_local_status_no_hardware": true,
+      "export_json_not_firmware": true,
+      "privacy_demo_keeps_hardware_off": true,
+      "zero_js_exceptions": true,
+      "zero_external_requests_observed": false
+    },
+    "passed": 14,
+    "total": 18,
+    "notes": {
+      "desktop_1440_no_nav_clipping": {},
+      "solid_background_text_contrast_4_5": {},
+      "doc_no_horizontal_overflow_1024": [
+        {
+          "route": 1,
+          "docWidth": 1024
+        },
+        {
+          "route": 2,
+          "docWidth": 1024
+        },
+        {
+          "route": 20,
+          "docWidth": 1024
+        },
+        {
+          "route": 35,
+          "docWidth": 1024
+        }
+      ],
+      "all_nav_visible_1024": {
+        "1": [
+          1,
+          35
+        ],
+        "2": [
+          1,
+          35
+        ],
+        "20": [
+          1,
+          2,
+          34,
+          35
+        ],
+        "35": [
+          1,
+          2,
+          35
+        ]
+      },
+      "doc_no_horizontal_overflow_390": [
+        {
+          "route": 1,
+          "docWidth": 390
+        },
+        {
+          "route": 20,
+          "docWidth": 390
+        }
+      ],
+      "all_nav_visible_390": {},
+      "zero_js_exceptions": [],
+      "zero_external_requests_observed": {
+        "hosts": [
+          "me.kis.v2.scr.kaspersky-labs.com"
+        ],
+        "count": 26
+      }
+    },
+    "sha256": "8ce231676e95bbb349ee4987a7c0703253c6b3504e464d9d88d2e55fbf062f56",
+    "route_subset": [
+      1,
+      2,
+      7,
+      9,
+      13,
+      16,
+      19,
+      20,
+      24,
+      25,
+      34,
+      35
+    ],
+    "contrast_min_ratio_solid": 5.508,
+    "contrast_solid_samples": 750,
+    "contrast_gradient_unknown": 98
+  },
+  "candidate": {
+    "notes": {
+      "all_35_route_buttons_visible_no_clip_1024": {
+        "clipped": [],
+        "docWidth": 1024
+      },
+      "all_35_route_buttons_visible_no_clip_1440": {
+        "clipped": [],
+        "docWidth": 1440
+      },
+      "all_35_route_buttons_visible_no_clip_390": {
+        "clipped": [],
+        "docWidth": 390
+      },
+      "keyboard_focus_outline_visible": {
+        "color": "rgb(92, 226, 250)",
+        "style": "solid",
+        "width": "2px"
+      },
+      "zero_js_exceptions": [],
+      "zero_external_requests_observed": {
+        "hosts": [
+          "me.kis.v2.scr.kaspersky-labs.com"
+        ],
+        "count": 12
+      }
+    },
+    "sha256": "c04bf3e585ad2a51433bc58b950a9ce3db5fc447699d68dff51604b59ae092b5"
+  },
+  "scope": "Standalone synthetic R2 visual subset and focal native navigation/keyboard fix, no original references located, no aesthetic fidelity or full WCAG, no BMO private, legacy, devices, hardware, media, camera, mic, installed/stable, promotion, AV bypass. Strict external traffic gate remains false."
+}
