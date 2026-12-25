@@ -1,0 +1,96 @@
+{
+  "schema": "emotion-r462-fixtures/1",
+  "fixtures": [
+    {
+      "id": "cartoon-0",
+      "path": "fixtures/cartoon-0.png",
+      "kind": "own_geometric_cartoon_no_person",
+      "phase": "dev",
+      "sha256": "ce065ef2f33440c19653a520bc620679d23adae5cf0053fc0086813e0abea7f4",
+      "expected": "bounded detection or abstain; no claim of subjective expression"
+    },
+    {
+      "id": "cartoon-1",
+      "path": "fixtures/cartoon-1.png",
+      "kind": "own_geometric_cartoon_no_person",
+      "phase": "dev",
+      "sha256": "d2445c2046a43528377b8390a1d7389b92d865460b2a33a20fd402f96aba0e6b",
+      "expected": "bounded detection or abstain; no claim of subjective expression"
+    },
+    {
+      "id": "cartoon-2",
+      "path": "fixtures/cartoon-2.png",
+      "kind": "own_geometric_cartoon_no_person",
+      "phase": "dev",
+      "sha256": "018354f26f78ff0449c2b9ee882af7082c560766c97688b3489d21fe0fc49b2b",
+      "expected": "bounded detection or abstain; no claim of subjective expression"
+    },
+    {
+      "id": "cartoon-3",
+      "path": "fixtures/cartoon-3.png",
+      "kind": "own_geometric_cartoon_no_person",
+      "phase": "holdout",
+      "sha256": "ec0d9278e5ea91a97ac1f927c18997d5c997d230ecd0b16ca95c45d48d5358a5",
+      "expected": "bounded detection or abstain; no claim of subjective expression"
+    },
+    {
+      "id": "cartoon-4",
+      "path": "fixtures/cartoon-4.png",
+      "kind": "own_geometric_cartoon_no_person",
+      "phase": "holdout",
+      "sha256": "e807b98e6207ecabd0d5e7dc343983b035c5c451a78ff68255ab20bac42085cb",
+      "expected": "bounded detection or abstain; no claim of subjective expression"
+    },
+    {
+      "id": "cartoon-5",
+      "path": "fixtures/cartoon-5.png",
+      "kind": "own_geometric_cartoon_no_person",
+      "phase": "holdout",
+      "sha256": "e335624ce118e2a420a1ac79b1e42a6845299569044b49226ad65f22787192a1",
+      "expected": "bounded detection or abstain; no claim of subjective expression"
+    },
+    {
+      "id": "negative-0",
+      "path": "fixtures/negative-0.png",
+      "kind": "nonface_control",
+      "phase": "holdout",
+      "sha256": "451eb15ad10d5d9b8c47a53d5ea81773458419a2b873ffcfc70d07665a8c4bf5",
+      "expected": "abstain_no_face"
+    },
+    {
+      "id": "negative-1",
+      "path": "fixtures/negative-1.png",
+      "kind": "nonface_control",
+      "phase": "holdout",
+      "sha256": "14d44c50ed9cb48c3fba8e37112bfc639a47429e14e0afd41d88c8beecc3b484",
+      "expected": "abstain_no_face"
+    },
+    {
+      "id": "negative-2",
+      "path": "fixtures/negative-2.png",
+      "kind": "nonface_control",
+      "phase": "holdout",
+      "sha256": "f379eaa09a6e81cd4c908176f46783ea5d57fd150f21ed1926edffe504f2db56",
+      "expected": "abstain_no_face"
+    },
+    {
+      "id": "negative-3",
+      "path": "fixtures/negative-3.png",
+      "kind": "nonface_control",
+      "phase": "holdout",
+      "sha256": "e02a3477d8cdb52015625cf46b7a93c493fbf1d498798aac334bc4404008eb41",
+      "expected": "abstain_no_face"
+    }
+  ],
+  "criteria": {
+    "all_nonface_abstain": true,
+    "at_least_one_dev_and_one_holdout_valid_detection": true,
+    "repeat_native_parity_tolerance": 1e-05,
+    "valid_landmarks_expected": 478,
+    "valid_features_range": true,
+    "r461_holdout_graph_writes": 0,
+    "no_external_network": true,
+    "no_identity_or_subjective_emotion": true
+  },
+  "notes": "Geometric illustrations generated locally by scripted pixel shapes. No private or public person, no model-trained identity. No tuning after holdout."
+}
