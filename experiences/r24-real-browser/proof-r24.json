@@ -1,0 +1,58 @@
+{
+  "schema": "emotion-r24-browser-proof/1",
+  "baseR22": "fc41b27905330740866b8272ce70dca4ad3c4107",
+  "baseR23": "c1d2b3b68dbfaaa26905665b13e2880d7c447f13",
+  "runner": "win32",
+  "os": "10.0.20348",
+  "node": "v22.24.0",
+  "browser": "159.0.4402.55",
+  "pass": 16,
+  "checks": [
+    "R21 control: old async receipt replaces current, stale export enabled",
+    "R22: newer file receipt survives older native File.text completion",
+    "R22: reference direction counted, automatic direction and accuracy absent",
+    "R22: review draft denied without explicit row approval",
+    "R22: automatic export remains scoped abstention",
+    "R22: unchecked feedback is not registered",
+    "R22: row change cancels the pending decision and explicit check",
+    "R22: confirmed original row alone provides editorial draft",
+    "R22: native download bytes match exact current receipt and displayed draft",
+    "R22: name change disables old export",
+    "R22: correction queued, original reference unchanged, previous accept no longer included",
+    "R22: different accepted row not contaminated by correction",
+    "R22: revoke clears visible state and export",
+    "R22: pending file read cannot restore revoked consent",
+    "R22: fresh source does not reuse prior feedback",
+    "Actual browser: no page script errors or external runtime requests"
+  ],
+  "screenshots": [
+    {
+      "name": "01-confirmed-review.png",
+      "bytes": 182709,
+      "sha256": "fa5ea6cb8c3540fb311604366ec5b179e21dc9526cfd6b6de174272b1cde835a",
+      "width": 1366,
+      "height": 3445
+    },
+    {
+      "name": "02-correction-queue.png",
+      "bytes": 159355,
+      "sha256": "236bc9023c875af2c2c8587eac29ddb5ecbc8c811ab2eb461d2537de6963f16b",
+      "width": 1366,
+      "height": 2950
+    }
+  ],
+  "requestsLocal": 9,
+  "scope": "Synthetic receipt UI only, no detector/persona/real-video validation; R23 gate not run again.",
+  "ci": {
+    "run_id": 51766583523,
+    "job_id": 160033868949,
+    "head_sha": "5031ee8ec2cb9d89dc4531578d73bafcc2332754",
+    "conclusion": "success",
+    "artifact_id": 17840394145,
+    "artifact_digest": "sha256:61950ae181c9823246dc26de8b534224846deb4b428c3dd69e2a852a235fefa3",
+    "artifact_bytes": 299566,
+    "artifact_expires": "2027-01-01T09:57:04Z",
+    "source_blob_pins": 10,
+    "source_blob_pins_passed": 10
+  }
+}
