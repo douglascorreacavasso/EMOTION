@@ -1,0 +1,3 @@
+const readline=require('node:readline');const V=require('./native/vision.js');const L=require('./native/lcd.js');
+const rl=readline.createInterface({input:process.stdin,crlfDelay:Infinity});rl.on('line',line=>{try{const a=JSON.parse(line);let f=a.vector,trace=[];if(a.op==='smooth_interpret'){f=V.smooth(a.previous,f,a.dt);trace.push('smooth')}else if(a.op!=='interpret')throw Error('op');const r=V.interpret(f);trace.push('interpret');process.stdout.write(JSON.stringify({id:a.id,result:r,trace,recipeValid:r.status==='ok'?L.valid(r.recipe):false,vector:f})+'\n')}catch(e){process.stdout.write(JSON.stringify({error:'native_rejected'})+'\n')}});
+
