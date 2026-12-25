@@ -1,0 +1,18 @@
+{
+  "schema": "emotion-r462-model-proof/1",
+  "actual_model_calls": 20,
+  "fixtures": 10,
+  "valid_dev": 3,
+  "valid_holdout": 3,
+  "controls_abstained": 4,
+  "controls": 4,
+  "repeat_consistent": true,
+  "external_requests_blocked": 1,
+  "page_errors": [],
+  "no_personal_data": true,
+  "no_subjective_emotion_claim": true,
+  "model_hash": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+  "sdk": "0.10.21",
+  "receipt_sha": "58e2869d094350ee5f40856376063ddb90e78236fe99709fc95e695b70f5c1a6",
+  "elapsed": 3.3944736000848934
+}
