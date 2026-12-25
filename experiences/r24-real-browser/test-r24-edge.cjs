@@ -2,7 +2,7 @@
 const fs = require('node:fs'), path = require('node:path'), http = require('node:http');
 const assert = require('node:assert/strict');
 const {createHash} = require('node:crypto');
-const {chromium} = require('playwright');
+const {chromium} = require('playwright-core');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const here = __dirname;
 const base21 = path.join(here,'../r21-persona-public-contract/source');
@@ -35,7 +35,7 @@ const server=http.createServer((req,res)=>{
   browser=await chromium.launch({headless:true,channel:process.env.EMOTION_BROWSER_CHANNEL||'msedge'});
   const context=await browser.newContext({acceptDownloads:true,viewport:{width:1366,height:768}});
   await context.route('**/*',route=>{const u=route.request().url();requests.push(u.startsWith(url+'/')?'local':'external');return u.startsWith(url+'/') ? route.continue() : route.abort()});
-  await context.addInitScript(()=>{const original=File.prototype.text;File.prototype.text=function(){if(this.name!=='stale.json')return original.call(this);return new Promise((resolve,reject)=>{window.__releaseStale=()=>original.call(this).then(data=>{resolve(data);window.__staleSettled=true},reject)})}});
+  await context.addInitScript(()=>{const original=File.prototype.text;File.prototype.text=function(){if(this.name!=='stale.json')return original.call(this);window.__staleSettled=false;return new Promise((resolve,reject)=>{window.__releaseStale=()=>original.call(this).then(data=>{resolve(data);window.__staleSettled=true},reject)})}});
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
   const current=payload('fresh'),old=payload('old',['present']),good=payload('working');
   const E=id=>page.locator('#'+id);
