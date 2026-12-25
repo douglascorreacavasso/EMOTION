@@ -1,0 +1,15 @@
+{
+  "original_sha": "b97e89352bbe189714224117e864598b34529539d9e3884652efd0615e6c02f8",
+  "patched_sha": "c9429ee52258543ffd604d7e2a893fd1c22eedeafcc97dfbde4aea2b3fc9bbe1",
+  "helpers": {
+    "window-shell.cjs": "85310082b2a4f8e1f8c7f2cdff99bdad2b4336328ad0fe87aff872b2c520f052",
+    "window-preload.cjs": "01694a679afdc44b4841b75a16848fc3799c529394ccc73e2a41ab270f74a8cd"
+  },
+  "backup_sha": "b97e89352bbe189714224117e864598b34529539d9e3884652efd0615e6c02f8",
+  "rollback_exact": true,
+  "node_check": true,
+  "installed_readback_exact": true,
+  "production_entrypoint_executed": false,
+  "camera_or_data_access": false,
+  "theme_global_changed": false
+}

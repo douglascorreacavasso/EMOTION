@@ -1,0 +1,24 @@
+const {app,BrowserWindow,Menu,screen}=require('electron'),fs=require('fs'),path=require('path'),cp=require('child_process');
+const {shellOptions,decorateWindow,roundedRects}=require('./window-shell.cjs');
+const root=__dirname;app.setPath('userData',path.join(root,'qa-data'));app.disableHardwareAcceleration();
+const wait=ms=>new Promise(r=>setTimeout(r,ms));const proof={};
+app.whenReady().then(async()=>{
+ const w=new BrowserWindow({width:1000,height:680,minWidth:360,minHeight:480,show:false,backgroundColor:'#111816',...shellOptions(),webPreferences:{preload:path.join(root,'window-preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,webSecurity:true}});
+ decorateWindow(w,u=>u.startsWith('file:'));await w.loadFile(path.join(root,'index.html'));w.showInactive();await wait(700);
+ proof.renderer=await w.webContents.executeJavaScript(`({header:document.querySelectorAll('header').length,group:document.querySelectorAll('#native-window-controls').length,integrated:!!document.querySelector('header #native-window-controls'),drag:getComputedStyle(document.querySelector('header')).getPropertyValue('-webkit-app-region'),button:getComputedStyle(document.querySelector('#safe')).getPropertyValue('-webkit-app-region'),grip:!!document.querySelector('#shell-resize'),access:[...document.querySelectorAll('#native-window-controls button,#shell-resize')].every(b=>!!b.getAttribute('aria-label')),bridge:Object.keys(window.emotionWindowShell).sort(),local:document.querySelector('#safe')!==null})`);
+ const menu=Menu.buildFromTemplate([{label:'Menu sintético',click:()=>{}}]);Menu.setApplicationMenu(menu);let shown=false,closed=false;menu.on('menu-will-show',()=>shown=true);menu.on('menu-will-close',()=>closed=true);await w.webContents.executeJavaScript("document.querySelector('#shell-menu').click()");await wait(200);menu.closePopup(w);await wait(200);proof.menuPreserved=shown&&closed;
+ proof.actualElectron=process.versions.electron;proof.shapeApi=typeof w.setShape==='function';
+ const hwnd=w.getNativeWindowHandle().readBigUInt64LE(0).toString();
+ const capture=()=>{let p=cp.spawnSync('python',[path.join(root,'capture-window.py'),hwnd,root],{encoding:'utf8',timeout:10000});if(p.status!==0)throw Error(p.stderr);return JSON.parse(p.stdout)};
+ proof.before=capture();const b=w.getBounds();await w.webContents.executeJavaScript("window.emotionWindowShell.resizeBy(40,20)");await wait(250);proof.resize=w.getBounds().width===b.width+40&&w.getBounds().height===b.height+20;proof.resized=capture();
+ await w.webContents.executeJavaScript("document.querySelector('#shell-max').click()");await wait(350);proof.max=w.isMaximized();proof.maxShape=capture();proof.maxLayout={content:w.getContentBounds(),win:w.getBounds(),workArea:screen.getDisplayMatching(w.getBounds()).workArea,renderer:await w.webContents.executeJavaScript('({width:innerWidth,height:innerHeight})')};await w.webContents.executeJavaScript("document.querySelector('#shell-max').click()");await wait(350);proof.restore=!w.isMaximized();proof.restored=capture();
+ await w.webContents.executeJavaScript("document.querySelector('#shell-min').click()");await wait(300);proof.min=w.isMinimized();w.restore();await wait(400);proof.restoreMin=!w.isMinimized();
+ const x=w.getBounds();await w.webContents.executeJavaScript("window.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',ctrlKey:true,altKey:true,bubbles:true}))");await wait(250);proof.keyboardResize=w.getBounds().width===x.width+32;
+ proof.focus=await w.webContents.executeJavaScript("document.querySelector('#shell-min').focus();document.activeElement.id==='shell-min'");
+ await w.webContents.executeJavaScript("document.querySelector('header').style.display='none'");await wait(200);proof.fallback=await w.webContents.executeJavaScript("!!document.querySelector('#native-window-controls.shell-fallback')");
+ await w.webContents.executeJavaScript("document.querySelector('header').style.display='flex'");await wait(200);proof.reattach=await w.webContents.executeJavaScript("document.querySelectorAll('#native-window-controls').length===1&&!!document.querySelector('header #native-window-controls')");
+ proof.screenshot=(await w.webContents.capturePage()).toPNG().length>0;
+ w.on('closed',()=>{proof.closed=true;fs.writeFileSync(path.join(root,'proof.json'),JSON.stringify(proof,null,2))});
+ await w.webContents.executeJavaScript("document.querySelector('#shell-close').click()");
+}).catch(e=>{fs.writeFileSync(path.join(root,'error.txt'),String(e));app.quit()});
+app.on('window-all-closed',()=>app.quit());

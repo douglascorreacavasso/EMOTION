@@ -4,7 +4,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 import json,struct
 root=Path(__file__).resolve().parents[1]; out=root/'installer'; desk=root/'desktop'
 with ZipFile(out/'payload.zip','w',ZIP_DEFLATED,compresslevel=9) as z:
- for f in ('main.cjs','server.cjs','package.json','EMOTION.ico','runtime.json'): z.write(desk/f,f)
+ for f in ('main.cjs','server.cjs','package.json','EMOTION.ico','runtime.json','window-shell.cjs','window-preload.cjs'): z.write(desk/f,f)
  for f in root.glob('*.html'):z.write(f,'web/'+f.name)
  for f in ('manifest.webmanifest','sw.js','icon.svg','icon-192.png','icon-512.png'):z.write(root/f,'web/'+f)
  for d in ('app','data','docs/screenshots','vendor/mediapipe'):

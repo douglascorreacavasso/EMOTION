@@ -1,0 +1,109 @@
+{
+  "renderer": {
+    "header": 1,
+    "group": 1,
+    "integrated": true,
+    "drag": "drag",
+    "button": "no-drag",
+    "grip": true,
+    "access": true,
+    "bridge": [
+      "close",
+      "menu",
+      "minimize",
+      "resizeBy",
+      "toggleMaximize"
+    ],
+    "local": true
+  },
+  "menuPreserved": true,
+  "actualElectron": "45.6.1",
+  "shapeApi": true,
+  "before": {
+    "native_region_type": 3,
+    "rounded": true,
+    "width": 1000,
+    "height": 680,
+    "own_hwnd": true,
+    "visible_dwm_crop": [
+      0,
+      0,
+      1000,
+      680
+    ]
+  },
+  "resize": true,
+  "resized": {
+    "native_region_type": 3,
+    "rounded": true,
+    "width": 1040,
+    "height": 700,
+    "own_hwnd": true,
+    "visible_dwm_crop": [
+      0,
+      0,
+      1040,
+      700
+    ]
+  },
+  "max": true,
+  "maxShape": {
+    "native_region_type": 0,
+    "rounded": false,
+    "width": 1936,
+    "height": 1056,
+    "own_hwnd": true,
+    "visible_dwm_crop": [
+      0,
+      0,
+      1936,
+      1056
+    ]
+  },
+  "maxLayout": {
+    "content": {
+      "x": 0,
+      "y": 0,
+      "width": 1920,
+      "height": 1040
+    },
+    "win": {
+      "x": -8,
+      "y": -8,
+      "width": 1936,
+      "height": 1056
+    },
+    "workArea": {
+      "x": 0,
+      "y": 0,
+      "width": 1920,
+      "height": 1040
+    },
+    "renderer": {
+      "width": 1920,
+      "height": 1040
+    }
+  },
+  "restore": true,
+  "restored": {
+    "native_region_type": 3,
+    "rounded": true,
+    "width": 1040,
+    "height": 700,
+    "own_hwnd": true,
+    "visible_dwm_crop": [
+      0,
+      0,
+      1040,
+      700
+    ]
+  },
+  "min": true,
+  "restoreMin": true,
+  "keyboardResize": true,
+  "focus": true,
+  "fallback": true,
+  "reattach": true,
+  "screenshot": true,
+  "closed": true
+}
