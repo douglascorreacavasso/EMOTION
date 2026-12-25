@@ -1,0 +1,61 @@
+name: EMOTION R24 real browser candidate
+on:
+  push:
+    branches: ['candidate/emotion-r24-browser-proof-20261225']
+    paths: ['.github/workflows/emotion-r24-browser-candidate.yml']
+permissions:
+  contents: read
+jobs:
+  edge-receipt-ui:
+    runs-on: windows-2022
+    timeout-minutes: 8
+    steps:
+      - name: Fetch only pinned public candidate sources
+        shell: pwsh
+        run: |
+          git init .
+          git config core.autocrlf false
+          git remote add origin "https://github.com/douglascorreacavasso/EMOTION.git"
+          git fetch --no-tags --depth=1 --filter=blob:none origin "$env:GITHUB_SHA"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          git sparse-checkout init --cone
+          git sparse-checkout set experiences/r21-persona-public-contract experiences/r22-review-session experiences/r24-real-browser
+          git checkout --detach FETCH_HEAD
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if ((git rev-parse HEAD) -ne $env:GITHUB_SHA) { throw "Unexpected source" }
+          $pins = @{
+            "r21-persona-public-contract/source/persona-r21.html" = "b98b5c7581a2ac9e0ef2c9760d03412eb5ecdd3f"
+            "r21-persona-public-contract/source/app/persona-r21.css" = "e4dc22f73c2895ea5f85e40adad25cbd9b2a5f22"
+            "r21-persona-public-contract/source/app/persona-r21.mjs" = "9012dd22d43d90c7df3f41f51ac92a2f92ad94b4"
+            "r21-persona-public-contract/source/app/persona-r21-ui.mjs" = "9d4ad0a259f16d38783750ae635bca9577398f5f"
+            "r22-review-session/source/persona-r22.html" = "89fd29de1ae363b82e5203acfeefbf1eca8483dd"
+            "r22-review-session/source/app/persona-r21.css" = "e4dc22f73c2895ea5f85e40adad25cbd9b2a5f22"
+            "r22-review-session/source/app/persona-r21.mjs" = "9012dd22d43d90c7df3f41f51ac92a2f92ad94b4"
+            "r22-review-session/source/app/review-session-r22.mjs" = "c004159e564138a79ba2de3a8dfe27a5f085a6d5"
+            "r22-review-session/source/app/persona-r22-ui.mjs" = "96a420af960ceb0e9cec6a19ab0781dcd904b01a"
+            "r24-real-browser/test-r24-edge.cjs" = "00e051d77f4c97c44a78dab637003cb6b0c11cd2"
+          }
+          foreach ($f in $pins.Keys) {
+            $actual = (git hash-object --no-filters "experiences/$f").Trim()
+            Write-Host "$f $actual"
+            if ($actual -ne $pins[$f]) { throw "Pinned checkout changed $f" }
+          }
+      - name: Actual Edge, local only, synthetic receipts
+        shell: pwsh
+        run: |
+          $modules = Join-Path $env:RUNNER_TEMP "emotion-browser"
+          npm install --prefix "$modules" --registry=https://registry.npmjs.org --no-audit --no-fund --ignore-scripts playwright-core@1.51.1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $env:NODE_PATH = Join-Path $modules "node_modules"
+          $env:EMOTION_BROWSER_CHANNEL = "msedge"
+          $env:EMOTION_PROOF_DIR = Join-Path $env:GITHUB_WORKSPACE "proof-browser"
+          node "experiences/r24-real-browser/test-r24-edge.cjs"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Screenshots and readback of native UI proof
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: emotion-r24-synthetic-browser-proof
+          path: proof-browser/
+          if-no-files-found: error
+          retention-days: 7
