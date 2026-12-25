@@ -1,0 +1,125 @@
+{
+  "schema": "emotion-r462-r461-integration/1",
+  "model_proof_sha": "27a73a0485be5b7db66269550a4e0c5d8138217168ec90476dd3b51050e35de9",
+  "model_native_calls": 20,
+  "fixture_count": 10,
+  "independent_feature_mapping_consistent": 10,
+  "r461_verified_geometry": 6,
+  "r461_browser_node_exact_parity": 6,
+  "controls_preflight_abstained": 4,
+  "holdout_graph_writes": 0,
+  "counts": {
+    "jobs": 6,
+    "pulses": 30,
+    "preflight": 6,
+    "nodes": 1,
+    "edges": 3,
+    "feedback": 0,
+    "route_exact": 1,
+    "mmc30_afirmacoes": 3
+  },
+  "restart_no_reexecution": true,
+  "pretrained_inference_actual": true,
+  "thirdparty_weights_modified_or_trained": false,
+  "no_subjective_emotion_claim": true,
+  "no_real_human_data": true,
+  "external_request_attempt_blocked": 1,
+  "partial_network_privacy": "browser route blocked external request; no external HTTP allowed. One attempt observed, origin not recorded first run.",
+  "scope": "only own geometric cartoon fixtures and nonface controls, no real-person identity/accuracy or general model quality validation, no stable install",
+  "rows": [
+    {
+      "fixture": "cartoon-0",
+      "provenance": "8bcfe1f45592e3181618e6abbc81e69b3e0241615de5858bca26795469b765a9",
+      "status": "verified_geometric_observation",
+      "phase": "dev",
+      "native_adapter_calls": 1,
+      "graph_write": true,
+      "r461_proof": "ef0bfce87c963a80ca6924391fac9a5a96e6c0809d67c98369d0c295fc8c9d5d",
+      "resultDigest": "9eb55cb9cefb5318bd389b9b1318fc011a914a24031633d0209c3a890c610893",
+      "preflightKey": "cc38974a436ee644aa21baf4f44714cfe5f5446426f4f2fcf4d0e65229b4130c"
+    },
+    {
+      "fixture": "cartoon-1",
+      "provenance": "a7d0627e85cce09811f01303aac535bf971fdcf8b51d79197c7f4b143a4e245b",
+      "status": "verified_geometric_observation",
+      "phase": "dev",
+      "native_adapter_calls": 1,
+      "graph_write": true,
+      "r461_proof": "0b0af749601112e1522f364be5c2905a4a54cea0106e4fc711e8bb49796af669",
+      "resultDigest": "eba84ab7757b19dd4fd5040fcba2eed31f0faa05192b46b45e8c116a92cb0e72",
+      "preflightKey": "bf9f35335d70d066c478cc354a8e3d8533b2b25d53a90fb01bed7ae0dc457266"
+    },
+    {
+      "fixture": "cartoon-2",
+      "provenance": "2755954939efb92d13fcea5ec0fd30551395b0279c7692d848a46172c469d82b",
+      "status": "verified_geometric_observation",
+      "phase": "dev",
+      "native_adapter_calls": 1,
+      "graph_write": true,
+      "r461_proof": "9b282ef99ec0daadba539683ae108f3ef9eac60c27c21714296f6bffda710f2b",
+      "resultDigest": "7f711b78678304ab8078c2ac3aaf7fdc65fd78217076c3049db054debc65a377",
+      "preflightKey": "460dc3d9d24f4c4d9663c230a710de99f10239a856aeb85e00260009a2f7fac8"
+    },
+    {
+      "fixture": "cartoon-3",
+      "provenance": "f454d4f842e92bab44675cc7e151cc296fbb6876f5244fd672264991d27173df",
+      "status": "verified_geometric_observation",
+      "phase": "holdout",
+      "native_adapter_calls": 1,
+      "graph_write": false,
+      "r461_proof": "47ae49d46e1249add74cc58fc0a3330dd55ba268cf23f461a0090d84d96ef5d1",
+      "resultDigest": "0a9421b173ee0e6d40777f25dc4af84e647c5b938713916338887917a951dc3a",
+      "preflightKey": "f928422362878961362e9b3657a05872a915b9143f9947e52e91918b4607a961"
+    },
+    {
+      "fixture": "cartoon-4",
+      "provenance": "29e2316e67bdb9613ccdb1ab295ff75b1a1c8882bfd286b67f6ed919075e5544",
+      "status": "verified_geometric_observation",
+      "phase": "holdout",
+      "native_adapter_calls": 1,
+      "graph_write": false,
+      "r461_proof": "8331205aecb0744d6c08fd9852818dae970ab587bdfc9f014b6e1d7981dc9811",
+      "resultDigest": "d4c46d3645d019ab30c8bef2513626ab2e954846eb43a9342af7f60f69d7c16d",
+      "preflightKey": "e4290add7431d5f676b59c19055e696090d88aa92b819d7a20bd737530aebf65"
+    },
+    {
+      "fixture": "cartoon-5",
+      "provenance": "01c2dd2d6a70bdac288de58d6e17c5e9566e68b25553d61995af7f57bd64de23",
+      "status": "verified_geometric_observation",
+      "phase": "holdout",
+      "native_adapter_calls": 1,
+      "graph_write": false,
+      "r461_proof": "42317747503c4458201532d1f11ffb497c778cf366fb3c8f366e770953adeebe",
+      "resultDigest": "d4fc9bece960b4a331ef0da0e952626e90af61b282e2cf767199793dd25e7ebe",
+      "preflightKey": "f5214a5766d7d01ce8e1b9eece71a50f182b669e15efe1dfe4a303d6ce9729eb"
+    },
+    {
+      "fixture": "negative-0",
+      "provenance": "1400189dacb246de3779439ad41d9f0850f3a7ff8e0e8f1fce4f089c22efbb8a",
+      "status": "abstain",
+      "native_adapter_calls": 0,
+      "graph_write": false
+    },
+    {
+      "fixture": "negative-1",
+      "provenance": "35c0135aea59c3893ea117e19350c9661614281ab5630acf9cf093f2d6809c3a",
+      "status": "abstain",
+      "native_adapter_calls": 0,
+      "graph_write": false
+    },
+    {
+      "fixture": "negative-2",
+      "provenance": "bb579b4c7f41c19753efa2a68bb1ce752e3daa0241b590797d8bedcf98d0fc94",
+      "status": "abstain",
+      "native_adapter_calls": 0,
+      "graph_write": false
+    },
+    {
+      "fixture": "negative-3",
+      "provenance": "825a9cf928468e3f2d2d5936043e0a98c7dad06bda5d9615d978dcef605b5c82",
+      "status": "abstain",
+      "native_adapter_calls": 0,
+      "graph_write": false
+    }
+  ]
+}
