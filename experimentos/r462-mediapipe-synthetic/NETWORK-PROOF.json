@@ -1,0 +1,27 @@
+{
+  "schema": "emotion-r462-model-proof/1",
+  "actual_model_calls": 4,
+  "fixtures": 2,
+  "valid_dev": 0,
+  "valid_holdout": 1,
+  "controls_abstained": 1,
+  "controls": 1,
+  "repeat_consistent": true,
+  "external_requests_blocked": 1,
+  "blocked_resource_metadata": [
+    {
+      "scheme": "http",
+      "hostname": "redacted-security-product-injection-host",
+      "resourceType": "script",
+      "local_blob": false
+    }
+  ],
+  "page_errors": [],
+  "no_personal_data": true,
+  "no_subjective_emotion_claim": true,
+  "model_hash": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+  "sdk": "0.10.21",
+  "receipt_sha": "eedb4e05a872757c2bb999cbcfdb685fb6d1bcfb57d769916a506840a1c826dd",
+  "elapsed": 3.1049060999648646,
+  "note": "One external HTTP script request associated with local web-security product was blocked; no external HTTP allowed. Exact hostname retained privately. Zero-attempt criterion not passed."
+}
