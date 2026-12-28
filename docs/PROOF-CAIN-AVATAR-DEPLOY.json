@@ -1,0 +1,34 @@
+{
+  "version": "1.0.1+cain.r24.1",
+  "runtime_unchanged": "1.0.1",
+  "commit": "d2f36a7aa8d618846d44ccb5692e6a0e08579f75",
+  "pr": "https://github.com/douglascorreacavasso/EMOTION/pull/1",
+  "ci_push": [
+    52314123818,
+    52314124081
+  ],
+  "scope": "synthetic LCD only",
+  "timestamp": "2026-12-28T14:23:26.544439+00:00",
+  "result": "PASS_INCREMENTAL_FILES_AND_PROFILE_PRESERVED",
+  "changed_files": {
+    "app/cain-avatar-grafo.js": "cbce197f5fe1730c75f1cacce6e8ae876d83dc596560f00e472b8a159d7c40b5",
+    "app/cain-avatar-planner.js": "c54cf06603c864e7dbb878e14e7794f2ea9273d86d38981059ad5af43388820c",
+    "app/cain-avatar.js": "1b73464902c064fc426229e604f2a9776d25710cf2578a16250f7c30cc0a3d0e",
+    "lcd.html": "438d322d66963d8b2b229f67bf6477690d41acf5cfbc2aa6c9fcf01d2eba5725",
+    "app/lcd-ui.js": "2afeba0276195e07716af5884bd953c49806d5c33e96b948fc8da99a375014ce",
+    "app/lcd-ui.css": "a82e25dd18954c06fd6512204d40ea6f7314c371c4acde0426e658ed760e745c",
+    "sw.js": "365ad4c3e005b1a46b16077e9d03590ccd695d887151f48fd201f49f2f96b83a"
+  },
+  "pre_profile_files": 167,
+  "profile_backup_matches": true,
+  "host_payload_unchanged_count": 75,
+  "host_exe_sha": "c618524b5175bdf9be6bd1b2c2e514c6a22035438259af44387ea301e117028d",
+  "unrelated_files_preserved": true,
+  "installed_cache_preserves_original_manifest": true,
+  "native_live_window_opened": false,
+  "ci_pr": [
+    52314248929,
+    52314249013
+  ],
+  "live_installed_browser_test": "not run: resource guard; final CI isolated Windows LCD passed"
+}

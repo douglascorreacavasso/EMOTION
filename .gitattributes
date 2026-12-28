@@ -19,3 +19,6 @@
 *.docx binary
 *.xlsx binary
 # --- fim do bloco ---
+
+app/cain-avatar-planner.js -text
+app/cain-avatar-grafo.js -text
