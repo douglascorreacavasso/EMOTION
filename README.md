@@ -22,6 +22,10 @@ A página `index.html` é a vitrine pública, com botão de download do instalad
 
 Para publicação: envie os arquivos desta raiz para um repositório GitHub; Settings → Pages → Deploy from a branch → main → / (root). A página inicial será `index.html`. O link de instalação usa `downloads/INSTALAR_EMOTION.exe`, portanto não depende de um nome de repositório fictício. O GitHub Pages não executa o relay de rede local. Para publicação do instalador offline, use o artefato de CI após a homologação, preferencialmente numa Release. Confirme licença, contato e direitos de redistribuição antes de publicar. Não envie dados pessoais, chaves ou backups.
 
+## CAIN R24.1 - variacoes sinteticas
+
+[Modulo de geracao concreta de rostos digitais ineditos](docs/CAIN-AVATAR-R24.md), com validacao LCD e grafo separado.
+
 ## Ferramentas
 
 | Página | Função |
